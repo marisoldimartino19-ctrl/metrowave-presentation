@@ -462,56 +462,30 @@ body {
 }
 .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 
-/* ---------- PROMOZIONE ----------
-   Tre categorie, non un mazzetto di anteprime: ogni card è un pulsante che
-   apre la vista di approfondimento dedicata a quella categoria. */
-.promo-card {
-  display: flex; flex-direction: column; gap: clamp(.6rem, 1.4svh, 1.1rem);
-  padding: clamp(1rem, 2vw, 1.75rem); min-height: 0;
-  background: var(--night); text-align: left; cursor: pointer;
-  transition: background .25s;
-}
-.promo-card:hover, .promo-card:focus-visible { background: #0d0d16; }
-.promo-card:focus-visible { outline: 2px solid var(--paper); outline-offset: -2px; }
-.promo-card__top { display: flex; justify-content: space-between; align-items: center; }
-.promo-card__open {
-  width: 1.7rem; height: 1.7rem; flex-shrink: 0; display: grid; place-items: center;
-  border: 1px solid rgba(242, 239, 232, .3); font-size: 13px;
-  transition: background .25s, color .25s, border-color .25s;
-}
-.promo-card:hover .promo-card__open { background: var(--red); color: var(--night); border-color: var(--red); }
-.promo-card__media { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
-.promo-card__body { display: flex; flex-direction: column; gap: .3rem; }
-.promo-card__title { font-size: clamp(1.05rem, 1.7vw, 1.4rem); line-height: 1; }
+/* ---------- COMUNICAZIONI ----------
+   Sezione a tre slide (Affissioni, Ambient, Pop-up Spotify): stesso
+   trattamento foto condiviso (comms-photo), più la griglia a tre riquadri
+   usata solo da Affissioni. Due colonne nelle slide Ambient/Spotify: testo
+   a sinistra, fotografia a destra — mai sovrapposti. */
+.comms-meta__divider { width: 1px; align-self: stretch; background: rgba(242, 239, 232, .2); }
 
-.promo-card__stack { display: flex; gap: clamp(.3rem, .7vw, .55rem); width: 100%; justify-content: center; }
-.promo-card__poster { flex: 1; max-width: 5.5rem; aspect-ratio: 1701 / 850; overflow: hidden; border: 1px solid rgba(242, 239, 232, .2); }
-.promo-card__poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.comms-gallery { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: min-content; align-content: center; gap: clamp(.6rem, 1.4vw, 1.25rem); }
+.comms-gallery .comms-photo { height: auto; min-height: 0; aspect-ratio: 1701 / 850; }
 
-.promo-card__placeholder {
-  width: 100%; max-width: 16rem; aspect-ratio: 16 / 9;
-  border: 1.5px dashed rgba(242, 239, 232, .3);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem;
-  color: rgba(242, 239, 232, .45);
-}
-.promo-card__placeholder-glyph { font-size: 1.4rem; }
-
-.promo-card__portrait { height: clamp(7rem, 17svh, 11rem); }
-.promo-card__portrait img { height: 100%; width: auto; max-width: 100%; object-fit: contain; display: block; margin: 0 auto; }
-
-/* ---------- AMBIENT ----------
-   Due colonne: testo a sinistra, fotografia a destra — mai sovrapposti. */
-.ambient-meta__divider { width: 1px; align-self: stretch; background: rgba(242, 239, 232, .2); }
-.ambient-photo { position: relative; display: block; width: 100%; height: 100%; min-height: 12rem; overflow: hidden; cursor: zoom-in; border: 1px solid rgba(242, 239, 232, .15); }
-.ambient-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
-.ambient-photo:hover img, .ambient-photo:focus-visible img { transform: scale(1.04); }
-.ambient-photo:focus-visible { outline: 2px solid var(--paper); outline-offset: -2px; }
-.ambient-photo__open {
+.comms-photo { position: relative; display: block; width: 100%; height: 100%; min-height: 12rem; overflow: hidden; cursor: zoom-in; border: 1px solid rgba(242, 239, 232, .15); }
+.comms-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.comms-photo:hover img, .comms-photo:focus-visible img { transform: scale(1.04); }
+.comms-photo:focus-visible { outline: 2px solid var(--paper); outline-offset: -2px; }
+.comms-photo__open {
   position: absolute; top: .9rem; right: .9rem; width: 1.9rem; height: 1.9rem;
   display: grid; place-items: center; background: var(--night); color: var(--paper);
   font-size: 14px; transition: background .25s, color .25s;
 }
-.ambient-photo:hover .ambient-photo__open { background: var(--red); color: var(--night); }
+.comms-photo:hover .comms-photo__open { background: var(--red); color: var(--night); }
+
+.comms-photo--contain { max-width: 20rem; margin: 0 auto; background: var(--night); }
+.comms-photo--contain img { object-fit: contain; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.comms-photo--contain:hover img, .comms-photo--contain:focus-visible img { transform: scale(1.03); }
 
 /* ---------- ALLESTIMENTO ----------
    Stessa struttura della foto Ambient (testo + foto, mai sovrapposti). */

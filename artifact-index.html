@@ -30,11 +30,10 @@
       <li><a href="#concept" data-nav data-goto-slide="concept" class="py-2 block hover:text-wred transition-colors">02 Concept</a></li>
       <li><a href="#palette" data-nav data-goto-slide="palette" class="py-2 block hover:text-wred transition-colors">03 Palette</a></li>
       <li><a href="#stazioni" data-nav data-goto-slide="stazioni" class="py-2 block hover:text-wred transition-colors">04 Stazioni</a></li>
-      <li><a href="#ambient" data-nav data-goto-slide="ambient" class="py-2 block hover:text-wred transition-colors">05 Ambient</a></li>
-      <li><a href="#promo" data-nav data-goto-slide="promo" class="py-2 block hover:text-wred transition-colors">06 Promo</a></li>
-      <li><a href="#ticket" data-nav data-goto-slide="ticket" class="py-2 block hover:text-wred transition-colors">07 Biglietto cartaceo</a></li>
-      <li><a href="#setup" data-nav data-goto-slide="setup" class="py-2 block hover:text-wred transition-colors">08 Allestimento</a></li>
-      <li><a href="#flow-1" data-nav data-goto-slide="flow-1" class="py-2 block hover:text-wred transition-colors">09 User flow</a></li>
+      <li><a href="#affissioni" data-nav data-goto-slide="affissioni" class="py-2 block hover:text-wred transition-colors">05 Comunicazioni</a></li>
+      <li><a href="#ticket" data-nav data-goto-slide="ticket" class="py-2 block hover:text-wred transition-colors">06 Biglietto cartaceo</a></li>
+      <li><a href="#setup" data-nav data-goto-slide="setup" class="py-2 block hover:text-wred transition-colors">07 Allestimento</a></li>
+      <li><a href="#flow-1" data-nav data-goto-slide="flow-1" class="py-2 block hover:text-wred transition-colors">08 User flow</a></li>
     </ul>
     <span class="shrink-0 font-mono tabular-nums" id="slide-counter" aria-live="polite">01 / 17</span>
   </nav>
@@ -246,31 +245,62 @@
   </section>
 
   <!-- =====================================================
-       05 · AMBIENT — sezione autonoma, editoriale con foto grandi
+       05 · COMUNICAZIONI (01/03 — Affissioni in metro)
        ===================================================== -->
-  <section id="ambient" data-section class="slide bg-night" aria-label="05 — Ambient, la bolla di silenzio">
+  <section id="affissioni" data-section class="slide bg-abyss" aria-label="05 — Comunicazioni, Affissioni in metro, 01 di 03">
     <div class="slide-inner">
       <div class="section-head grid grid-cols-12 gap-4 t-label">
         <span class="col-span-2">05</span>
-        <span class="col-span-8">Ambient — la bolla di silenzio</span>
-        <span class="col-span-2 text-right">Clicca la foto</span>
+        <span class="col-span-7">Comunicazioni</span>
+        <span class="col-span-3 text-right">01 / 03</span>
+      </div>
+
+      <div class="flex-1 min-h-0 flex flex-col justify-center gap-6 md:gap-8">
+        <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 items-end">
+          <h2 class="reveal t-h1 font-display uppercase lg:col-span-7">Affissioni in metro</h2>
+          <p class="reveal t-lead lg:col-span-5">Nelle banchine, ogni stazione annuncia il proprio genere.</p>
+        </div>
+
+        <div class="comms-gallery reveal" id="affissioni-gallery" role="group" aria-label="Affissioni nelle banchine, una per stazione"></div>
+
+        <div class="flex items-center justify-between gap-6">
+          <div class="comms-meta flex items-center gap-5">
+            <p class="t-label text-wred">Quando</p>
+            <p class="font-display uppercase text-lg md:text-xl leading-none">-3 settimane</p>
+          </div>
+          <p class="t-label text-paper/40">Clicca una foto per vederla a schermo intero</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       05 · COMUNICAZIONI (02/03 — Ambient, la bolla di silenzio)
+       ===================================================== -->
+  <section id="ambient" data-section class="slide bg-night" aria-label="05 — Comunicazioni, Ambient, 02 di 03">
+    <div class="slide-inner">
+      <div class="section-head grid grid-cols-12 gap-4 t-label">
+        <span class="col-span-2">05</span>
+        <span class="col-span-7">Comunicazioni</span>
+        <span class="col-span-3 text-right">02 / 03</span>
       </div>
 
       <div class="flex-1 min-h-0 grid md:grid-cols-2 gap-6 md:gap-10 items-center">
         <div class="ambient-text reveal flex flex-col gap-4 min-w-0">
           <h2 class="t-h1 font-display uppercase leading-[0.95]">Fuori, silenzio.<br/>Dentro, la musica.</h2>
           <p class="t-lead text-paper/70 max-w-[32ch]">Un'installazione urbana porta il festival nelle strade: l'ingresso in stazione diventa un'esperienza musicale dal vivo.</p>
-          <div class="ambient-meta flex items-center gap-5 mt-2">
+          <div class="comms-meta flex items-center gap-5 mt-2">
+            <div>
+              <p class="t-label text-wred">Quando</p>
+              <p class="font-display uppercase text-lg md:text-xl leading-none mt-1">-1 giorno</p>
+            </div>
+            <span class="comms-meta__divider" aria-hidden="true"></span>
             <div>
               <p class="t-label text-wred">Stazione</p>
               <p class="font-display uppercase text-lg md:text-xl leading-none mt-1">Toledo</p>
             </div>
-            <span class="ambient-meta__divider" aria-hidden="true"></span>
-            <div>
-              <p class="t-label text-wred">Attivazione</p>
-              <p class="font-display uppercase text-lg md:text-xl leading-none mt-1">Ambient</p>
-            </div>
           </div>
+          <p class="t-label text-paper/40">Clicca la foto per vederla a schermo intero</p>
         </div>
         <div class="ambient-media reveal h-full min-h-0" id="activation-gallery"></div>
       </div>
@@ -278,35 +308,46 @@
   </section>
 
   <!-- =====================================================
-       06 · PROMOZIONE (solo comunicazione promozionale)
+       05 · COMUNICAZIONI (03/03 — Pop-up Spotify)
        ===================================================== -->
-  <section id="promo" data-section class="slide bg-abyss" aria-label="06 — Promozione">
+  <section id="promo-spotify" data-section class="slide bg-abyss" aria-label="05 — Comunicazioni, Pop-up Spotify, 03 di 03">
     <div class="slide-inner">
       <div class="section-head grid grid-cols-12 gap-4 t-label">
-        <span class="col-span-2">06</span>
-        <span class="col-span-10">Promozione</span>
+        <span class="col-span-2">05</span>
+        <span class="col-span-7">Comunicazioni</span>
+        <span class="col-span-3 text-right">03 / 03</span>
       </div>
 
-      <div class="flex-1 min-h-0 flex flex-col justify-center gap-6 md:gap-8">
-        <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 items-end">
-          <h2 class="reveal t-h1 font-display uppercase lg:col-span-7">Prima della notte</h2>
-          <p class="reveal t-lead lg:col-span-5">La campagna corre come una linea: ogni fermata avvicina Napoli alla notte del festival.</p>
+      <div class="flex-1 min-h-0 grid md:grid-cols-2 gap-6 md:gap-10 items-center">
+        <div class="reveal flex flex-col gap-4 min-w-0">
+          <h2 class="t-h1 font-display uppercase leading-[0.95]">Pop-up Spotify</h2>
+          <p class="t-lead text-paper/70 max-w-[32ch]">Annunci e inviti ipotizzati direttamente nell'app (partnership non confermata).</p>
+          <div class="comms-meta flex items-center gap-5 mt-2">
+            <div>
+              <p class="t-label text-wred">Quando</p>
+              <p class="font-display uppercase text-lg md:text-xl leading-none mt-1">La sera stessa</p>
+            </div>
+            <span class="comms-meta__divider" aria-hidden="true"></span>
+            <div>
+              <p class="t-label text-wred">Canale</p>
+              <p class="font-display uppercase text-lg md:text-xl leading-none mt-1">App Spotify</p>
+            </div>
+          </div>
+          <p class="t-label text-paper/40">Clicca la foto per vederla a schermo intero</p>
         </div>
-
-        <div class="promo-categories reveal grid md:grid-cols-3 gap-px bg-paper/15 border border-paper/15" id="promo-categories" role="group" aria-label="Categorie della campagna promozionale"></div>
-        <p class="t-label text-paper/40 reveal">Clicca una categoria per vederla a schermo intero</p>
+        <div class="ambient-media reveal h-full min-h-0" id="promo-spotify-gallery"></div>
       </div>
     </div>
   </section>
 
   <!-- =====================================================
-       07 · BIGLIETTO CARTACEO E DIGITALE — canale alternativo
+       06 · BIGLIETTO CARTACEO E DIGITALE — canale alternativo
        all'app, a confronto diretto con il pass digitale
        ===================================================== -->
-  <section id="ticket" data-section class="slide bg-abyss" aria-label="07 — Biglietto cartaceo e digitale">
+  <section id="ticket" data-section class="slide bg-abyss" aria-label="06 — Biglietto cartaceo e digitale">
     <div class="slide-inner">
       <div class="section-head grid grid-cols-12 gap-4 t-label">
-        <span class="col-span-2">07</span>
+        <span class="col-span-2">06</span>
         <span class="col-span-7">Biglietto cartaceo e digitale</span>
         <span class="col-span-3 text-right opacity-50">Canale alternativo</span>
       </div>
@@ -346,17 +387,17 @@
   </section>
 
   <!-- =====================================================
-       08 · ALLESTIMENTO IN STAZIONE — palco fisso all'interno della
+       07 · ALLESTIMENTO IN STAZIONE — palco fisso all'interno della
        metro, non in banchina. Foto della stazione Toledo: non un caso
        pilota, solo il primo esempio — in futuro altre stazioni potranno
        avere la propria foto, stesso formato. Qui si mostra solo
        l'ambiente: gli artisti/performer sono materia di una slide
        futura, non ancora di questa.
        ===================================================== -->
-  <section id="setup" data-section class="slide bg-night" aria-label="08 — Allestimento in stazione">
+  <section id="setup" data-section class="slide bg-night" aria-label="07 — Allestimento in stazione">
     <div class="slide-inner">
       <div class="section-head grid grid-cols-12 gap-4 t-label">
-        <span class="col-span-2">08</span>
+        <span class="col-span-2">07</span>
         <span class="col-span-8">Allestimento in stazione</span>
         <span class="col-span-2 text-right">Clicca la foto</span>
       </div>
@@ -376,13 +417,13 @@
   </section>
 
   <!-- =====================================================
-       09 · USER FLOW — biglietto via app Spotify + esperienza
+       08 · USER FLOW — biglietto via app Spotify + esperienza
        interattiva durante l'evento (2 blocchi, non più 6 step)
        ===================================================== -->
-  <section id="flow-1" data-section class="slide bg-abyss" aria-label="09 — User flow">
+  <section id="flow-1" data-section class="slide bg-abyss" aria-label="08 — User flow">
     <div class="slide-inner">
       <div class="section-head grid grid-cols-12 gap-4 t-label">
-        <span class="col-span-2">09</span>
+        <span class="col-span-2">08</span>
         <span class="col-span-7">User flow</span>
         <span class="col-span-3 text-right opacity-50">Prototipo interattivo</span>
       </div>

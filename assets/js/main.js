@@ -434,60 +434,48 @@
     });
   })();
 
-  /* ---------- 06 · PROMO: tre categorie di campagna, ognuna con una vista
-     di approfondimento dedicata — struttura ad array, facilmente estendibile
-     con nuovi materiali per categoria senza toccare il markup. ---------- */
-  const PROMO_CATEGORIES = [
-    {
-      id: "affissioni", num: "01", title: "Affissioni in metro", timing: "-3 settimane",
-      description: "Nelle banchine, ogni stazione annuncia il proprio genere.",
-      type: "gallery",
-      items: [
-        { src: "assets/images/posters/01-piscinola-affissione.jpg", title: "01 · Piscinola", caption: "Hip Hop / Rap — formato banchina, nei corridoi della metro." },
-        { src: "assets/images/posters/08-medaglie-d-oro-affissione.jpg", title: "08 · Medaglie d'Oro", caption: "Pop — formato banchina, nei corridoi della metro." },
-        { src: "assets/images/posters/09-vanvitelli-affissione.jpg", title: "09 · Vanvitelli", caption: "Jazz — formato banchina, nei corridoi della metro." },
-      ],
-    },
-    {
-      id: "teaser", num: "02", title: "Teaser TV", timing: "-1 settimana",
-      description: "Spot brevi in avvicinamento all'evento.",
-      type: "placeholder", placeholderLabel: "Teaser TV — in arrivo",
-    },
-    {
-      id: "spotify", num: "03", title: "Pop-up Spotify", timing: "La sera stessa",
-      description: "Annunci e inviti ipotizzati direttamente nell'app (partnership non confermata).",
-      type: "portrait",
-      items: [{ src: "assets/images/promo/pop-up-spotify.png", title: "Pop-up Spotify", caption: "Annuncio ipotizzato nell'app Spotify, aperto agli utenti nella zona del festival." }],
-    },
-  ];
+  /* ---------- 05 · COMUNICAZIONI (01/03) · AFFISSIONI IN METRO:
+     tripletta di poster cliccabili, stessa vista di approfondimento
+     condivisa con Ambient e Pop-up Spotify. ---------- */
+  const AFFISSIONI_CATEGORY = {
+    id: "affissioni", num: "05", title: "Affissioni in metro",
+    description: "Nelle banchine, ogni stazione annuncia il proprio genere.",
+    type: "gallery",
+    items: [
+      { src: "assets/images/posters/01-piscinola-affissione.jpg", title: "01 · Piscinola", caption: "Hip Hop / Rap — formato banchina, nei corridoi della metro." },
+      { src: "assets/images/posters/08-medaglie-d-oro-affissione.jpg", title: "08 · Medaglie d'Oro", caption: "Pop — formato banchina, nei corridoi della metro." },
+      { src: "assets/images/posters/09-vanvitelli-affissione.jpg", title: "09 · Vanvitelli", caption: "Jazz — formato banchina, nei corridoi della metro." },
+    ],
+  };
 
-  function promoCardMedia(cat) {
-    if (cat.type === "gallery") {
-      return `<span class="promo-card__stack">${cat.items.map((it) => `<span class="promo-card__poster">${lbItemImg(it, "", true)}</span>`).join("")}</span>`;
-    }
-    if (cat.type === "placeholder") {
-      return `<span class="promo-card__placeholder"><span class="promo-card__placeholder-glyph" aria-hidden="true">▶</span><span class="t-label">${cat.placeholderLabel}</span></span>`;
-    }
-    return `<span class="promo-card__portrait">${lbItemImg(cat.items[0], "", true)}</span>`;
+  function initAffissioniGallery() {
+    $("#affissioni-gallery").innerHTML = AFFISSIONI_CATEGORY.items.map((item, i) => `
+      <button type="button" class="comms-photo" data-item="${i}" aria-label="Apri a tutto schermo: ${item.title}">
+        ${lbItemImg(item, "w-full h-full block object-cover", true)}
+        <span class="comms-photo__open" aria-hidden="true">⤢</span>
+      </button>`).join("");
+    $("#affissioni-gallery").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-item]");
+      if (btn) dvOpen(AFFISSIONI_CATEGORY, Number(btn.dataset.item));
+    });
   }
 
-  function initPromoGallery() {
-    $("#promo-categories").innerHTML = PROMO_CATEGORIES.map((cat, i) => `
-      <button type="button" class="promo-card" data-cat="${i}" aria-label="Apri la categoria a schermo intero: ${cat.title}">
-        <span class="promo-card__top">
-          <span class="t-label text-paper/45">${cat.timing}</span>
-          <span class="promo-card__open" aria-hidden="true">⤢</span>
-        </span>
-        <span class="promo-card__media">${promoCardMedia(cat)}</span>
-        <span class="promo-card__body">
-          <span class="font-display uppercase promo-card__title">${cat.title}</span>
-          <span class="t-body text-sm text-paper/60">${cat.description}</span>
-        </span>
-      </button>`).join("");
-    $("#promo-categories").addEventListener("click", (e) => {
-      const card = e.target.closest("[data-cat]");
-      if (card) dvOpen(PROMO_CATEGORIES[Number(card.dataset.cat)]);
-    });
+  /* ---------- 05 · COMUNICAZIONI (03/03) · POP-UP SPOTIFY: singolo
+     screenshot verticale, mostrato intero (object-fit: contain). ---------- */
+  const SPOTIFY_PROMO_CATEGORY = {
+    id: "spotify", num: "05", title: "Pop-up Spotify",
+    description: "Annunci e inviti ipotizzati direttamente nell'app (partnership non confermata).",
+    type: "portrait",
+    items: [{ src: "assets/images/promo/pop-up-spotify.png", title: "Pop-up Spotify", caption: "Annuncio ipotizzato nell'app Spotify, aperto agli utenti nella zona del festival." }],
+  };
+
+  function initSpotifyPromoGallery() {
+    $("#promo-spotify-gallery").innerHTML = `
+      <button type="button" class="comms-photo comms-photo--contain" aria-label="Apri a tutto schermo: Pop-up Spotify">
+        ${lbItemImg(SPOTIFY_PROMO_CATEGORY.items[0], "w-full h-full block object-contain", true)}
+        <span class="comms-photo__open" aria-hidden="true">⤢</span>
+      </button>`;
+    $("#promo-spotify-gallery").addEventListener("click", () => dvOpen(SPOTIFY_PROMO_CATEGORY));
   }
 
   /* ---------- BIGLIETTO CARTACEO vs DIGITALE: due gallerie affiancate, per confronto ---------- */
@@ -522,11 +510,12 @@
     });
   }
 
-  /* ---------- 05 · AMBIENT: una sola fotografia protagonista, colonna
-     fotografica separata dal testo — struttura ad array per poter
-     aggiungere altri materiali Ambient in futuro senza ricostruire la vista. ---------- */
+  /* ---------- 05 · COMUNICAZIONI (02/03) · AMBIENT: una sola fotografia
+     protagonista, colonna fotografica separata dal testo — struttura ad
+     array per poter aggiungere altri materiali Ambient in futuro senza
+     ricostruire la vista. ---------- */
   const AMBIENT_CATEGORY = {
-    id: "ambient-toledo", num: "01", title: "Toledo — Installazione Ambient",
+    id: "ambient-toledo", num: "05", title: "Toledo — Installazione Ambient",
     description: "All'uscita della stazione Toledo, una teca insonorizzata ospita un live: la musica si sente solo collegando le cuffie.",
     type: "gallery",
     items: [{ src: "assets/images/activation/toledo-ambient.jpg", title: "Toledo", caption: "L'installazione Ambient all'uscita della stazione Toledo: la musica dal vivo si sente solo in cuffia." }],
@@ -534,20 +523,20 @@
 
   function initActivation() {
     $("#activation-gallery").innerHTML = `
-      <button type="button" class="ambient-photo" aria-label="Apri a tutto schermo: fotografia dell'installazione Ambient a Toledo">
+      <button type="button" class="comms-photo" aria-label="Apri a tutto schermo: fotografia dell'installazione Ambient a Toledo">
         ${lbItemImg(AMBIENT_CATEGORY.items[0], "w-full h-full block object-cover", true)}
-        <span class="ambient-photo__open" aria-hidden="true">⤢</span>
+        <span class="comms-photo__open" aria-hidden="true">⤢</span>
       </button>`;
     $("#activation-gallery").addEventListener("click", () => dvOpen(AMBIENT_CATEGORY));
   }
 
-  /* ---------- 08 · ALLESTIMENTO: stessa struttura della galleria Ambient —
+  /* ---------- 07 · ALLESTIMENTO: stessa struttura della galleria Ambient —
      una sola fotografia, qui della stazione Toledo (prima stazione mostrata,
      altre potranno aggiungersi in futuro con lo stesso formato). Palco fisso
      all'interno della metro, non in banchina; niente artisti/performer qui,
      saranno materia di una slide futura. ---------- */
   const SETUP_CATEGORY = {
-    id: "setup-toledo", num: "08", title: "Toledo — Allestimento di palco",
+    id: "setup-toledo", num: "07", title: "Toledo — Allestimento di palco",
     description: "Luci, palco e segnaletica Metro Wave trasformano gli spazi della metropolitana per la notte del festival.",
     type: "gallery",
     items: [{ src: "assets/images/setup/toledo-allestimento.jpg", title: "Toledo", caption: "Esempio di allestimento, stazione Toledo." }],
@@ -670,8 +659,9 @@
   initPalette();
   initConceptStops();
   initTicketGallery();
-  initPromoGallery();
+  initAffissioniGallery();
   initActivation();
+  initSpotifyPromoGallery();
   initSetupGallery();
   initDeck();
   initCursor();
