@@ -20,6 +20,7 @@ function gate(c){
   if(c.s==='scan'&&c.mode!=='ticket')return 'preview';        /* lo scanner serve solo a collegare un biglietto */
   return PRE_LOCKED.includes(c.s)?'preview':c.s;
 }
+function flipPaper(){const st=document.getElementById('pkstage');if(!st)return;st.classList.toggle('flip',!!S.paperBack);document.querySelectorAll('.pk-seg button').forEach((b,i)=>b.classList.toggle('on',!!i===!!S.paperBack))}
 function render(reset){
   TOPC='#121212';TOPT='#fff';
   const c=cur();

@@ -9,20 +9,20 @@
 <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <!-- stili: base (token, telefono, componenti) → schermate → skin Metrowave → menu demo -->
-<link rel="stylesheet" href="css/base.css?v=17">
-<link rel="stylesheet" href="css/screens.css?v=17">
-<link rel="stylesheet" href="css/metrowave.css?v=17">
-<link rel="stylesheet" href="css/presenter.css?v=17">
+<link rel="stylesheet" href="css/base.css?v=20">
+<link rel="stylesheet" href="css/screens.css?v=20">
+<link rel="stylesheet" href="css/metrowave.css?v=20">
+<link rel="stylesheet" href="css/presenter.css?v=20">
 <!-- script classici (non moduli) così il prototipo si apre anche con doppio clic (file://). L'ordine conta. -->
-<script src="js/data.js?v=17" defer></script>
-<script src="js/icons.js?v=17" defer></script>
-<script src="js/utils.js?v=17" defer></script>
-<script src="js/symbols.js?v=17" defer></script>
-<script src="js/core.js?v=17" defer></script>
-<script src="js/components.js?v=17" defer></script>
-<script src="js/screens.js?v=17" defer></script>
-<script src="js/flows.js?v=17" defer></script>
-<script src="js/app.js?v=17" defer></script>
+<script src="js/data.js?v=20" defer></script>
+<script src="js/icons.js?v=20" defer></script>
+<script src="js/utils.js?v=20" defer></script>
+<script src="js/symbols.js?v=20" defer></script>
+<script src="js/core.js?v=20" defer></script>
+<script src="js/components.js?v=20" defer></script>
+<script src="js/screens.js?v=20" defer></script>
+<script src="js/flows.js?v=20" defer></script>
+<script src="js/app.js?v=20" defer></script>
 </head>
 <body>
 
@@ -93,6 +93,7 @@
     <button onclick="resetDemo();jump('home','activate')"><b>Attivazione del biglietto</b><small>Scelta di come attivare il Wave Pass</small></button>
     <button onclick="resetDemo();jump('home','code',{ch:'eventbrite'})"><b>Codice Eventbrite</b><small>Inserimento del codice di un biglietto già comprato</small></button>
     <button onclick="resetDemo();setTicket(true);jump('home','activated')"><b>Pass attivato</b><small>Conferma: il Wave Pass è pronto</small></button>
+    <button onclick="resetDemo();setTicket(true);jump('home','paper')"><b>Biglietto cartaceo</b><small>Il Wave Pass stampato, formato del biglietto ANM Linea 1</small></button>
     <button onclick="resetDemo();setTicket(true);jump('home','hub')"><b>Anteprima con il pass</b><small>Cosa vede chi ha il pass prima della notte</small></button>
   </div>
 

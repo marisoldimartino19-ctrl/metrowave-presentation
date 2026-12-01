@@ -421,7 +421,55 @@ ticket(){
          <div><span>ACCESSO</span><b>20 stazioni</b></div><div><span>TITOLARE</span><b>Marisol D.</b></div></div></div>
    </div>
    <div class="tk-actions"><button class="btn-white full" onclick="toast('Aggiunto al Wallet')">${ic('wallet',{size:20})} Aggiungi al Wallet</button>
+     <button class="btn-ghost full" onclick="go('paper')">${ic('ticket',{size:20})} Biglietto cartaceo</button>
      ${mapOpen()?`<button class="btn-ghost full" onclick="go('map')">${ic('map',{size:20})} Apri la mappa</button>`:''}</div>
+  </div>`;
+},
+/* ---------- BIGLIETTO CARTACEO · formato reale del biglietto magnetico ANM Linea 1 (54 × 85,6 mm) ---------- */
+paper(){
+  TOPC='#121212';
+  ensurePass();
+  const crew=S.pass.type==='crew', code=S.pass.code, ser=code.replace(/\D/g,'').padEnd(8,'0');
+  const front=`<div class="pk-face pk-front grain">
+     <div class="pk-strip"><svg width="11" height="9" viewBox="0 0 11 9"><path d="M5.5 0 11 9H0z" fill="#000"/></svg>CONVALIDA<span>VALIDATE</span></div>
+     <div class="pk-body">
+       <div class="pk-vline">${Array.from({length:20},(_,i)=>`<i class="${i===0||i===19?'end':''}"></i>`).join('')}</div>
+       <div class="pk-main">
+         <div class="pk-kick">${mwLogo(10)}LINEA 1 · NAPOLI</div>
+         <h3>METRO<br>WAVE</h3>
+         <div class="pk-tag">20 Stazioni · 20 Generi<br>1 Notte</div>
+         <div class="pk-rows">
+           <div><span>PASS</span><b>${crew?'Crew ×4':'Notte'}</b></div>
+           <div><span>DATA</span><b>27.06.27</b></div>
+           <div><span>ORARIO</span><b>21:30–04:00</b></div>
+           <div><span>STAZIONI</span><b>20</b></div>
+         </div>
+         <div class="pk-price"><span>PISCINOLA → C. DIREZIONALE</span><b>€ ${crew?'52,00':'15,00'}</b></div>
+       </div>
+     </div>
+   </div>`;
+  const back=`<div class="pk-face pk-back grain"><div class="pk-land">
+     <div class="pk-bhead"><p class="pk-fine"><b>Valido una sola notte</b> sulla Linea 1, 27.06.27 dalle 21:30 alle 04:00. ${crew?'Per 4 persone insieme.':'Per 1 persona.'}<br>Convalida al tornello della prima stazione, poi scansiona il QR per collegarlo all'app.</p>${mwLogo(12)}</div>
+     <svg class="pk-hline" viewBox="0 0 400 14" preserveAspectRatio="none"><path d="M7 7H393" stroke="#fff" stroke-width="2"/>${Array.from({length:20},(_,i)=>{const x=7+i*(386/19),e=i===0||i===19;return `<circle cx="${x}" cy="7" r="${e?5.5:3}" fill="${e?'#1ED760':'#fff'}"/>`}).join('')}</svg>
+     <div class="pk-hand"><span>CONVALIDA<br>A MANO</span>${['GIORNO','MESE','ORA','MIN','LINEA'].map(l=>`<div><i></i>${l}</div>`).join('')}</div>
+     <div class="pk-mag"></div>
+     <div class="pk-foot">
+       <div class="pk-stampw"><div class="pk-stamp">SPAZIO CONVALIDA</div><span>${code} · NON RIMBORSABILE</span></div>
+       <div class="pk-qrw"><span>SCANSIONA CON SPOTIFY</span><div class="pk-qr">${qr(code)}</div></div>
+     </div>
+   </div></div>`;
+  return `<div class="screen">${topbar('Biglietto cartaceo',true)}
+   <div class="pk-seg"><button class="${S.paperBack?'':'on'}" onclick="S.paperBack=false;flipPaper()">Fronte</button><button class="${S.paperBack?'on':''}" onclick="S.paperBack=true;flipPaper()">Retro</button></div>
+   <div class="pk-stage ${S.paperBack?'flip':''}" id="pkstage"><div class="pk-card" onclick="S.paperBack=!S.paperBack;flipPaper()">${front}${back}</div></div>
+   <div class="pk-hint">Tocca il biglietto per girarlo</div>
+   <div class="pk-spec">
+     <div><span>FORMATO</span><b>54 × 85,6 mm</b><em>Come il biglietto magnetico ANM della Linea 1</em></div>
+     <div><span>DOVE SI RITIRA</span><b>Botteghino Metrowave</b><em>Garibaldi, Toledo, Dante, Vanvitelli · dalle 20:30</em></div>
+     <div><span>COME SI USA</span><b>Convalida + QR</b><em>Timbralo ai tornelli, poi scansiona il QR sul retro per collegarlo all'app</em></div>
+   </div>
+   <div class="tk-actions">${S.ticket&&S.phase!=='pre'
+     ?`<button class="btn-white full" onclick="go('ticket')">${ic('qr',{size:20})} Vedi il QR digitale</button>`
+     :`<button class="btn-green full" onclick="go('scan',{mode:'ticket'})">${ic('qr',{size:20})} Collega il biglietto all'app</button>`}</div>
   </div>`;
 },
 recap(){
