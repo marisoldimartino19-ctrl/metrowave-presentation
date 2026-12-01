@@ -472,6 +472,17 @@ body {
 .comms-gallery { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: min-content; align-content: center; gap: clamp(.6rem, 1.4vw, 1.25rem); }
 .comms-gallery .comms-photo { height: auto; min-height: 0; aspect-ratio: 1701 / 850; }
 
+/* ---------- AFFISSIONI: due formati reali della campagna, impilati —
+   70×100 verticale (riga più alta, è il formato protagonista in banchina)
+   sopra il 6×3 orizzontale (riga più bassa, ingressi/esterno). Grid con
+   righe in fr: divide lo spazio disponibile senza mai andare in overflow,
+   a differenza di flex-grow con figli ad aspect-ratio. ---------- */
+.affissioni-formats { flex: 1; min-height: 0; display: grid; grid-template-rows: 3fr 2fr; gap: clamp(.4rem, 1svh, .8rem); }
+.affissioni-format { min-height: 0; display: grid; grid-template-rows: auto 1fr; gap: .3rem; }
+.affissioni-format__row { min-height: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: clamp(.5rem, 1.1vw, 1rem); }
+.affissioni-format--portrait .comms-photo { width: auto; height: 100%; max-width: 100%; min-height: 0; aspect-ratio: 1400 / 2000; }
+.affissioni-format--landscape .comms-photo { width: auto; height: 100%; max-width: 100%; min-height: 0; aspect-ratio: 1701 / 850; }
+
 .comms-photo { position: relative; display: block; width: 100%; height: 100%; min-height: 12rem; overflow: hidden; cursor: zoom-in; border: 1px solid rgba(242, 239, 232, .15); }
 .comms-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
 .comms-photo:hover img, .comms-photo:focus-visible img { transform: scale(1.04); }

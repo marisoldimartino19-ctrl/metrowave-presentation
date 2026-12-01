@@ -435,29 +435,47 @@
   })();
 
   /* ---------- 05 · COMUNICAZIONI (01/03) · AFFISSIONI IN METRO:
-     tripletta di poster cliccabili, stessa vista di approfondimento
-     condivisa con Ambient e Pop-up Spotify. ---------- */
-  const AFFISSIONI_CATEGORY = {
-    id: "affissioni", num: "05", title: "Affissioni in metro",
-    description: "Nelle banchine, ogni stazione annuncia il proprio genere.",
+     due formati reali della campagna affissioni — la locandina verticale
+     70×100 (banchine/corridoi) e il maxi poster orizzontale 6×3 (ingressi/
+     spazi esterni, non entra fisicamente in banchina). Due gallerie
+     separate, stessa vista di approfondimento condivisa con Ambient e
+     Pop-up Spotify. ---------- */
+  const AFFISSIONI_70X100_CATEGORY = {
+    id: "affissioni-70x100", num: "05", title: "Affissioni in metro — formato 70×100",
+    description: "Locandina verticale 70×100 cm, il formato standard per banchine e corridoi della metro.",
     type: "gallery",
     items: [
-      { src: "assets/images/posters/01-piscinola-affissione.jpg", title: "01 · Piscinola", caption: "Hip Hop / Rap — formato banchina, nei corridoi della metro." },
-      { src: "assets/images/posters/08-medaglie-d-oro-affissione.jpg", title: "08 · Medaglie d'Oro", caption: "Pop — formato banchina, nei corridoi della metro." },
-      { src: "assets/images/posters/09-vanvitelli-affissione.jpg", title: "09 · Vanvitelli", caption: "Jazz — formato banchina, nei corridoi della metro." },
+      { src: "assets/images/posters/01-piscinola-print.jpg", title: "01 · Piscinola", caption: "Hip Hop / Rap — locandina 70×100, banchine e corridoi della metro." },
+      { src: "assets/images/posters/08-medaglie-d-oro-print.jpg", title: "08 · Medaglie d'Oro", caption: "Pop — locandina 70×100, banchine e corridoi della metro." },
+      { src: "assets/images/posters/09-vanvitelli-print.jpg", title: "09 · Vanvitelli", caption: "Jazz — locandina 70×100, banchine e corridoi della metro." },
+    ],
+  };
+  const AFFISSIONI_6X3_CATEGORY = {
+    id: "affissioni-6x3", num: "05", title: "Affissioni in metro — formato 6×3",
+    description: "Maxi poster orizzontale 6×3 m, per ingressi e spazi esterni alla stazione.",
+    type: "gallery",
+    items: [
+      { src: "assets/images/posters/01-piscinola-affissione.jpg", title: "01 · Piscinola", caption: "Hip Hop / Rap — maxi poster 6×3, ingressi e spazi esterni della stazione." },
+      { src: "assets/images/posters/08-medaglie-d-oro-affissione.jpg", title: "08 · Medaglie d'Oro", caption: "Pop — maxi poster 6×3, ingressi e spazi esterni della stazione." },
+      { src: "assets/images/posters/09-vanvitelli-affissione.jpg", title: "09 · Vanvitelli", caption: "Jazz — maxi poster 6×3, ingressi e spazi esterni della stazione." },
     ],
   };
 
-  function initAffissioniGallery() {
-    $("#affissioni-gallery").innerHTML = AFFISSIONI_CATEGORY.items.map((item, i) => `
+  function initAffissioniFormatGallery(containerId, category) {
+    $(containerId).innerHTML = category.items.map((item, i) => `
       <button type="button" class="comms-photo" data-item="${i}" aria-label="Apri a tutto schermo: ${item.title}">
         ${lbItemImg(item, "w-full h-full block object-cover", true)}
         <span class="comms-photo__open" aria-hidden="true">⤢</span>
       </button>`).join("");
-    $("#affissioni-gallery").addEventListener("click", (e) => {
+    $(containerId).addEventListener("click", (e) => {
       const btn = e.target.closest("[data-item]");
-      if (btn) dvOpen(AFFISSIONI_CATEGORY, Number(btn.dataset.item));
+      if (btn) dvOpen(category, Number(btn.dataset.item));
     });
+  }
+
+  function initAffissioniGallery() {
+    initAffissioniFormatGallery("#affissioni-gallery-70x100", AFFISSIONI_70X100_CATEGORY);
+    initAffissioniFormatGallery("#affissioni-gallery-6x3", AFFISSIONI_6X3_CATEGORY);
   }
 
   /* ---------- 05 · COMUNICAZIONI (03/03) · POP-UP SPOTIFY: singolo

@@ -255,13 +255,22 @@
         <span class="col-span-3 text-right">01 / 03</span>
       </div>
 
-      <div class="flex-1 min-h-0 flex flex-col justify-center gap-6 md:gap-8">
+      <div class="flex-1 min-h-0 flex flex-col justify-center gap-4 md:gap-6">
         <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 items-end">
           <h2 class="reveal t-h1 font-display uppercase lg:col-span-7">Affissioni in metro</h2>
           <p class="reveal t-lead lg:col-span-5">Nelle banchine, ogni stazione annuncia il proprio genere.</p>
         </div>
 
-        <div class="comms-gallery reveal" id="affissioni-gallery" role="group" aria-label="Affissioni nelle banchine, una per stazione"></div>
+        <div class="affissioni-formats reveal">
+          <div class="affissioni-format affissioni-format--portrait">
+            <p class="t-label text-paper/45">Formato 70×100 — banchine e corridoi</p>
+            <div class="affissioni-format__row" id="affissioni-gallery-70x100" role="group" aria-label="Locandine 70×100, una per stazione"></div>
+          </div>
+          <div class="affissioni-format affissioni-format--landscape">
+            <p class="t-label text-paper/45">Formato 6×3 — ingressi e spazi esterni</p>
+            <div class="affissioni-format__row" id="affissioni-gallery-6x3" role="group" aria-label="Maxi poster 6×3, uno per stazione"></div>
+          </div>
+        </div>
 
         <div class="flex items-center justify-between gap-6">
           <div class="comms-meta flex items-center gap-5">
