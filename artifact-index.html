@@ -33,7 +33,8 @@
       <li><a href="#ambient" data-nav data-goto-slide="ambient" class="py-2 block hover:text-wred transition-colors">05 Ambient</a></li>
       <li><a href="#promo" data-nav data-goto-slide="promo" class="py-2 block hover:text-wred transition-colors">06 Promo</a></li>
       <li><a href="#ticket" data-nav data-goto-slide="ticket" class="py-2 block hover:text-wred transition-colors">07 Biglietto cartaceo</a></li>
-      <li><a href="#flow-1" data-nav data-goto-slide="flow-1" class="py-2 block hover:text-wred transition-colors">08 User flow</a></li>
+      <li><a href="#setup" data-nav data-goto-slide="setup" class="py-2 block hover:text-wred transition-colors">08 Allestimento</a></li>
+      <li><a href="#flow-1" data-nav data-goto-slide="flow-1" class="py-2 block hover:text-wred transition-colors">09 User flow</a></li>
     </ul>
     <span class="shrink-0 font-mono tabular-nums" id="slide-counter" aria-live="polite">01 / 17</span>
   </nav>
@@ -345,13 +346,43 @@
   </section>
 
   <!-- =====================================================
-       08 · USER FLOW — biglietto via app Spotify + esperienza
-       interattiva durante l'evento (2 blocchi, non più 6 step)
+       08 · ALLESTIMENTO IN STAZIONE — palco fisso all'interno della
+       metro, non in banchina. Foto della stazione Toledo: non un caso
+       pilota, solo il primo esempio — in futuro altre stazioni potranno
+       avere la propria foto, stesso formato. Qui si mostra solo
+       l'ambiente: gli artisti/performer sono materia di una slide
+       futura, non ancora di questa.
        ===================================================== -->
-  <section id="flow-1" data-section class="slide bg-abyss" aria-label="08 — User flow">
+  <section id="setup" data-section class="slide bg-night" aria-label="08 — Allestimento in stazione">
     <div class="slide-inner">
       <div class="section-head grid grid-cols-12 gap-4 t-label">
         <span class="col-span-2">08</span>
+        <span class="col-span-8">Allestimento in stazione</span>
+        <span class="col-span-2 text-right">Clicca la foto</span>
+      </div>
+
+      <div class="flex-1 min-h-0 grid md:grid-cols-2 gap-6 md:gap-10 items-center">
+        <div class="setup-text reveal flex flex-col gap-4 min-w-0">
+          <h2 class="t-h1 font-display uppercase leading-[0.95]">L'interno della metro<br/>diventa palco.</h2>
+          <p class="t-lead text-paper/70 max-w-[32ch]">Luci, palco e segnaletica Metro Wave trasformano gli spazi della metropolitana per la notte del festival.</p>
+          <div class="setup-meta mt-2">
+            <p class="t-label text-wred">Stazione</p>
+            <p class="font-display uppercase text-lg md:text-xl leading-none mt-1">Toledo</p>
+          </div>
+        </div>
+        <div class="setup-media reveal h-full min-h-0" id="setup-gallery"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       09 · USER FLOW — biglietto via app Spotify + esperienza
+       interattiva durante l'evento (2 blocchi, non più 6 step)
+       ===================================================== -->
+  <section id="flow-1" data-section class="slide bg-abyss" aria-label="09 — User flow">
+    <div class="slide-inner">
+      <div class="section-head grid grid-cols-12 gap-4 t-label">
+        <span class="col-span-2">09</span>
         <span class="col-span-7">User flow</span>
         <span class="col-span-3 text-right opacity-50">Prototipo interattivo</span>
       </div>

@@ -541,6 +541,27 @@
     $("#activation-gallery").addEventListener("click", () => dvOpen(AMBIENT_CATEGORY));
   }
 
+  /* ---------- 08 · ALLESTIMENTO: stessa struttura della galleria Ambient —
+     una sola fotografia, qui della stazione Toledo (prima stazione mostrata,
+     altre potranno aggiungersi in futuro con lo stesso formato). Palco fisso
+     all'interno della metro, non in banchina; niente artisti/performer qui,
+     saranno materia di una slide futura. ---------- */
+  const SETUP_CATEGORY = {
+    id: "setup-toledo", num: "08", title: "Toledo — Allestimento di palco",
+    description: "Luci, palco e segnaletica Metro Wave trasformano gli spazi della metropolitana per la notte del festival.",
+    type: "gallery",
+    items: [{ src: "assets/images/setup/toledo-allestimento.jpg", title: "Toledo", caption: "Esempio di allestimento, stazione Toledo." }],
+  };
+
+  function initSetupGallery() {
+    $("#setup-gallery").innerHTML = `
+      <button type="button" class="setup-photo" aria-label="Apri a tutto schermo: fotografia dell'allestimento scenico a Toledo">
+        ${lbItemImg(SETUP_CATEGORY.items[0], "w-full h-full block object-cover", true)}
+        <span class="setup-photo__open" aria-hidden="true">⤢</span>
+      </button>`;
+    $("#setup-gallery").addEventListener("click", () => dvOpen(SETUP_CATEGORY));
+  }
+
   /* ---------- DECK: motore di navigazione a slide ---------- */
   function initDeck() {
     const slides = $$("[data-section]");
@@ -651,6 +672,7 @@
   initTicketGallery();
   initPromoGallery();
   initActivation();
+  initSetupGallery();
   initDeck();
   initCursor();
 })();
