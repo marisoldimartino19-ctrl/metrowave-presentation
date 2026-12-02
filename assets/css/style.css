@@ -510,7 +510,16 @@ body {
 }
 .comms-photo:hover .comms-photo__open { background: var(--red); color: var(--night); }
 
-.comms-photo--contain { max-width: 20rem; margin: 0 auto; background: var(--night); }
+/* Pop-up Spotify: solo il mockup del telefono, senza riquadro né fondo
+   (PNG già scontornato con angoli trasparenti), alto quanto la slide permette */
+.comms-photo--contain {
+  width: auto; max-width: 100%; height: min(100%, calc(100svh - 11rem)); min-height: 0;
+  aspect-ratio: 765 / 1611; margin: 0 auto;
+  background: none; border: 0; overflow: visible;
+}
+.comms-photo--contain img { filter: drop-shadow(0 1.5rem 2.5rem rgba(0, 0, 0, .35)); }
+.comms-photo--contain .comms-photo__open { top: 1.25rem; right: -2.75rem; }
+.theme-green .comms-photo--contain, .theme-paper .comms-photo--contain { border: 0; }
 .comms-photo--contain img { object-fit: contain; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
 .comms-photo--contain:hover img, .comms-photo--contain:focus-visible img { transform: scale(1.03); }
 
@@ -673,3 +682,4 @@ strong, b { font-weight: 800; }
 
 /* Chiusura: firma col logo nero su bianco */
 .closing-logo { width: clamp(6rem, 12vw, 10rem); height: auto; margin-bottom: clamp(1rem, 3svh, 2rem); }
+.theme-green .comms-photo:hover .comms-photo__open { background: var(--paper); color: var(--night); }
