@@ -152,10 +152,10 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
   border: 1.5px solid rgba(242, 239, 232, .3); background: var(--night);
   box-shadow: 0 .5rem 1.5rem rgba(0,0,0,.35);
 }
-.ticket-big--fronte, .ticket-big--retro { border: 0; background: transparent; border-radius: clamp(.5rem, 1vw, .9rem); }
-.ticket-big--fronte { aspect-ratio: 1008 / 1600; }
+.ticket-big--fronte, .ticket-big--retro { border: 0; background: transparent; }
+.ticket-big--fronte { aspect-ratio: 1008 / 1596; border-radius: 6.2% / 3.9%; }
 /* retro orizzontale (54 × 85,6 mm ruotato): più basso del fronte, allineato in basso */
-.ticket-big--retro { aspect-ratio: 1600 / 1008; height: calc(clamp(14rem, 50svh, 26rem) * .55); }
+.ticket-big--retro { aspect-ratio: 1599 / 1007; border-radius: 3.9% / 6.2%; height: calc(clamp(14rem, 50svh, 26rem) * .55); }
 .ticket-big--digitale { aspect-ratio: 1578 / 2000; }
 .ticket-big img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
 .ticket-big:hover img, .ticket-big:focus-visible img { transform: scale(1.03); }
