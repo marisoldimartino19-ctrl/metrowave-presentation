@@ -670,3 +670,6 @@ strong, b { font-weight: 800; }
 .theme-green ::selection, .theme-paper ::selection { background: var(--night); color: var(--spotify); }
 
 .font-mono { font-variant-numeric: tabular-nums; }
+
+/* Chiusura: firma col logo nero su bianco */
+.closing-logo { width: clamp(6rem, 12vw, 10rem); height: auto; margin-bottom: clamp(1rem, 3svh, 2rem); }

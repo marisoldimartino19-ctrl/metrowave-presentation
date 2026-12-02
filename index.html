@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="assets/logo/metrowave-logo-black.svg" type="image/svg+xml" />
   <title>METROWAVE — Linea 1 Night Festival</title>
   <meta name="description" content="METROWAVE: Spotify × ANM Campania × Comune di Napoli. La Linea 1 della metropolitana di Napoli diventa un festival musicale notturno e itinerante in 20 stazioni." />
 
@@ -22,7 +23,7 @@
   <header class="fixed top-0 inset-x-0 z-40 h-14 bg-night border-b border-paper/10">
     <nav class="h-full flex items-center gap-4 md:gap-6 px-4 md:px-8 t-label">
       <a href="#hero" data-goto-slide="hero" class="flex items-center gap-2 font-bold shrink-0">
-        <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-paper p-1 shrink-0"><img src="assets/logo/metro-wave-logo.png" alt="" class="w-full h-full object-contain" /></span>
+        <img src="assets/logo/metrowave-logo-white.svg" alt="" class="h-6 w-auto shrink-0" />
         MW/L1
       </a>
       <ul class="flex gap-4 lg:gap-7 overflow-x-auto whitespace-nowrap min-w-0 md:mx-auto" id="nav-links">
@@ -458,9 +459,11 @@
     <!-- =====================================================
          CHIUSURA
          ===================================================== -->
-    <section id="closing" data-section class="slide bg-wred text-night" aria-label="Chiusura — Metro Wave">
+    <section id="closing" data-section class="slide theme-paper" aria-label="Chiusura — Metro Wave">
       <div class="slide-inner slide-inner--center items-center text-center">
-        <p class="font-display uppercase leading-[0.82] text-[clamp(3.5rem,13vw,13rem)]">Fuori dalle<br/>cuffie</p>
+        <!-- logo nero su fondo bianco (versione bianca solo su fondo nero) -->
+        <img src="assets/logo/metrowave-logo-black.svg" alt="Metro Wave" class="closing-logo" />
+        <p class="font-display uppercase leading-[0.82] text-[clamp(3.5rem,12vw,11rem)]">Fuori dalle<br/>cuffie</p>
         <p class="t-label mt-6">20 stazioni. 20 generi. Una notte.</p>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 border-t-2 border-night pt-4 mt-10 t-label w-full max-w-4xl mx-auto text-left">
           <span>Metrowave · L1 Napoli</span>
