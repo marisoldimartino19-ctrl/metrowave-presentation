@@ -34,7 +34,8 @@
         <li><a href="#affissioni" data-nav data-goto-slide="affissioni" class="py-2 block hover:text-wred transition-colors">05 Comunicazioni</a></li>
         <li><a href="#ticket" data-nav data-goto-slide="ticket" class="py-2 block hover:text-wred transition-colors">06 Biglietto</a></li>
         <li><a href="#setup" data-nav data-goto-slide="setup" class="py-2 block hover:text-wred transition-colors">07 Allestimento</a></li>
-        <li><a href="#flow-1" data-nav data-goto-slide="flow-1" class="py-2 block hover:text-wred transition-colors">08 User flow</a></li>
+        <li><a href="#gadget" data-nav data-goto-slide="gadget" class="py-2 block hover:text-wred transition-colors">08 Gadget</a></li>
+        <li><a href="#flow-1" data-nav data-goto-slide="flow-1" class="py-2 block hover:text-wred transition-colors">09 User flow</a></li>
       </ul>
       <span class="shrink-0 font-mono tabular-nums" id="slide-counter" aria-live="polite">01 / 17</span>
     </nav>
@@ -125,7 +126,7 @@
           <h2 class="reveal t-h1 font-display uppercase max-w-5xl">
             E se la metro non fosse il mezzo, ma <span class="hl-block bg-wred text-abyss">l&apos;evento?</span>
           </h2>
-          <p class="reveal t-lead max-w-xl">Venti fermate diventano venti palchi: si esce dalle cuffie e si vive la musica insieme, fermata dopo fermata.</p>
+          <p class="reveal t-lead max-w-xl">Pensato per chi resta sempre sulla stessa playlist: venti fermate diventano venti palchi, si esce dalle cuffie e si vive la musica insieme, fermata dopo fermata.</p>
         </div>
       </div>
     </section>
@@ -153,7 +154,7 @@
               <p class="confronto-row__label t-label">Palco</p>
               <div class="confronto-row__track">
                 <span class="confronto-row__old">Unico, centrale</span>
-                <span class="confronto-row__new">Diffuso in 20 stazioni + vagoni</span>
+                <span class="confronto-row__new">20 stazioni fisse + 4 vagoni in movimento</span>
               </div>
             </li>
             <li class="confronto-row">
@@ -181,7 +182,7 @@
               <p class="confronto-row__label t-label">Orario</p>
               <div class="confronto-row__track">
                 <span class="confronto-row__old">Serale</span>
-                <span class="confronto-row__new">Notturno, dopo la chiusura</span>
+                <span class="confronto-row__new">3 round sincronizzati — 22:00 · 23:40 · 01:20 · 03:00</span>
               </div>
             </li>
           </ul>
@@ -431,13 +432,43 @@
     </section>
 
     <!-- =====================================================
-         08 · USER FLOW — biglietto via app Spotify + esperienza
-         interattiva durante l'evento (2 blocchi, non più 6 step)
+         08 · GADGET — i 5 premi reali del prototipo Spotify (GADGETS in
+         spotify-experience/js/data.js), lungo la stessa linea a fermate
+         dell'header: non una tabella, un traguardo da raggiungere
+         esplorando stazioni e generi diversi. Ritiro fisico, non la
+         schermata di riscatto dell'app (quella resta nel prototipo).
          ===================================================== -->
-    <section id="flow-1" data-section class="slide theme-paper" aria-label="08 — User flow">
+    <section id="gadget" data-section class="slide theme-green" aria-label="08 — Gadget, i premi lungo la linea">
       <div class="slide-inner">
         <div class="section-head grid grid-cols-12 gap-4 t-label">
           <span class="col-span-2">08</span>
+          <span class="col-span-10">Gadget</span>
+        </div>
+
+        <div class="flex-1 min-h-0 flex flex-col justify-center gap-5 md:gap-7">
+          <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 items-end">
+            <h2 class="reveal t-h1 font-display uppercase lg:col-span-7">Più stazioni esplori,<br/>più porti a casa.</h2>
+            <p class="reveal t-lead lg:col-span-5">Ogni soglia di punti sblocca un gadget fisico, da ritirare lungo la linea.</p>
+          </div>
+
+          <div class="gadget-line reveal" id="gadget-line" role="list" aria-label="I 5 gadget, in ordine di soglia punti"></div>
+
+          <div class="flex items-center justify-between gap-6">
+            <p class="t-label text-paper/65">I punti si accumulano nell'app Spotify durante la notte</p>
+            <p class="t-label text-paper/65">Ritiro: Garibaldi · Toledo · Museo</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         09 · USER FLOW — biglietto via app Spotify + esperienza
+         interattiva durante l'evento (2 blocchi, non più 6 step)
+         ===================================================== -->
+    <section id="flow-1" data-section class="slide theme-paper" aria-label="09 — User flow">
+      <div class="slide-inner">
+        <div class="section-head grid grid-cols-12 gap-4 t-label">
+          <span class="col-span-2">09</span>
           <span class="col-span-7">User flow</span>
           <span class="col-span-3 text-right opacity-50">Prototipo interattivo</span>
         </div>

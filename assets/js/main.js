@@ -568,6 +568,44 @@
     $("#setup-gallery").addEventListener("click", () => dvOpen(SETUP_CATEGORY));
   }
 
+  /* ---------- 08 · GADGET: i 5 premi reali del prototipo Spotify (GADGETS
+     in spotify-experience/js/data.js), mostrati come fermate lungo la
+     linea — non una tabella. Icone identiche a quelle dell'app
+     (spotify-experience/js/icons.js), stesso linguaggio visivo. ---------- */
+  const GADGET_ICONS = {
+    medal: '<circle cx="12" cy="14.5" r="5.8"/><path d="M8.6 9.8 6 3h4l2 4.5L14 3h4l-2.6 6.8"/>',
+    bag: '<path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/>',
+    map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',
+    phones: '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>',
+    disc: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/>',
+  };
+  const gadgetIcon = (name) =>
+    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${GADGET_ICONS[name]}</svg>`;
+
+  const GADGETS = [
+    { p: 300, t: "Spilla smaltata", d: "Nel colore della tua stazione", i: "medal" },
+    { p: 700, t: "Tote bag Metrowave", d: "Serigrafia della Linea 1", i: "bag" },
+    { p: 1200, t: "Poster Linea 1", d: "Tiratura numerata 50×70", i: "map" },
+    { p: 1500, t: "Cuffie Metrowave", d: "Edizione limitata", i: "phones", soldout: true },
+    { p: 2000, t: 'Flexi-disc "Live from Linea 1"', d: "I set migliori della notte", i: "disc" },
+  ];
+
+  function initGadgetLine() {
+    const field = $("#gadget-line");
+    if (!field) return;
+    field.innerHTML = GADGETS.map((g, i) => {
+      const isLast = i === GADGETS.length - 1;
+      return `
+      <div class="gadget-stop${isLast ? " gadget-stop--last" : ""}" role="listitem">
+        <span class="gadget-stop__dot">${gadgetIcon(g.i)}</span>
+        <span class="gadget-stop__pt t-label">${g.p} pt</span>
+        <span class="gadget-stop__name font-display uppercase">${g.t}</span>
+        <span class="gadget-stop__desc">${g.d}</span>
+        ${g.soldout ? '<span class="gadget-stop__tag t-label">Esaurite</span>' : ""}
+      </div>`;
+    }).join("");
+  }
+
   /* ---------- DECK: motore di navigazione a slide ---------- */
   function initDeck() {
     const slides = $$("[data-section]");
@@ -689,6 +727,7 @@
   initActivation();
   initSpotifyPromoGallery();
   initSetupGallery();
+  initGadgetLine();
   initDeck();
   initCursor();
 })();
