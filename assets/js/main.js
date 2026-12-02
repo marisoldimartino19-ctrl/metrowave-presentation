@@ -8,7 +8,7 @@
   const STATIONS = window.METROWAVE_STATIONS;
   const PRIMARY = window.METROWAVE_PRIMARY;
   const PAIRINGS = window.METROWAVE_PAIRINGS;
-  const NIGHT = "#07070C";
+  const NIGHT = "#000000";
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -80,9 +80,8 @@
     const title = $("#hero-title");
     $$("[data-split]", title).forEach((word, w) => {
       const chars = word.textContent.trim(); // il testo reale resta nel markup: se lo script non parte, la cover è comunque completa
-      const outline = word.hasAttribute("data-outline");
       word.innerHTML = [...chars]
-        .map((ch, i) => `<span class="hero-letter${outline ? " outline" : ""}" style="--i:${i + w * 5}">${ch}</span>`)
+        .map((ch, i) => `<span class="hero-letter" style="--i:${i + w * 5}">${ch}</span>`)
         .join("");
     });
 
@@ -509,7 +508,7 @@
     const classes = ["ticket-big--fronte", "ticket-big--retro"];
     $("#ticket-showcase").innerHTML = TICKET_GALLERY.map((item, i) => `
       <button type="button" class="ticket-big ${classes[i]}" data-item="${i}" aria-label="Apri a tutto schermo: ${item.title}, ${item.place}">
-        ${lbItemImg(item, "w-full h-full block object-cover", true)}
+        <span class="ticket-big__media">${lbItemImg(item, "w-full h-full block object-cover", true)}</span>
         <span class="ticket-big__tag t-label">${item.place}</span>
       </button>`).join("");
     $("#ticket-showcase").addEventListener("click", (e) => {
@@ -519,7 +518,7 @@
 
     $("#ticket-showcase-digital").innerHTML = TICKET_DIGITAL.map((item, i) => `
       <button type="button" class="ticket-big ticket-big--digitale" data-item="${i}" aria-label="Apri a tutto schermo: ${item.title}">
-        ${lbItemImg(item, "w-full h-full block object-cover", true)}
+        <span class="ticket-big__media">${lbItemImg(item, "w-full h-full block object-cover", true)}</span>
         <span class="ticket-big__tag t-label">${item.place}</span>
       </button>`).join("");
     $("#ticket-showcase-digital").addEventListener("click", (e) => {
@@ -581,7 +580,15 @@
     let current = 0;
     let animating = false;
 
+    // una fermata della Linea 1 per ogni slide
+    progress.insertAdjacentHTML("beforeend", slides.map(() => '<i class="l1-progress__stop"></i>').join(""));
+    const stops = $$(".l1-progress__stop", progress);
+
     const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Il contenitore del deck non deve mai scorrere da solo (focus, ancore)
+    const frame = $(".deck");
+    frame?.addEventListener("scroll", () => { frame.scrollLeft = 0; frame.scrollTop = 0; });
 
     function revealIn(slide) {
       $$(".reveal", slide).forEach((el) => el.classList.add("is-in"));
@@ -609,7 +616,8 @@
 
     function updateChrome() {
       counter.textContent = `${pad(current + 1)} / ${pad(total)}`;
-      progress.style.width = `${((current + 1) / total) * 100}%`;
+      progress.style.setProperty("--p", total > 1 ? current / (total - 1) : 0);
+      stops.forEach((st, i) => { st.classList.toggle("is-past", i < current); st.classList.toggle("is-current", i === current); });
       prevBtn.disabled = current === 0;
       nextBtn.disabled = current === total - 1;
       const activeId = slides[current].id;

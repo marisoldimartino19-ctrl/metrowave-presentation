@@ -3,12 +3,12 @@
    ========================================================= */
 
 :root {
-  --night: #07070c;
-  --abyss: #0a0f2e;
-  --paper: #f2efe8;
-  --red: #ff2d1f;
+  --night: #000000;
+  --abyss: #000000;
+  --paper: #ffffff;
+  --red: #1ed760; /* accento unico del sistema: verde Spotify */
   --spotify: #1ed760;
-  --line: rgba(242, 239, 232, 0.14);
+  --line: rgba(255, 255, 255, 0.14);
 }
 
 /* ---------- LAYOUT: presentazione a slide ----------
@@ -26,7 +26,7 @@
 @media (min-width: 768px) { :root { --gutter: 2rem; } }
 @media (min-width: 1536px) { :root { --gutter: 3rem; } }
 
-html, body { height: 100%; overscroll-behavior: none; }
+html, body { height: 100%; overflow: hidden; overflow: clip; overscroll-behavior: none; }
 
 .deck {
   position: relative;
@@ -34,6 +34,7 @@ html, body { height: 100%; overscroll-behavior: none; }
   height: 100vh;
   height: 100svh;
   overflow: hidden;
+  overflow: clip; /* il deck non deve mai scorrere da solo (ancore, focus) */
 }
 
 .slide {
@@ -76,8 +77,8 @@ html, body { height: 100%; overscroll-behavior: none; }
 .deck-nav { position: fixed; right: clamp(1rem, 3vw, 2rem); bottom: clamp(1rem, 3vh, 2rem); z-index: 50; display: flex; gap: .6rem; }
 .deck-nav-btn {
   width: 3rem; height: 3rem; display: grid; place-items: center;
-  background: var(--night); color: var(--paper); border: 1.5px solid rgba(242, 239, 232, .35);
-  font-size: 18px; font-family: "JetBrains Mono", monospace;
+  background: var(--night); color: var(--paper); border: 1.5px solid rgba(255, 255, 255, .35);
+  font-size: 18px; font-family: "Figtree", sans-serif;
   transition: background .2s, color .2s, border-color .2s, opacity .2s;
 }
 .deck-nav-btn:hover, .deck-nav-btn:focus-visible { background: var(--paper); color: var(--night); border-color: var(--paper); }
@@ -142,28 +143,34 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
   align-items: stretch; gap: clamp(1.25rem, 3vw, 2.5rem);
 }
 .ticket-compare__col { display: flex; flex-direction: column; gap: .85rem; min-width: 0; }
-.ticket-compare__label { color: rgba(242, 239, 232, .45); }
-.ticket-compare__divider { width: 1px; align-self: stretch; background: rgba(242, 239, 232, .15); }
+.ticket-compare__label { color: rgba(255, 255, 255, .7); }
+.ticket-compare__divider { width: 1px; align-self: stretch; background: rgba(255, 255, 255, .15); }
 .ticket-showcase { flex: 1 1 auto; display: flex; align-items: flex-end; gap: clamp(1.25rem, 3vw, 2.5rem); min-width: 0; }
 .ticket-showcase-digital { flex: 1 1 auto; display: flex; align-items: flex-end; min-width: 0; }
+/* Il biglietto è il protagonista: niente cornice, angoli arrotondati
+   come l'oggetto reale, etichetta (Fronte/Retro/Digitale) SOTTO
+   l'immagine, mai sopra le informazioni del biglietto. */
 .ticket-big {
-  position: relative; display: block; overflow: hidden; cursor: zoom-in;
-  height: clamp(14rem, 50svh, 26rem);
-  border: 1.5px solid rgba(242, 239, 232, .3); background: var(--night);
-  box-shadow: 0 .5rem 1.5rem rgba(0,0,0,.35);
+  position: relative; display: flex; flex-direction: column; gap: .6rem;
+  cursor: zoom-in; background: none; border: 0; padding: 0; text-align: left;
+  --h: clamp(14rem, 46svh, 24rem);
 }
-.ticket-big--fronte, .ticket-big--retro { border: 0; background: transparent; }
-.ticket-big--fronte { aspect-ratio: 1008 / 1596; border-radius: 6.2% / 3.9%; }
+.ticket-big__media {
+  display: block; height: var(--h); overflow: hidden;
+  box-shadow: 0 .75rem 2rem rgba(0,0,0,.45);
+  transition: transform .4s cubic-bezier(.2,.8,.2,1);
+}
+.ticket-big--fronte .ticket-big__media { aspect-ratio: 1008 / 1596; border-radius: 6.2% / 3.9%; }
 /* retro orizzontale (54 × 85,6 mm ruotato): più basso del fronte, allineato in basso */
-.ticket-big--retro { aspect-ratio: 1599 / 1007; border-radius: 3.9% / 6.2%; height: calc(clamp(14rem, 50svh, 26rem) * .55); }
-.ticket-big--digitale { aspect-ratio: 1578 / 2000; }
-.ticket-big img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
-.ticket-big:hover img, .ticket-big:focus-visible img { transform: scale(1.03); }
-.ticket-big:focus-visible { outline: 2px solid var(--paper); outline-offset: -2px; }
-.ticket-big__tag {
-  position: absolute; left: 0; right: 0; bottom: 0; padding: .6rem .85rem;
-  background: linear-gradient(to top, rgba(7,7,12,.92) 40%, rgba(7,7,12,0));
-}
+.ticket-big--retro .ticket-big__media { aspect-ratio: 1599 / 1007; border-radius: 3.9% / 6.2%; height: calc(var(--h) * .55); }
+.ticket-big--digitale .ticket-big__media { aspect-ratio: 1578 / 2000; border-radius: .9rem; }
+.ticket-big img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ticket-big:hover .ticket-big__media, .ticket-big:focus-visible .ticket-big__media { transform: translateY(-4px); }
+.ticket-big:focus-visible { outline: none; }
+.ticket-big:focus-visible .ticket-big__media { outline: 2px solid var(--red); outline-offset: 3px; }
+.ticket-big__tag { color: rgba(255, 255, 255, .75); }
+.ticket-big:hover .ticket-big__tag { color: var(--red); }
+@media (prefers-reduced-motion: reduce) { .ticket-big__media { transition: none; } }
 
 @media (max-width: 860px) {
   .ticket-compare { grid-template-columns: 1fr; }
@@ -171,16 +178,13 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
 }
 
 /* ---------- SISTEMA TIPOGRAFICO DEFINITIVO ----------
-   Tre famiglie, ruoli fissi, pesi espliciti (Outfit non ha un
-   "regular" caricato: senza un peso esplicito il browser userebbe
-   un fallback indefinito — ExtraBold è il peso di base corretto
-   per ogni titolo Outfit del progetto; i ruoli che richiedono un
-   peso diverso lo sovrascrivono qui sotto, non con utility Tailwind
-   combinate, per evitare ambiguità di cascata con lo stylesheet
-   del CDN). */
-.font-display { font-weight: 800; } /* Outfit ExtraBold: peso di base dei titoli */
-.t-label { font-weight: 500; }       /* JetBrains Mono Medium: dati ed etichette */
-.t-label-strong { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; } /* dati da evidenziare */
+   Due sole famiglie, le stesse del biglietto e del prototipo Spotify
+   (assets/fonts, self-hosted): Inter Tight Black per i titoli,
+   Figtree per tutto il resto — testo, etichette e dati (le etichette
+   in Figtree Bold maiuscolo spaziato, cifre tabellari). */
+.font-display { font-weight: 900; letter-spacing: -.01em; word-spacing: .06em; }
+.t-label { font-weight: 700; }       /* Figtree Bold maiuscolo spaziato: dati ed etichette */
+.t-label-strong { font-family: "Figtree", sans-serif; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; font-weight: 700; } /* dati da evidenziare */
 
 /* ---------- SCALA TIPOGRAFICA ----------
    Titoli massimalisti con tetto massimo: non invadono mai
@@ -198,7 +202,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
    (grande solo quando lo spazio lo permette), .t-h2 è il
    sottotitolo, il corpo testo resta su .t-lead/.t-body. */
 .t-kicker { font-size: clamp(1.6rem, min(2.4vw, 5.2svh), 2.75rem); line-height: 1; letter-spacing: -.005em; font-weight: 800; }
-.t-h1 { font-size: clamp(2.1rem, min(5vw, 9svh), 5.5rem); line-height: .96; letter-spacing: -.01em; text-wrap: balance; font-weight: 900; }
+.t-h1 { font-size: clamp(2.1rem, min(5vw, 9svh), 5.5rem); line-height: 1.02; letter-spacing: -.01em; text-wrap: balance; font-weight: 900; }
 /* .t-h1--long: titoli di più parole (es. "Biglietto cartaceo e biglietto digitale")
    restano su 2 righe anche in viewport bassi, invece di spezzarsi su 3-4 righe. */
 .t-h1--long { font-size: clamp(1.9rem, min(3.4vw, 6.5svh), 4rem); }
@@ -213,7 +217,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
    allineamento diversi invece di un blocco titolo uniforme — stesso
    principio del poster Medaglie d'Oro (scala variabile, non un paragrafo
    a compensare lo spazio). */
-.insight-line { font-family: "Outfit", sans-serif; font-weight: 900; line-height: .86; letter-spacing: -.01em; }
+.insight-line { font-family: "Inter Tight", sans-serif; font-weight: 900; line-height: .86; letter-spacing: -.015em; }
 .insight-line--a { font-size: clamp(2.2rem, 9svh, 6.5rem); color: var(--paper); opacity: .82; }
 .insight-line--b { font-size: clamp(3.4rem, 15svh, 11rem); margin-left: auto; margin-block: clamp(.5rem, 2.2svh, 1.5rem); text-align: right; }
 .insight-line--c { font-size: clamp(2rem, 7svh, 5rem); opacity: .7; }
@@ -236,7 +240,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
 .confronto-legend span:last-child { flex: 1; opacity: 1; }
 .confronto { display: flex; flex-direction: column; gap: clamp(.8rem, 2svh, 1.3rem); }
 .confronto-row__label { margin-bottom: .4rem; opacity: .5; }
-.confronto-row__track { display: flex; align-items: stretch; min-height: clamp(2.6rem, 6svh, 3.6rem); background: rgba(242, 239, 232, .05); }
+.confronto-row__track { display: flex; align-items: stretch; min-height: clamp(2.6rem, 6svh, 3.6rem); background: rgba(255, 255, 255, .05); }
 .confronto-row__old {
   flex: 0 0 30%; display: flex; align-items: center; min-width: 0;
   padding-inline: clamp(.75rem, 1.5vw, 1.25rem); border-right: 1px solid var(--line);
@@ -250,9 +254,9 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
 }
 
 .t-md   { font-size: clamp(1.6rem, 2.4vw, 2.5rem); line-height: .95; }
-.t-lead { font-size: clamp(1.125rem, 1.45vw, 1.5rem); line-height: 1.4; max-width: 38ch; }
-.t-body { font-size: 1rem; line-height: 1.6; max-width: 60ch; }
-.t-label { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+.t-lead { font-size: clamp(1rem, 1.25vw, 1.3rem); line-height: 1.4; max-width: 38ch; font-weight: 600; }
+.t-body { font-size: .9375rem; line-height: 1.6; max-width: 60ch; font-weight: 500; }
+.t-label { font-family: "Figtree", sans-serif; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
 
 body {
   background: var(--night);
@@ -282,11 +286,25 @@ body {
 /* ---------- HERO ---------- */
 /* Proporzioni monumentali originali (23vw). Il tetto in svh entra
    in gioco solo su schermi bassi, per non spingere fuori la info grid. */
-.hero-title { display: flex; flex-direction: column; gap: .1em; }
-.claim { margin-top: -.25rem; }
+/* METRO / WAVE impilate e allineate a sinistra, come sul biglietto;
+   WAVE in verde pieno (accento unico del sistema), niente contorno. */
+.hero-title { display: flex; flex-direction: column; gap: 0; align-items: flex-start; }
+.claim { margin-top: clamp(.6rem, 1.6svh, 1rem); }
+.hero-main {
+  flex: 1 1 auto; min-height: 0;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; align-content: center;
+  gap: clamp(1.5rem, 5vw, 6rem);
+}
+.hero-main .hero-manifesto { justify-self: end; max-width: 30rem; padding-bottom: .25rem; }
+.hero-main .hero-manifesto__lead .bg-wred { white-space: nowrap; }
+.hero-main .hero-manifesto__lead { font-size: clamp(1rem, 1.45vw, 1.4rem); line-height: 1.25; }
+@media (max-width: 860px) {
+  .hero-main { grid-template-columns: 1fr; align-items: start; }
+  .hero-main .hero-manifesto { justify-self: start; }
+}
 .hero-word {
-  font-size: clamp(3rem, min(15vw, 17svh), 13rem);
-  line-height: 0.86;
+  font-size: clamp(3rem, min(17vw, 27svh), 19rem);
+  line-height: 0.84;
   letter-spacing: -0.02em;
   font-weight: 900;
 }
@@ -299,12 +317,7 @@ body {
   transition: transform 0.35s cubic-bezier(.2,.8,.2,1), color 0.35s;
   will-change: transform;
 }
-.hero-letter.outline {
-  color: transparent;
-  -webkit-text-stroke: 2px var(--paper);
-}
-.hero-letter.outline:hover,
-.hero-letter.outline.is-hot { color: var(--spotify); -webkit-text-stroke-color: var(--spotify); }
+.hero-word--accent .hero-letter { color: color-mix(in srgb, var(--paper) calc(var(--f) * 100%), var(--spotify)); }
 
 /* Onda idle quando il puntatore è fermo */
 .hero-idle .hero-letter { animation: idle-wave 2.6s ease-in-out infinite; animation-delay: calc(var(--i) * 0.12s); }
@@ -330,10 +343,10 @@ body {
 .hero-manifesto__lead { font-size: clamp(1rem, 1.6vw, 1.35rem); font-weight: 700; line-height: 1.3; max-width: 46ch; }
 .hero-manifesto__stats {
   display: flex; flex-wrap: wrap; gap: clamp(1rem, 3vw, 2.25rem);
-  font-family: "JetBrains Mono", monospace; font-size: clamp(.72rem, 1vw, .88rem);
+  font-family: "Figtree", sans-serif; font-size: clamp(.72rem, 1vw, .88rem);
   text-transform: uppercase; letter-spacing: .08em; opacity: .85;
 }
-.hero-manifesto__stats strong { font-weight: 900; font-size: 1.4em; margin-right: .35em; font-family: "Outfit", sans-serif; opacity: 1; }
+.hero-manifesto__stats strong { font-weight: 900; font-size: 1.4em; margin-right: .35em; font-family: "Inter Tight", sans-serif; opacity: 1; }
 .hero-manifesto__stats .text-wred strong { color: var(--red); }
 
 /* ---------- MARQUEE ---------- */
@@ -396,7 +409,7 @@ body {
   flex-shrink: 0;
   border: 1.5px dashed currentColor;
   opacity: .45;
-  font-family: "JetBrains Mono", monospace;
+  font-family: "Figtree", sans-serif;
   font-size: 9px;
   letter-spacing: .12em;
   line-height: 1.3;
@@ -470,7 +483,7 @@ body {
    trattamento foto condiviso (comms-photo), più la griglia a tre riquadri
    usata solo da Affissioni. Due colonne nelle slide Ambient/Spotify: testo
    a sinistra, fotografia a destra — mai sovrapposti. */
-.comms-meta__divider { width: 1px; align-self: stretch; background: rgba(242, 239, 232, .2); }
+.comms-meta__divider { width: 1px; align-self: stretch; background: rgba(255, 255, 255, .2); }
 
 .comms-gallery { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: min-content; align-content: center; gap: clamp(.6rem, 1.4vw, 1.25rem); }
 .comms-gallery .comms-photo { height: auto; min-height: 0; aspect-ratio: 1701 / 850; }
@@ -486,7 +499,7 @@ body {
 .affissioni-format--portrait .comms-photo { width: auto; height: 100%; max-width: 100%; min-height: 0; aspect-ratio: 1400 / 2000; }
 .affissioni-format--landscape .comms-photo { width: auto; height: 100%; max-width: 100%; min-height: 0; aspect-ratio: 1701 / 850; }
 
-.comms-photo { position: relative; display: block; width: 100%; height: 100%; min-height: 12rem; overflow: hidden; cursor: zoom-in; border: 1px solid rgba(242, 239, 232, .15); }
+.comms-photo { position: relative; display: block; width: 100%; height: 100%; min-height: 12rem; overflow: hidden; cursor: zoom-in; border: 1px solid rgba(255, 255, 255, .15); }
 .comms-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
 .comms-photo:hover img, .comms-photo:focus-visible img { transform: scale(1.04); }
 .comms-photo:focus-visible { outline: 2px solid var(--paper); outline-offset: -2px; }
@@ -503,7 +516,7 @@ body {
 
 /* ---------- ALLESTIMENTO ----------
    Stessa struttura della foto Ambient (testo + foto, mai sovrapposti). */
-.setup-photo { position: relative; display: block; width: 100%; height: 100%; min-height: 12rem; overflow: hidden; cursor: zoom-in; border: 1px solid rgba(242, 239, 232, .15); }
+.setup-photo { position: relative; display: block; width: 100%; height: 100%; min-height: 12rem; overflow: hidden; cursor: zoom-in; border: 1px solid rgba(255, 255, 255, .15); }
 .setup-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
 .setup-photo:hover img, .setup-photo:focus-visible img { transform: scale(1.04); }
 .setup-photo:focus-visible { outline: 2px solid var(--paper); outline-offset: -2px; }
@@ -537,7 +550,7 @@ body.lightbox-open { overflow: hidden; }
 .lightbox-nav {
   position: absolute; top: 50%; transform: translateY(-50%);
   width: 3rem; height: 3rem; display: grid; place-items: center; font-size: 16px;
-  color: var(--paper); background: var(--night); border: 1px solid rgba(242, 239, 232, .35);
+  color: var(--paper); background: var(--night); border: 1px solid rgba(255, 255, 255, .35);
   transition: background .25s, color .25s;
 }
 .lightbox-nav:hover, .lightbox-nav:focus-visible { background: var(--paper); color: var(--night); }
@@ -569,9 +582,9 @@ body.overlay-open { overflow: hidden; }
 .detail-media--portrait { height: 100%; width: auto; max-width: 100%; object-fit: contain; }
 .detail-placeholder {
   width: min(100%, 48rem); aspect-ratio: 16 / 9;
-  border: 1.5px dashed rgba(242, 239, 232, .3);
+  border: 1.5px dashed rgba(255, 255, 255, .3);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
-  color: rgba(242, 239, 232, .5);
+  color: rgba(255, 255, 255, .5);
 }
 .detail-placeholder__glyph { font-size: 2.2rem; }
 .detail-footer { display: flex; justify-content: space-between; gap: 1rem; padding-top: 1rem; max-width: 1200px; margin: 0 auto; width: 100%; }
@@ -603,3 +616,57 @@ body.overlay-open { overflow: hidden; }
 
 /* Le card usano sia il reveal sia l'hover a colore */
 .station-card.reveal { transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1), background .35s, color .35s; }
+
+/* ---------- LINEA 1: barra di avanzamento a fermate ----------
+   Stesso motivo del biglietto (linea con fermate, fermata attiva in
+   verde): ogni slide è una fermata, il tratto percorso è pieno. */
+.l1-progress {
+  --p: 0;
+  position: absolute; left: var(--gutter); right: var(--gutter); bottom: -5px; height: 10px;
+  display: flex; justify-content: space-between; align-items: center; pointer-events: none;
+}
+.l1-progress::before, .l1-progress__fill {
+  content: ""; position: absolute; left: 0; top: 50%; height: 2px; transform: translateY(-50%);
+}
+.l1-progress::before { right: 0; background: rgba(255, 255, 255, .2); }
+.l1-progress__fill { width: calc(var(--p) * 100%); background: var(--paper); transition: width .5s cubic-bezier(.2,.8,.2,1); }
+.l1-progress__stop {
+  position: relative; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--night); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .45);
+  transition: transform .3s, background .3s, box-shadow .3s;
+}
+.l1-progress__stop.is-past { background: var(--paper); box-shadow: none; }
+.l1-progress__stop.is-current { background: var(--red); box-shadow: 0 0 0 3px var(--night); transform: scale(1.7); }
+@media (prefers-reduced-motion: reduce) { .l1-progress__fill, .l1-progress__stop { transition: none; } }
+
+/* ---------- PESO DEL TESTO ----------
+   Figtree Medium come peso di base: il Regular su fondo nero e a
+   distanza di proiezione risulta troppo sottile. */
+body { font-weight: 500; }
+strong, b { font-weight: 800; }
+
+/* ---------- RITMO DEI FONDI ----------
+   Palette primaria del sistema: nero, verde Spotify, carta.
+   Il nero resta la base; le slide "manifesto" passano al verde
+   (come la card poster dell'app), quelle di contenuto alla carta
+   (come i simboli stampati). Dentro una slide colorata l'inchiostro
+   diventa nero e le utility pensate per il fondo scuro si invertono. */
+.theme-green { background: var(--spotify); --line: rgba(0, 0, 0, .2); }
+.theme-paper { background: var(--paper);   --line: rgba(0, 0, 0, .16); }
+.theme-green, .theme-paper { color: var(--night); }
+.theme-green .text-paper, .theme-paper .text-paper { color: var(--night); }
+.theme-green [class*="text-paper/"], .theme-paper [class*="text-paper/"] { color: rgba(0, 0, 0, .72); }
+.theme-green [class*="border-paper"], .theme-paper [class*="border-paper"] { border-color: rgba(0, 0, 0, .2); }
+/* accento: su carta resta verde (blocchi) ma il testo verde diventa nero per contrasto;
+   su verde l'evidenziatore diventa un blocco nero con testo verde */
+.theme-paper .text-wred, .theme-paper .text-spotify { color: var(--night); }
+.theme-green .text-wred, .theme-green .text-spotify { color: var(--night); }
+.theme-green .bg-wred { background: var(--night); color: var(--spotify); }
+.theme-green .insight-line--a, .theme-green .insight-line--c { color: var(--night); }
+.theme-paper .concept-stops .symbol { color: var(--night); }
+.theme-green .comms-photo, .theme-paper .comms-photo { border-color: rgba(0, 0, 0, .2); }
+.theme-paper .spotify-embed__phone { box-shadow: 0 1.5rem 3.5rem rgba(0, 0, 0, .28); }
+.theme-paper .spotify-embed__cta { background: var(--night); color: var(--spotify); }
+.theme-green ::selection, .theme-paper ::selection { background: var(--night); color: var(--spotify); }
+
+.font-mono { font-variant-numeric: tabular-nums; }

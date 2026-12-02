@@ -6,9 +6,8 @@
   <title>METROWAVE — Linea 1 Night Festival</title>
   <meta name="description" content="METROWAVE: Spotify × ANM Campania × Comune di Napoli. La Linea 1 della metropolitana di Napoli diventa un festival musicale notturno e itinerante in 20 stazioni." />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <!-- Font del sistema Metro Wave (gli stessi del biglietto e del prototipo Spotify), self-hosted -->
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
 
   <script src="https://cdn.tailwindcss.com/3.4.16"></script>
   <script src="assets/js/tailwind-config.js"></script>
@@ -20,7 +19,7 @@
   <div class="toast t-label" id="toast" role="status" aria-live="polite"></div>
 
   <!-- HEADER: indice + contatore slide -->
-  <header class="fixed top-0 inset-x-0 z-40 h-14 bg-night/90 backdrop-blur-md border-b border-paper/10">
+  <header class="fixed top-0 inset-x-0 z-40 h-14 bg-night border-b border-paper/10">
     <nav class="h-full flex items-center gap-4 md:gap-6 px-4 md:px-8 t-label">
       <a href="#hero" data-goto-slide="hero" class="flex items-center gap-2 font-bold shrink-0">
         <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-paper p-1 shrink-0"><img src="assets/logo/metro-wave-logo.png" alt="" class="w-full h-full object-contain" /></span>
@@ -38,7 +37,8 @@
       </ul>
       <span class="shrink-0 font-mono tabular-nums" id="slide-counter" aria-live="polite">01 / 17</span>
     </nav>
-    <div class="absolute left-0 bottom-0 h-0.5 bg-wred" id="progress" style="width:0%"></div>
+    <!-- Linea 1 come barra di avanzamento: una fermata per slide, la corrente in verde (motivo del biglietto) -->
+    <div class="l1-progress" id="progress" aria-hidden="true"><span class="l1-progress__fill"></span></div>
   </header>
 
   <!-- DECK: ogni .slide è una schermata a sé -->
@@ -50,7 +50,6 @@
     <section id="hero" data-section class="slide bg-night overflow-hidden" aria-label="Cover — Metro Wave">
       <div class="hero-field" id="hero-field" aria-hidden="true"></div>
       <div class="slide-inner relative z-10">
-        <span class="inline-flex items-center justify-center w-14 h-14 md:w-16 md:h-16 rounded-lg bg-paper p-2 shrink-0"><img src="assets/logo/metro-wave-logo.png" alt="Metro Wave" class="w-full h-full object-contain" /></span>
 
         <div class="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-2 border-y border-paper/15 py-2 t-label">
           <span>Spotify</span>
@@ -59,30 +58,34 @@
           <span class="md:text-right"><span class="text-wred">●</span> Live <span id="clock">00:00</span> NA</span>
         </div>
 
-        <h1 class="hero-title font-display uppercase select-none hero-idle" id="hero-title" aria-label="Metro Wave">
-          <span class="hero-word block" data-split aria-hidden="true">METRO</span>
-          <span class="hero-word block text-right" data-split data-outline aria-hidden="true">WAVE</span>
-        </h1>
+        <!-- Titolo a sinistra, manifesto a destra allineato alla base di WAVE:
+             la composizione occupa tutta la larghezza invece di pesare a sinistra -->
+        <div class="hero-main">
+          <div>
+            <h1 class="hero-title font-display uppercase select-none hero-idle" id="hero-title" aria-label="Metro Wave">
+              <span class="hero-word block" data-split aria-hidden="true">METRO</span>
+              <span class="hero-word hero-word--accent block" data-split aria-hidden="true">WAVE</span>
+            </h1>
+            <p class="claim t-label text-paper/80">20 stazioni. 20 generi. Una notte.</p>
+          </div>
 
-        <p class="claim t-label text-paper/70">20 stazioni. 20 generi. Una notte.</p>
-
-        <div class="marquee bg-wred text-night font-display uppercase text-xl md:text-3xl border-y-2 border-night -mx-4 md:-mx-8" id="marquee-genres"></div>
-
-        <div class="hero-manifesto">
-          <p class="hero-manifesto__lead">La Linea 1 chiude al pubblico. E apre il primo festival che si vive <span class="bg-wred text-night px-1">in movimento</span>.</p>
-          <div class="hero-manifesto__stats">
-            <span><strong>20</strong>stazioni</span>
-            <span><strong>20</strong>generi</span>
-            <span class="text-wred"><strong>00:00—05:00</strong></span>
+          <div class="hero-manifesto">
+            <p class="hero-manifesto__lead">La Linea 1 chiude al pubblico. E apre il primo festival che si vive <span class="bg-wred text-night px-1">in movimento</span>.</p>
+            <div class="hero-manifesto__stats">
+              <span><strong>20</strong>stazioni</span>
+              <span><strong>20</strong>generi</span>
+              <span class="text-wred"><strong>00:00—05:00</strong></span>
+            </div>
           </div>
         </div>
 
-        <div class="mt-auto pt-2 flex items-center gap-4">
+        <div class="marquee bg-wred text-night font-display uppercase text-xl md:text-3xl border-y-2 border-night -mx-4 md:-mx-8" id="marquee-genres"></div>
+
+        <div class="mt-auto pt-2 flex items-center gap-4 pr-28 md:pr-32">
           <span class="t-label shrink-0">L1</span>
           <div class="relative flex-1 h-px bg-paper/30">
             <div class="absolute inset-0 flex justify-between items-center" id="hero-line"></div>
           </div>
-          <button type="button" data-goto-slide="insight" class="t-label shrink-0 hover:text-wred">Inizia →</button>
         </div>
       </div>
     </section>
@@ -90,7 +93,7 @@
     <!-- =====================================================
          01 · INSIGHT
          ===================================================== -->
-    <section id="insight" data-section class="slide bg-night" aria-label="01 — Insight">
+    <section id="insight" data-section class="slide theme-green" aria-label="01 — Insight">
       <div class="slide-inner relative z-10">
         <div class="section-head grid grid-cols-12 gap-4 t-label">
           <span class="col-span-2">01</span>
@@ -108,7 +111,7 @@
     <!-- =====================================================
          02 · CONCEPT & IDEA
          ===================================================== -->
-    <section id="concept" data-section class="slide bg-abyss" aria-label="02 — Concept, l'idea">
+    <section id="concept" data-section class="slide theme-paper" aria-label="02 — Concept, l'idea">
       <div class="slide-inner relative z-10">
         <div class="section-head grid grid-cols-12 gap-4 t-label">
           <span class="col-span-2">02</span>
@@ -223,7 +226,7 @@
 
         <div class="flex items-end justify-between gap-6 mb-4 md:mb-6">
           <h2 class="t-kicker font-display uppercase">20 stazioni. 20 generi.</h2>
-          <p class="t-label text-paper/50 text-right shrink-0">Da Piscinola<br/>a Centro Direzionale</p>
+          <p class="t-label text-paper/80 text-right shrink-0">Da Piscinola<br/>a Centro Direzionale</p>
         </div>
 
         <div class="flex-1 min-h-0 grid grid-cols-5 grid-rows-2 gap-px bg-paper/15 border border-paper/15" id="stations-grid"></div>
@@ -248,7 +251,7 @@
     <!-- =====================================================
          05 · COMUNICAZIONI (01/03 — Affissioni in metro)
          ===================================================== -->
-    <section id="affissioni" data-section class="slide bg-abyss" aria-label="05 — Comunicazioni, Affissioni in metro, 01 di 03">
+    <section id="affissioni" data-section class="slide theme-paper" aria-label="05 — Comunicazioni, Affissioni in metro, 01 di 03">
       <div class="slide-inner">
         <div class="section-head grid grid-cols-12 gap-4 t-label">
           <span class="col-span-2">05</span>
@@ -264,11 +267,11 @@
 
           <div class="affissioni-formats reveal">
             <div class="affissioni-format affissioni-format--portrait">
-              <p class="t-label text-paper/45">Formato 70×100 — banchine e corridoi</p>
+              <p class="t-label text-paper/65">Formato 70×100 — banchine e corridoi</p>
               <div class="affissioni-format__row" id="affissioni-gallery-70x100" role="group" aria-label="Locandine 70×100, una per stazione"></div>
             </div>
             <div class="affissioni-format affissioni-format--landscape">
-              <p class="t-label text-paper/45">Formato 6×3 — ingressi e spazi esterni</p>
+              <p class="t-label text-paper/65">Formato 6×3 — ingressi e spazi esterni</p>
               <div class="affissioni-format__row" id="affissioni-gallery-6x3" role="group" aria-label="Maxi poster 6×3, uno per stazione"></div>
             </div>
           </div>
@@ -278,7 +281,7 @@
               <p class="t-label text-wred">Quando</p>
               <p class="font-display uppercase text-lg md:text-xl leading-none">-3 settimane</p>
             </div>
-            <p class="t-label text-paper/40">Clicca una foto per vederla a schermo intero</p>
+            <p class="t-label text-paper/65">Clicca una foto per vederla a schermo intero</p>
           </div>
         </div>
       </div>
@@ -297,8 +300,8 @@
 
         <div class="flex-1 min-h-0 grid md:grid-cols-2 gap-6 md:gap-10 items-center">
           <div class="ambient-text reveal flex flex-col gap-4 min-w-0">
-            <h2 class="t-h1 font-display uppercase leading-[0.95]">Fuori, silenzio.<br/>Dentro, la musica.</h2>
-            <p class="t-lead text-paper/70 max-w-[32ch]">Un'installazione urbana porta il festival nelle strade: l'ingresso in stazione diventa un'esperienza musicale dal vivo.</p>
+            <h2 class="t-h1 font-display uppercase">Fuori, silenzio.<br/>Dentro, la musica.</h2>
+            <p class="t-lead text-paper/80 max-w-[32ch]">Un'installazione urbana porta il festival nelle strade: l'ingresso in stazione diventa un'esperienza musicale dal vivo.</p>
             <div class="comms-meta flex items-center gap-5 mt-2">
               <div>
                 <p class="t-label text-wred">Quando</p>
@@ -310,7 +313,7 @@
                 <p class="font-display uppercase text-lg md:text-xl leading-none mt-1">Toledo</p>
               </div>
             </div>
-            <p class="t-label text-paper/40">Clicca la foto per vederla a schermo intero</p>
+            <p class="t-label text-paper/65">Clicca la foto per vederla a schermo intero</p>
           </div>
           <div class="ambient-media reveal h-full min-h-0" id="activation-gallery"></div>
         </div>
@@ -320,7 +323,7 @@
     <!-- =====================================================
          05 · COMUNICAZIONI (03/03 — Pop-up Spotify)
          ===================================================== -->
-    <section id="promo-spotify" data-section class="slide bg-abyss" aria-label="05 — Comunicazioni, Pop-up Spotify, 03 di 03">
+    <section id="promo-spotify" data-section class="slide theme-green" aria-label="05 — Comunicazioni, Pop-up Spotify, 03 di 03">
       <div class="slide-inner">
         <div class="section-head grid grid-cols-12 gap-4 t-label">
           <span class="col-span-2">05</span>
@@ -330,8 +333,8 @@
 
         <div class="flex-1 min-h-0 grid md:grid-cols-2 gap-6 md:gap-10 items-center">
           <div class="reveal flex flex-col gap-4 min-w-0">
-            <h2 class="t-h1 font-display uppercase leading-[0.95]">Pop-up Spotify</h2>
-            <p class="t-lead text-paper/70 max-w-[32ch]">Annunci e inviti ipotizzati direttamente nell'app (partnership non confermata).</p>
+            <h2 class="t-h1 font-display uppercase">Pop-up Spotify</h2>
+            <p class="t-lead text-paper/80 max-w-[32ch]">Annunci e inviti ipotizzati direttamente nell'app (partnership non confermata).</p>
             <div class="comms-meta flex items-center gap-5 mt-2">
               <div>
                 <p class="t-label text-wred">Quando</p>
@@ -343,7 +346,7 @@
                 <p class="font-display uppercase text-lg md:text-xl leading-none mt-1">App Spotify</p>
               </div>
             </div>
-            <p class="t-label text-paper/40">Clicca la foto per vederla a schermo intero</p>
+            <p class="t-label text-paper/65">Clicca la foto per vederla a schermo intero</p>
           </div>
           <div class="ambient-media reveal h-full min-h-0" id="promo-spotify-gallery"></div>
         </div>
@@ -382,14 +385,14 @@
 
           <div class="ticket-window grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-3 max-w-2xl">
             <div>
-              <p class="t-label text-paper/45">Da 7 giorni prima</p>
+              <p class="t-label text-paper/65">Da 7 giorni prima</p>
               <p class="promo-steps__what font-display uppercase">In vendita</p>
-              <p class="t-body text-sm text-paper/60">Disponibile alle biglietterie digitali, a ogni entrata della metro.</p>
+              <p class="t-body text-sm text-paper/75">Disponibile alle biglietterie digitali, a ogni entrata della metro.</p>
             </div>
             <div class="promo-steps--accent">
-              <p class="t-label text-paper/45">Il giorno dell'evento</p>
+              <p class="t-label text-paper/65">Il giorno dell'evento</p>
               <p class="promo-steps__what font-display uppercase">Non più acquistabile</p>
-              <p class="t-body text-sm text-paper/60">La notte del festival il tagliando cartaceo non è più in vendita: resta solo il pass digitale.</p>
+              <p class="t-body text-sm text-paper/75">La notte del festival il tagliando cartaceo non è più in vendita: resta solo il pass digitale.</p>
             </div>
           </div>
         </div>
@@ -414,8 +417,8 @@
 
         <div class="flex-1 min-h-0 grid md:grid-cols-2 gap-6 md:gap-10 items-center">
           <div class="setup-text reveal flex flex-col gap-4 min-w-0">
-            <h2 class="t-h1 font-display uppercase leading-[0.95]">L'interno della metro<br/>diventa palco.</h2>
-            <p class="t-lead text-paper/70 max-w-[32ch]">Luci, palco e segnaletica Metro Wave trasformano gli spazi della metropolitana per la notte del festival.</p>
+            <h2 class="t-h1 font-display uppercase">L'interno della metro<br/>diventa palco.</h2>
+            <p class="t-lead text-paper/80 max-w-[32ch]">Luci, palco e segnaletica Metro Wave trasformano gli spazi della metropolitana per la notte del festival.</p>
             <div class="setup-meta mt-2">
               <p class="t-label text-wred">Stazione</p>
               <p class="font-display uppercase text-lg md:text-xl leading-none mt-1">Toledo</p>
@@ -430,7 +433,7 @@
          08 · USER FLOW — biglietto via app Spotify + esperienza
          interattiva durante l'evento (2 blocchi, non più 6 step)
          ===================================================== -->
-    <section id="flow-1" data-section class="slide bg-abyss" aria-label="08 — User flow">
+    <section id="flow-1" data-section class="slide theme-paper" aria-label="08 — User flow">
       <div class="slide-inner">
         <div class="section-head grid grid-cols-12 gap-4 t-label">
           <span class="col-span-2">08</span>
@@ -480,14 +483,14 @@
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
     <div class="lightbox-bar t-label">
       <span id="lightbox-count"></span>
-      <button type="button" class="lightbox-close" data-close aria-label="Chiudi">Chiudi ✕ <span class="text-paper/50">Esc</span></button>
+      <button type="button" class="lightbox-close" data-close aria-label="Chiudi">Chiudi ✕ <span class="text-paper/80">Esc</span></button>
     </div>
     <figure class="lightbox-stage">
       <div class="lightbox-media" id="lightbox-media"></div>
       <figcaption class="lightbox-caption">
         <p class="t-label text-wred" id="lightbox-place"></p>
         <p class="t-md font-display uppercase mt-2" id="lightbox-title"></p>
-        <p class="t-body text-paper/70 mt-3 max-w-xl" id="lightbox-text"></p>
+        <p class="t-body text-paper/80 mt-3 max-w-xl" id="lightbox-text"></p>
       </figcaption>
     </figure>
     <button type="button" class="lightbox-nav lightbox-prev t-label" data-step="-1" aria-label="Scatto precedente">←</button>
@@ -498,10 +501,10 @@
   <div class="detail-view" id="detail-view" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>
     <div class="detail-bar">
       <span class="detail-bar__title">
-        <span class="t-label text-paper/45" id="detail-num"></span>
+        <span class="t-label text-paper/65" id="detail-num"></span>
         <span class="font-display uppercase" id="detail-title"></span>
       </span>
-      <button type="button" class="lightbox-close" data-detail-close aria-label="Chiudi">Chiudi ✕ <span class="text-paper/50">Esc</span></button>
+      <button type="button" class="lightbox-close" data-detail-close aria-label="Chiudi">Chiudi ✕ <span class="text-paper/80">Esc</span></button>
     </div>
     <div class="detail-stage-wrap">
       <button type="button" class="lightbox-nav lightbox-prev t-label" data-detail-step="-1" aria-label="Elemento precedente" hidden>←</button>
@@ -510,7 +513,7 @@
     </div>
     <div class="detail-footer t-label">
       <span id="detail-count"></span>
-      <span class="text-paper/70" id="detail-caption"></span>
+      <span class="text-paper/80" id="detail-caption"></span>
     </div>
   </div>
 
@@ -518,7 +521,7 @@
   <div class="spotify-fs" id="spotify-fs" role="dialog" aria-modal="true" aria-label="Esperienza Metro Wave nell'app Spotify, a schermo intero" hidden>
     <button type="button" class="spotify-fs__close" data-spotify-close>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
-      Torna alla presentazione <span class="text-paper/50">Esc</span>
+      Torna alla presentazione <span class="text-paper/80">Esc</span>
     </button>
     <div class="spotify-fs__stage">
       <div class="spotify-fs__phone" id="spotify-fs-phone"></div>

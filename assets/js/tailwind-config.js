@@ -2,16 +2,16 @@ tailwind.config = {
   theme: {
     extend: {
       colors: {
-        night: "#07070C",
-        abyss: "#0A0F2E",
-        paper: "#F2EFE8",
-        wred: "#FF2D1F",
+        night: "#000000",
+        abyss: "#000000",
+        paper: "#FFFFFF",
+        wred: "#1ED760" /* accento unico: verde Spotify (nome storico della classe) */,
         spotify: "#1ED760"
       },
       fontFamily: {
-        display: ["Outfit", "Impact", "sans-serif"],
-        sans: ["Plus Jakarta Sans", "system-ui", "sans-serif"],
-        mono: ["JetBrains Mono", "ui-monospace", "monospace"]
+        display: ["Inter Tight", "Figtree", "system-ui", "sans-serif"],
+        sans: ["Figtree", "system-ui", "sans-serif"],
+        mono: ["Figtree", "system-ui", "sans-serif"] /* nessun monospace: 2 famiglie in tutto */
       }
     }
   }
