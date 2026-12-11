@@ -1,7 +1,7 @@
 /* =====================================================================
    METROWAVE · skin "manifesto"
    1. Pop-up: card modale in stile Spotify
-   2. Metrowave Mode (Home del festival, card poster con le bolle Core)
+   2. MetroWave Mode (Home del festival, card poster con le bolle Core)
    3. Simboli delle 20 stazioni su carta
    ===================================================================== */
 
@@ -110,7 +110,7 @@
 .st-syms{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:18px 0 0;position:relative}
 .st-syms span{aspect-ratio:1;border-radius:6px;padding:6px;display:block}
 
-/* ============ 4. ANTEPRIMA DI PREVENDITA (Metrowave bloccato fino al 27 giugno) ============ */
+/* ============ 4. ANTEPRIMA DI PREVENDITA (MetroWave bloccato fino al 27 giugno) ============ */
 .pv{display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px 24px 0}
 .pv-lock{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:#fff;margin-bottom:22px}
 .pv-logo{color:var(--green)}

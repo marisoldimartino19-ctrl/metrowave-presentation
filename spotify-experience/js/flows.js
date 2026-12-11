@@ -3,16 +3,6 @@
    ===================================================================== */
 function ensurePass(){if(!S.pass)S.pass={type:S.passSel,code:'MW-2706-'+String(1000+Math.floor(Math.random()*8999))}}
 function setTicket(v){S.ticket=v;if(v)ensurePass();else{S.pass=null}}
-/* Login rapido con Eventbrite / ticket partner: trova il biglietto sull'account e lo collega */
-function openPartnerLogin(){
-  openSheet(`<div class="sh-body" style="padding-top:22px">
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px"><span class="ci" style="width:48px;height:48px;border-radius:10px;background:#F05537;color:#fff;display:grid;place-items:center;font:700 15px var(--ui)"><b>eb</b></span>
-      <div><b style="font-size:17px;display:block">Sincronizza i tuoi biglietti</b><span style="color:var(--text-2);font-size:13px">Accedi al partner da cui hai acquistato</span></div></div>
-    <div style="display:grid;gap:10px">
-      <button class="btn-white full" onclick="closeSheet();go('verify',{src:'partner'})">Continua con Eventbrite</button>
-      <button class="btn-ghost full" onclick="toast('Altri partner disponibili presto')">Altro ticket partner</button></div>
-    <div class="fine" style="margin-top:14px">Leggiamo solo i biglietti Metrowave collegati al tuo account.</div></div>`);
-}
 function fmtCode(el){
   let v=el.value.toUpperCase().replace(/[^A-Z0-9]/g,'');
   if(v.length>2)v=v.slice(0,2)+'-'+v.slice(2);
@@ -26,13 +16,14 @@ function fmtCode(el){
 function pasteCode(c){const el=document.getElementById('codein');el.value=c;fmtCode(el)}
 function submitCode(){
   const v=document.getElementById('codein').value, f=document.getElementById('fld'), e=document.getElementById('ferr');
-  if(!v.startsWith('MW-')){f.className='field err';e.innerHTML='Questo codice non ci risulta. Controlla l’email di Eventbrite: inizia con MW-';return}
+  if(!v.startsWith('MW-')){f.className='field err';e.innerHTML='Questo codice non ci risulta. Controlla il retro del biglietto: inizia con MW-';return}
   if(v.includes('0000')){f.className='field err';e.innerHTML='Questo biglietto è già attivo su un altro account. <a onclick="toast(\'Assistenza contattata\')">Contatta l’assistenza</a>';return}
-  S.pass={type:'notte',code:v};replaceTop('verify');
+  S.pass={type:'notte',code:v,src:'paper'};replaceTop('verify');
 }
 function simTicket(){
   const vf=document.getElementById('vf');
-  document.getElementById('totem').innerHTML=`<div class="totem" style="background:#fff;color:#000"><div class="tk">BIGLIETTO · BOTTEGHINO</div><div class="qrb">${qr('BOX')}</div><div class="tn">Metrowave</div></div>`;
+  document.getElementById('totem').innerHTML=`<div class="totem" style="background:#fff;color:#000"><div class="tk">BIGLIETTO CARTACEO</div><div class="qrb">${qr('BOX')}</div><div class="tn">MetroWave</div></div>`;
+  S.pass={type:'notte',code:'MW-2706-'+String(1000+Math.floor(Math.random()*8999)),src:'paper'};
   vf.classList.add('found');
   document.getElementById('hint').innerHTML='Biglietto rilevato<span>Attivazione in corso…</span>';
   setTimeout(()=>replaceTop('verify'),900);
@@ -90,7 +81,7 @@ const popupEl=document.getElementById('popup');
 /* Nessun pulsante "chiudi": si esce solo con l'unica azione, "Entra nell'Esperienza". */
 /* Pop-up modale in stile Spotify, due momenti del festival:
    'launch' = PREVENDITA (giorni prima): porta all'acquisto del Wave Pass
-   'event'  = LIVE (notte del 27 giugno): porta alla Home in Metrowave Mode */
+   'event'  = LIVE (notte del 27 giugno): porta alla Home in MetroWave Mode */
 const POPUP_COPY={
   launch:{kicker:'',line:'27 Giugno 2027',desc:'La Linea 1 si accende per una notte. Assicurati l\'accesso a tutte le 20 stazioni.',cta:'Acquista il tuo Wave Pass',go:'buyFromPopup()'},
   event:{kicker:'● Live ora',line:'Linea 1 Notte',desc:'Il festival è in corso. 20 Stazioni, 20 Generi, 1 Notte.',cta:'Entra nell\'Esperienza',go:'enterFest()'},
@@ -103,7 +94,7 @@ function showPopup(variant){
      <div class="mwm-card">
        ${c.kicker?`<p class="mwm-live">${c.kicker}</p>`:''}
        <div class="mwm-logo">${mwLogo(58)}</div>
-       <h2 class="mwm-title" id="mwm-t">Metrowave<span class="mwm-line">— ${c.line}</span></h2>
+       <h2 class="mwm-title" id="mwm-t">MetroWave<span class="mwm-line">— ${c.line}</span></h2>
        <p class="mwm-desc">${c.desc}</p>
        <button class="mwm-cta" onclick="${c.go}">${c.cta}</button>
        <button class="mwm-close" onclick="dismissPopup()">Chiudi</button>
@@ -117,7 +108,7 @@ function enterFest(){
   setTimeout(()=>{
     S.festival=true;phone.classList.add('fest');S.homeFilter='mw';jump('home');
     popupEl.classList.add('leaving');
-    setTimeout(()=>{hidePopup();toast('Metrowave Mode attiva')},300);
+    setTimeout(()=>{hidePopup();toast('MetroWave Mode attiva')},300);
   },320);
 }
 /* Prevendita: dal pop-up direttamente alla schermata d'acquisto (Wave Pass Notte €15 / Crew ×4 €52) */
@@ -125,12 +116,12 @@ function buyFromPopup(){
   popupEl.classList.add('leaving');
   setTimeout(()=>{hidePopup();S.homeFilter='mw';jump('home','buy')},300);
 }
-/* Chiudi: resta nella Home standard; Metrowave si ritrova nella pill e nella Ricerca */
+/* Chiudi: resta nella Home standard; MetroWave si ritrova nella pill e nella Ricerca */
 function dismissPopup(){
   popupEl.classList.add('leaving');
-  setTimeout(()=>{hidePopup();S.homeFilter='tutti';jump('home');toast('Trovi Metrowave nella Home')},300);
+  setTimeout(()=>{hidePopup();S.homeFilter='tutti';jump('home');toast('Trovi MetroWave nella Home')},300);
 }
-function exitFest(){S.festival=false;phone.classList.remove('fest');S.homeFilter='tutti';jump('home');toast('Metrowave Mode disattivata')}
+function exitFest(){S.festival=false;phone.classList.remove('fest');S.homeFilter='tutti';jump('home');toast('MetroWave Mode disattivata')}
 function enterFestQuick(){S.festival=true;phone.classList.add('fest');hidePopup()}
 
 /* =====================================================================
@@ -142,7 +133,8 @@ function addVisit(n){
   const g=[['Check-in '+ST(n).name,100]], q=S.quiz;
   if(q&&q.challenge===n)g.push(['Bonus sfida ×2',100]);
   else if(q&&q.aff[n]<30){g.push(['Esploratore · genere inaspettato',150]);S.explorer.add(n)}
-  for(let k=n-2;k<=n;k++){if(k>=1&&k+2<=20&&!S.combos.has(k)&&[k,k+1,k+2].every(x=>S.visited.has(x))){S.combos.add(k);g.push(['Combo 3 stazioni',100])}}
+  /* Combo: tre stazioni consecutive, terne NON sovrapposte (ogni stazione vale per una sola combo, max 6) */
+  for(let k=n-2;k<=n;k++){const t=[k,k+1,k+2];if(k>=1&&k+2<=20&&t.every(x=>S.visited.has(x)&&!S.comboUsed.has(x))){S.combos.add(k);t.forEach(x=>S.comboUsed.add(x));g.push(['Combo 3 stazioni',100]);break}}
   S.points+=g.reduce((a,x)=>a+x[1],0);
   return g;
 }
@@ -151,6 +143,7 @@ function totem(st){return `<div class="totem paper" style="box-shadow:inset 0 0 
 function simScan(n,geo){
   if(S.visited.has(n)){toast(`Hai già il timbro di ${ST(n).name}`);return}
   if(!S.ticket){toast('Collega il tuo Wave Pass per fare check-in');replaceTop('activate');return}
+  if(S.phase==='live'&&!S.quiz){needQuiz();return}
   const st=ST(n),vf=document.getElementById('vf');
   document.getElementById('totem').innerHTML=geo?`<div class="totem" style="background:#111;color:#fff;justify-content:center;gap:10px">${ic('pin',{size:64})}<div class="tn">${st.name}</div></div>`:totem(st);
   vf.classList.add('found');
@@ -193,6 +186,7 @@ function remindTrain(id){
 }
 function simTrain(id){
   if(!S.ticket){toast('Collega il tuo Wave Pass per salire a bordo');replaceTop('activate');return}
+  if(S.phase==='live'&&!S.quiz){needQuiz();return}
   const t=TRAINS.find(x=>x.id===id),s=ST(t.st),vf=document.getElementById('vf');
   document.getElementById('totem').innerHTML=`<div class="totem" style="background:${s.fill};color:${s.text}"><div class="tk">${t.name.toUpperCase()}</div><div class="qrb">${qr('TR'+id)}</div><div class="tn">A bordo</div></div>`;
   vf.classList.add('found');document.getElementById('hint').innerHTML=`${t.name} rilevato<span>Benvenuto a bordo</span>`;

@@ -10,9 +10,9 @@
   --bg:#121212; --surface:#1F1F1F; --surface-2:#2A2A2A; --elev:#282828;
   --text:#FFFFFF; --text-2:#B3B3B3; --text-3:#7A7A7A;
   --green:#1ED760;
-  --line1:#FFCD00;   /* giallo della Linea 1 (mappa e tracciati) */
+  --line1:#FFFFFF;   /* Linea 1 in bianco, fermata attiva in verde: come il biglietto e la presentazione */
   --paper:#F4F1E8;   /* carta su cui stanno i simboli delle stazioni */
-  --mix:linear-gradient(90deg,#C62828,#F07C21,#FFD600,#A3E000,#238B45,#00C2D9,#2474B5,#4F46FF,#8A2BE2,#FF00A8);
+  --mix:linear-gradient(90deg,#0E8A3C,#1ED760,#7DF0A6);   /* scala di verdi: i colori delle stazioni solo per identificare una stazione */
   --ui:'Figtree',system-ui,-apple-system,sans-serif;
   --disp:'Inter Tight','Figtree',system-ui,sans-serif;
   --mono:'Space Mono',ui-monospace,monospace;

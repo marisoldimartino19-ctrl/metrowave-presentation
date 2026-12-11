@@ -5,11 +5,11 @@ function homeAll(){
    [`<div class="sc-av" style="padding:0">${gcover('#3F7B2A','#E8115B','Mix',58)}</div>`,'Mix recenti'],
    [gcover('#0B2A3F','#4A90B8','Atto II',58),'Geolier - TUTTO È POSSIBILE - ATTO II','eq'],
    [`<div class="sc-av">${avatar('Oasis','#3a3a3a',46)}</div>`,'Oasis'],
-   [gcover('#7A1FFF','#FF00A8','Tech House',58),'TECH HOUSE 2026 🟣 Ibiza Party Remix'],
+   [gcover('#7A1FFF','#FF00AA','Tech House',58),'TECH HOUSE 2026 🟣 Ibiza Party Remix'],
    [`<div class="sc-av">${avatar('Olly','#E8115B',46)}</div>`,'Olly'],
-   [gcover('#FF5AA5','#7A1F3D','Hello',58),'HELLO KITTY (feat. Sillyelly)'],
+   [gcover('#FF5AA6','#79203E','Hello',58),'HELLO KITTY (feat. Sillyelly)'],
    [`<div class="sc-av">${avatar('Geolier','#8A8F99',46)}</div>`,'Geolier'],
-   [gcover('#FFD600','#C62828','Classici',58),'Classici Italiani'],
+   [gcover('#FED801','#C62828','Classici',58),'Classici Italiani'],
   ];
   return `<div class="shortcuts">${sc.map(([cv,l,eq])=>`<button class="sc" onclick="toast('Contenuto di esempio')">${cv}<span class="lbl">${l}</span>${eq?'<span class="eqd">⋯</span>':''}</button>`).join('')}</div>
    <div class="sec" style="padding-bottom:0"><h2>In evidenza</h2></div>${heroPoster()}
@@ -25,13 +25,13 @@ function homeAll(){
 function homeOther(){
   return `<div class="note" style="margin-top:8px">Sezione di esempio · nel prototipo i contenuti sono dimostrativi.</div>
    <div class="sec"><h2>Pensato per la notte</h2></div>
-   <div class="row">${[['#1E3264','#FF00A8','Notte a Napoli'],['#C62828','#FFD600','Rap di quartiere'],['#2474B5','#0B1E3F','Deep Techno'],['#238B45','#FFD600','Afro Vibes']].map(([a,b,t])=>item(gcover(a,b,t,150),t,'Playlist',"toast('Playlist di esempio')")).join('')}</div>`;
+   <div class="row">${[['#1E3264','#FF00AA','Notte a Napoli'],['#C62828','#FED801','Rap di quartiere'],['#2374B4','#0B1E3F','Deep Techno'],['#238B45','#FED801','Afro Vibes']].map(([a,b,t])=>item(gcover(a,b,t,150),t,'Playlist',"toast('Playlist di esempio')")).join('')}</div>`;
 }
 
-/* hero in stile manifesto (Metrowave Mode): blocco verde, cerchi neri, testo nero che diventa verde sopra i cerchi */
+/* hero in stile manifesto (MetroWave Mode): blocco verde, cerchi neri, testo nero che diventa verde sopra i cerchi */
 function heroPoster(){
   const p=S.phase;
-  const type=`<div class="hp-top">${mwLogo(18)}<span>${p==='live'?'● Live ora':p==='post'?'Concluso':'Dom 27.06.27'}</span><span>${p==='live'?'00:14':'22—03'}</span></div>
+  const type=`<div class="hp-top">${mwLogo(18)}<span>${p==='live'?'● Live ora':p==='post'?'Concluso':'Dom 27.06.27'}</span><span>${p==='live'?'00:14':'21:30—04'}</span></div>
     <div class="hp-big">Metro<br>wave</div>
     <div class="hp-mid">20 Stazioni, 20 Generi, 1 Notte</div>`;
   if(p==='pre') return `<div class="hp" onclick="go('hub')">
@@ -40,7 +40,7 @@ function heroPoster(){
     <div class="hp-layer">${type}</div><div class="hp-layer hp-in" aria-hidden="true">${type}</div>
     <div class="hp-actions"><span class="hp-lockb">${ic('lock',{size:15,sw:2.6})} Disponibile il ${EVENT_LABEL}</span><button class="play" ${stop('playMix()')} aria-label="Play">${ic('play',{fill:true})}</button></div>
     <div class="pz-paper"></div></div>`;
-  const cta=p==='live'?`<button class="btn-dark" ${stop("go('map')")}>${ic('map',{size:18})} Mappa live</button>`
+  const cta=p==='live'&&!S.ticket?mainCta('btn-dark'):p==='live'?`<button class="btn-dark" ${stop("go('map')")}>${ic('map',{size:18})} Mappa live</button>`
     :p==='post'?`<button class="btn-dark" ${stop("go('recap')")}>Il tuo recap</button>`
     :S.festival?`<button class="btn-dark" ${stop('playMix()')}>${ic('play',{fill:true,size:16})} All Night Mix</button>`:mainCta('btn-dark');
   return `<div class="hp" onclick="go('hub')">
@@ -50,7 +50,7 @@ function heroPoster(){
     <div class="hp-actions">${cta}${p!=='post'?`<button class="icb" ${stop("go('scan')")} aria-label="Check-in">${ic('qr')}</button>`:''}<button class="play" ${stop('playMix()')} aria-label="Play">${ic('play',{fill:true})}</button></div>
     <div class="pz-paper"></div></div>`;
 }
-/* griglia editoriale delle 20 stazioni: numero fucsia, nome e genere bianchi, pallino colore stazione */
+/* griglia editoriale delle 20 stazioni: numero verde, nome e genere bianchi, pallino colore stazione */
 function edGrid(){
   const q=S.quiz;
   return `<div class="eg">${STATIONS.map(s=>{const tag=q&&q.ref===s.n?'TUA':q&&q.challenge===s.n?'×2':S.visited.has(s.n)?'✓':'';
@@ -58,18 +58,8 @@ function edGrid(){
 }
 function homeMW(){
   if(S.phase==='pre') return previewBody();
-  /* Metrowave Mode: 1) Wave Pass 2) Mappa in evidenza · il quiz è un approfondimento più in basso */
-  if(S.festival) return `<div class="home-mw">${hubCtas()}
-   ${heroPoster()}
-   ${S.quiz?myRoute():''}
-   <div class="sec"><h2>Vagoni-palco</h2><span class="ed-k">(${TRAINS.length}) in corsa</span></div>
-     <div class="row">${TRAINS.map(trainCard).join('')}</div>
-   <div class="sec"><h2>Le 20 stazioni</h2><span class="ed-k">(20)</span></div>
-   ${edGrid()}
-   ${S.quiz?'':quizBanner()}
-   <div class="sec"><h2>La linea</h2></div>${mapPromo()}
-   <div class="sec"><h2>Line-up</h2></div>${lineup()}
-   <div class="sec"><h2>Info</h2></div>${infoBox()}</div>`;
+  /* Un'unica Home MetroWave, uguale entrando dal pop-up o dalla pill: locandina, poi subito il quiz
+     (necessario per giocare) o il tuo Sound Path, poi vagoni, stazioni, linea, line-up. */
   return `${heroPoster()}
    ${myRoute()}
    ${S.phase==='live'?`<div class="sec"><h2>Vagoni-palco in corsa</h2><button class="more" onclick="go('map')">Mappa →</button></div>
@@ -80,11 +70,11 @@ function homeMW(){
    <div class="sec"><h2>Line-up</h2><button class="more" onclick="go('hub')">Mostra tutto</button></div>${lineup()}
    <div class="sec"><h2>Playlist ufficiali</h2></div>
    <div class="row">${[
-     [mwCover(150),'All Night Mix','5 ore · 20 generi'],
-     [gcover('#FFD600','#F07C21','Warm-up',150),'Warm-up Linea 1','Per arrivare carichi'],
+     [mwCover(150),'All Night Mix','Tutta la notte · 20 generi'],
+     [gcover('#FED801','#EE7E22','Warm-up',150),'Warm-up Linea 1','Per arrivare carichi'],
      [gcover('#00C2D9','#8A2BE2','Elettronica',150),'Elettronica · Linea 1','4 stazioni'],
-     [gcover('#C62828','#7A1F3D','Urban',150),'Urban & Soul · Linea 1','5 stazioni'],
-     [gcover('#2474B5','#440C0C','Radici',150),'Radici & World · Linea 1','5 stazioni'],
+     [gcover('#C62828','#79203E','Urban',150),'Urban & Soul · Linea 1','5 stazioni'],
+     [gcover('#2374B4','#450C0D','Radici',150),'Radici & World · Linea 1','5 stazioni'],
    ].map(([cv,t,s])=>item(cv,t,s,'playMix()')).join('')}</div>
    <div class="sec"><h2>Info pratiche</h2></div>${infoBox()}`;
 }
@@ -95,7 +85,7 @@ function previewBody(){
   return `<div class="pv">
     <div class="pv-lock">${ic('lock',{size:24,sw:2.2})}</div>
     <div class="pv-logo">${mwLogo(40)}</div>
-    <h1 class="pv-title">Metrowave</h1>
+    <h1 class="pv-title">MetroWave</h1>
     <span class="pv-badge">${ic('lock',{size:13,sw:2.6})} Disponibile il ${EVENT_LABEL}</span>
     <div class="pv-cd" data-cdbox>${cdBoxes()}</div>
     <p class="pv-copy">L'esperienza si sblocca la notte del festival. Fino ad allora la Linea 1 resta in silenzio.</p>
@@ -107,23 +97,11 @@ function previewBody(){
         <button class="pv-link" onclick="go('activate')">Hai già un biglietto? Collegalo</button>`}
   </div>`;
 }
-/* Hub Metrowave Mode: due CTA separate, in quest'ordine (a) Wave Pass (b) Mappa */
-function hubCtas(){
-  const pass=S.ticket&&S.phase==='pre'
-    ?`<button class="hcta done" onclick="go('ticket')">${ic('ticket',{size:26})}<div><b>WAVE PASS ACQUISTATO</b><span>Valido per il ${EVENT_LABEL} · si attiva la notte del festival</span></div></button>`
-    :S.ticket
-    ?`<button class="hcta done" onclick="go('wave')">${ic('check',{sw:3,size:26})}<div><b>WAVE PASS ATTIVO</b><span>Apri il tuo pass e il percorso</span></div></button>`
-    :S.phase==='live'
-    ?`<button class="hcta acid grain" onclick="go('activate')">${ic('link',{size:26})}<div><b>COLLEGA IL TUO WAVE PASS</b><span>Hai acquistato su Eventbrite o al botteghino?</span></div></button>`
-    :`<button class="hcta acid grain" onclick="go('activate')">${ic('ticket',{size:26})}<div><b>ATTIVA IL TUO WAVE PASS</b><span>Registra il biglietto e inizia il percorso</span></div></button>`;
-  return `<div class="hctas">${pass}
-    <button class="hcta map" onclick="go('map')">${ic('map',{size:26})}<div><b>ESPLORA LA MAPPA INTERATTIVA</b><span>20 stazioni e line-up della Linea 1</span></div></button></div>`;
-}
-/* Quiz di affinità come approfondimento interno: card secondaria (scura), mai in competizione con le CTA verdi */
+/* Quiz di affinità: NECESSARIO per giocare (check-in, punti, vagoni-palco, gadget). Sta subito sotto la locandina. */
 function quizBanner(){
-  return `<div class="sec"><h2>Approfondisci</h2><span class="ed-k">Opzionale</span></div><button class="banner deep" style="margin-top:0" onclick="startQuiz()">${ic('compass',{size:28})}<div><b>Scopri il tuo Vibe</b><span>Quiz di affinità · 6 domande, 1 minuto · trova la tua stazione</span></div></button>`;
+  return `<div class="sec"><h2>Prima di giocare</h2><span class="ed-k req">Obbligatorio</span></div><button class="banner deep req" style="margin-top:0" onclick="startQuiz()">${ic('compass',{size:28})}<div><b>Scopri il tuo Vibe</b><span>Quiz di affinità · 6 domande, 1 minuto · sblocca check-in, punti e gadget</span></div>${ic('chev',{size:18})}</button>`;
 }
-/* Quiz "Scopri il tuo Vibe" (Home standard): opzionale, compare solo dopo aver attivato il pass o visto la mappa */
+/* Quiz "Scopri il tuo Vibe": compare appena c'è il pass (o dopo aver visto la mappa); fatto il quiz diventa il tuo Sound Path */
 function myRoute(){
   const q=S.quiz;
   if(!q) return (S.ticket||S.mapSeen)?quizBanner():'';
@@ -136,7 +114,7 @@ function mapPromo(){
   const live=S.phase==='live';
   return `<button class="mappromo" onclick="go('map')"><b>${mapOpen()?'Mappa interattiva della Linea 1':'Mappa della Linea 1 · '+ic('lock',{size:14})+(S.ticket?' si apre il 27.06':' bloccata')}</b>
     <span class="s">Piscinola → Centro Direzionale · 20 fermate, 20 generi</span>
-    ${lineSvg('#FFCD00','#FFCD00',STATIONS.map(s=>s.n),true)}
+    ${lineSvg('#fff','#fff',STATIONS.map(s=>s.n),true)}
     <span class="more" style="color:#fff">${live?'● Live su tutte le stazioni · ':''}${mapOpen()?'Apri la mappa →':S.ticket?'Si sblocca la notte del festival →':S.phase==='live'?'Collega il tuo Wave Pass per sbloccarla →':'Ottieni il Wave Pass per sbloccarla →'}</span></button>`;
 }
 function lineup(){
@@ -145,9 +123,9 @@ function lineup(){
 }
 function infoBox(){
   return `<div class="info">
-    <div>${ic('clock')}<p style="margin:0">Dom 27 giugno 2027 · 22:00 – 03:00<span>5 ore di musica no-stop in 20 stazioni</span></p></div>
+    <div>${ic('clock')}<p style="margin:0">Dom 27 giugno 2027 · 21:30 – 04:00<span>Musica no-stop tutta la notte in 20 stazioni</span></p></div>
     <div>${ic('train')}<p style="margin:0">Vagoni-palco in corsa<span>Live set itineranti a bordo, tutta la notte</span></p></div>
-    <div>${ic('ticket')}<p style="margin:0">Wave Pass = biglietto + ingresso<span>Da app, Eventbrite o botteghino</span></p></div>
+    <div>${ic('ticket')}<p style="margin:0">Wave Pass = biglietto + ingresso<span>In app, o cartaceo alle biglietterie della metro</span></p></div>
     <div>${ic('shield')}<p style="margin:0">Accessibilità e sicurezza<span>Staff e punti info in ogni stazione</span></p></div></div>`;
 }
 function trainCard(t){
@@ -180,7 +158,7 @@ function searchBody(){
   const mw='metrowave festival linea 1 eventi'.includes(q)||q.includes('metro');
   if(!sts.length&&!ars.length&&!mw) return `<div class="empty">Nessun risultato per “${esc(S.q)}”</div>`;
   let h='<div>';
-  if(mw) h+=`<button class="lr" onclick="go('hub')">${mwCover(56)}<div><b>Metrowave</b><span>Evento · Linea 1 · 27 giu 2027</span></div></button>`;
+  if(mw) h+=`<button class="lr" onclick="go('hub')">${mwCover(56)}<div><b>MetroWave</b><span>Evento · Linea 1 · 27 giu 2027</span></div></button>`;
   sts.forEach(s=>h+=`<button class="lr" onclick="go('station',{n:${s.n}})">${stCover(s,56)}<div><b>${s.name}</b><span>Stazione ${pad(s.n)} · ${s.genre}</span></div></button>`);
   ars.forEach(([a,s])=>h+=`<button class="lr" onclick="go('station',{n:${s.n}})">${avatar(a,s.fill,56)}<div><b>${a}</b><span>Artista · ${s.name}</span></div></button>`);
   return h+'</div>';
@@ -195,7 +173,7 @@ function browse(){
    </div>
    <div class="sec"><h2>Potresti apprezzare</h2></div><div class="sub-label">Sponsored recommendation ⓘ</div>
    <div class="spons" onclick="go('hub')">${mwCover(132)}
-     <div class="r"><span class="k">Evento · Metrowave</span><b>Metrowave — Linea 1</b><p>20 stazioni, 20 generi, 5 ore no-stop. Dom 27 giugno.</p>
+     <div class="r"><span class="k">Evento · MetroWave</span><b>MetroWave — Linea 1</b><p>20 stazioni, 20 generi, una notte. Dom 27 giugno.</p>
        <div class="ra"><button class="icb" style="color:#fff" ${stop("toast('Evento salvato')")}>${ic('plusc',{size:28})}</button><button class="wplay" ${stop('playMix()')}>${ic('play',{fill:true})}</button></div></div></div>
    <div class="sec"><h2>Sfoglia per stazione</h2><button class="more" onclick="go('hub')">Tutte e 20</button></div>
    <div class="grid2">${[15,17,1,13,18,20].map(n=>scard(ST(n))).join('')}</div>`;

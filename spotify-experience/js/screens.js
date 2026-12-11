@@ -5,8 +5,8 @@ const SCREENS={
 /* ---------- F1 · HOME ---------- */
 home(){
   const f=S.homeFilter;
-  const pills=[['tutti','Tutti'],['mw',`${mwLogo(13)} Metrowave${S.phase==='pre'?' '+ic('lock',{size:13,sw:2.6}):''}`],['musica','Musica'],['podcast','Podcast'],['audiolibri','Audiolibri']];
-  let h=`<div class="screen pt"><div class="${S.festival?'fhead':''}">${S.festival?`<div class="festbar">${mwLogo(16)}Metrowave Mode<span class="pts">★ ${S.points} PT</span><button onclick="exitFest()">Esci</button></div>`:''}
+  const pills=[['tutti','Tutti'],['mw',`${mwLogo(13)} MetroWave${S.phase==='pre'?' '+ic('lock',{size:13,sw:2.6}):''}`],['musica','Musica'],['podcast','Podcast'],['audiolibri','Audiolibri']];
+  let h=`<div class="screen pt"><div class="${S.festival?'fhead':''}">${S.festival?`<div class="festbar">${mwLogo(16)}MetroWave Mode<span class="pts">★ ${S.points} PT</span><button onclick="exitFest()">Esci</button></div>`:''}
     <div class="pills"><button class="avatar" onclick="tab('library')">M</button>
     ${pills.map(([k,l])=>`<button class="pill ${k==='mw'?'mw':''} ${f===k?'active':''}" onclick="setFilter('${k}')">${l}</button>`).join('')}</div></div>`;
   h+= f==='mw'?homeMW(): f==='tutti'?homeAll(): homeOther();
@@ -14,7 +14,7 @@ home(){
 },
 preview(){
   TOPC='#121212';
-  return `<div class="screen">${topbar('Metrowave',true)}${previewBody()}</div>`;
+  return `<div class="screen">${topbar('MetroWave',true)}${previewBody()}</div>`;
 },
 search(){
   return `<div class="screen pt">
@@ -25,12 +25,12 @@ search(){
 hub(){
   TOPC='#121212';
   const list=STATIONS.filter(s=>S.hubFam==='all'||s.fam===S.hubFam);
-  return `<div class="screen">${topbar('Metrowave')}
+  return `<div class="screen">${topbar('MetroWave')}
    <div class="hubhead grain">
      <div style="position:relative">${S.phase==='live'?'<span class="badge live"><i class="dot"></i>LIVE ORA</span>':S.phase==='pre'?`<span class="badge"><i class="dot"></i>TRA <span class="cd">${cdText()}</span></span>`:'<span class="badge">CONCLUSO</span>'}</div>
      <h1>METRO<br>WAVE</h1>
-     <div class="meta">Linea 1 · Napoli · Dom 27.06.2027 · 22:00–03:00</div>
-     <div class="chips"><span class="chip">20 STAZIONI</span><span class="chip">20 GENERI</span><span class="chip">5 ORE NO-STOP</span></div>
+     <div class="meta">Linea 1 · Napoli · Dom 27.06.2027 · 21:30–04:00</div>
+     <div class="chips"><span class="chip">20 STAZIONI</span><span class="chip">20 GENERI</span><span class="chip">1 NOTTE</span></div>
    </div>
    <div class="actions">${S.phase==='post'?`<button class="btn-white" onclick="go('recap')">Il tuo recap</button>`:mainCta()}
      <button class="icb" onclick="toast('Evento salvato')">${ic('plusc',{size:28})}</button>
@@ -51,46 +51,35 @@ activate(){
   TOPC='#121212';
   if(S.ticket) return SCREENS.activated();
   const row=(on,bg,fg,icn,t,d)=>`<button class="chn" onclick="${on}"><span class="ci" style="background:${bg};color:${fg}">${icn}</span><div class="x"><b>${t}</b><span>${d}</span></div>${ic('chev',{size:18})}</button>`;
-  /* LIVE senza pass: riscatto di un biglietto preso su Eventbrite / partner o al botteghino */
-  if(S.phase==='live') return `<div class="screen">${topbar('Collega il pass',true)}
-   <div class="acthead" style="padding-top:16px"><span class="badge live"><i class="dot"></i>LIVE ORA</span><h1>COLLEGA IL TUO<br>WAVE PASS</h1>
-     <p>Hai acquistato su Eventbrite o al botteghino? Collega il biglietto a Spotify: si attiva subito e sblocca la mappa e le funzioni live.</p></div>
+  /* Due canali, come nella presentazione: Wave Pass digitale in app (si collega da solo)
+     oppure tagliando cartaceo dalle biglietterie automatiche della metro (da 7 giorni prima,
+     non in vendita la sera dell'evento): si collega col QR sul retro o col codice. */
+  const live=S.phase==='live';
+  return `<div class="screen">${topbar(live?'Collega il pass':'Attiva biglietto',true)}
+   <div class="acthead" style="padding-top:16px">${live?'<span class="badge live"><i class="dot"></i>LIVE ORA</span>':'<span class="badge"><i class="dot"></i>WAVE PASS</span>'}<h1>HAI IL BIGLIETTO<br>CARTACEO?</h1>
+     <p>${live
+       ?'Collegalo a Spotify: si attiva subito e sblocca la mappa e le funzioni live.'
+       :'Collegalo al tuo account: diventa il tuo Wave Pass. Accesso e mappa della Linea 1 si attivano la notte del festival.'}</p></div>
    <div style="height:18px"></div>
-   ${row("openPartnerLogin()",'#F05537','#fff','<b>eb</b>','Sincronizza con Eventbrite / Ticket Partner','Accesso rapido: troviamo noi il tuo biglietto')}
-   ${row("go('scan',{mode:'ticket'})",'#FFFFFF','#000',ic('qr'),'Scansiona il QR Code del biglietto','Per i biglietti presi al botteghino')}
-   ${row("go('code',{ch:'serial'})",'#2A2A2A','#fff',ic('type'),'Inserisci il codice seriale','Lo trovi sul biglietto o nell’email di conferma')}
-   <div class="note">Non hai ancora un biglietto? <button class="inlink" onclick="go('buy')">Acquista il Wave Pass</button></div>
-  </div>`;
-  const ch=[
-   ['spotify','Acquistato qui','Il biglietto preso in app si attiva da solo','#1ED760','#000',ic('check',{sw:3})],
-   ['eventbrite','Eventbrite','Inserisci il codice ordine o collega l’account','#F05537','#fff','<b>eb</b>'],
-   ['box','Botteghino','Scansiona il QR stampato sul biglietto','#FFFFFF','#000',ic('qr')],
-   ['buy','Non ce l’hai ancora?','Acquista il Wave Pass','#2A2A2A','#fff',ic('plus')],
-  ];
-  const act={spotify:"go('verify')",eventbrite:"go('code',{ch:'eventbrite'})",box:"go('scan',{mode:'ticket'})",buy:"go('buy')"};
-  return `<div class="screen">${topbar('Attiva biglietto',true)}
-   <div class="acthead" style="padding-top:16px"><span class="badge"><i class="dot"></i>WAVE PASS</span><h1>DOVE HAI PRESO<br>IL BIGLIETTO?</h1>
-     <p>Collegalo al tuo account: diventa il tuo Wave Pass. Accesso e mappa della Linea 1 si attivano la notte del festival.</p></div>
-   <div style="height:18px"></div>
-   ${ch.map(([k,t,d,bg,fg,icn])=>row(act[k],bg,fg,icn,t,d)).join('')}
-   <div class="note">Hai problemi? Il biglietto è nominale e si attiva su un solo account.</div>
+   ${row("go('scan',{mode:'ticket'})",'#FFFFFF','#000',ic('qr'),'Scansiona il QR sul retro','Lo trovi in basso a destra sul tagliando')}
+   ${row("go('code')",'#2A2A2A','#fff',ic('type'),'Inserisci il codice','Stampato sul retro, inizia con MW-')}
+   ${row("go('buy')",'#1ED760','#000',ic('plus'),'Non ce l’hai ancora?',live?'Stasera il Wave Pass si compra solo in app':'Acquista il Wave Pass in app')}
+   <div class="note">Il tagliando si compra alle biglietterie automatiche a ogni entrata della metro, da 7 giorni prima. La sera del festival si vende solo il pass digitale. Il biglietto è nominale e si collega a un solo account.</div>
   </div>`;
 },
-code(c){
+code(){
   TOPC='#121212';
-  const serial=c.ch==='serial';
-  return `<div class="screen">${topbar(serial?'Codice seriale':'Eventbrite',true)}
-   <div class="acthead" style="padding-top:16px"><h1>${serial?'INSERISCI IL<br>CODICE SERIALE':'INSERISCI IL<br>CODICE ORDINE'}</h1><p>${serial?'È stampato sul biglietto del botteghino o nell’email di conferma del partner.':'Lo trovi nell’email di conferma di Eventbrite.'} Inizia con <b style="color:#fff">MW-</b>.</p></div>
+  return `<div class="screen">${topbar('Codice del biglietto',true)}
+   <div class="acthead" style="padding-top:16px"><h1>INSERISCI IL<br>CODICE</h1><p>È stampato sul retro del biglietto cartaceo, accanto al QR. Inizia con <b style="color:#fff">MW-</b>.</p></div>
    <div style="height:22px"></div>
-   <div class="field" id="fld"><label>${serial?'CODICE SERIALE':'CODICE ORDINE'}</label><input id="codein" placeholder="MW-XXXX-XXXX" maxlength="12" oninput="fmtCode(this)" autocomplete="off" spellcheck="false"><div class="ferr" id="ferr"></div></div>
+   <div class="field" id="fld"><label>CODICE DEL BIGLIETTO</label><input id="codein" placeholder="MW-XXXX-XXXX" maxlength="12" oninput="fmtCode(this)" autocomplete="off" spellcheck="false"><div class="ferr" id="ferr"></div></div>
    <button class="paste" onclick="pasteCode('MW-2706-1906')">${ic('ticket',{size:16})} Incolla dagli appunti: <b>MW-2706-1906</b></button>
    <button class="paste" onclick="pasteCode('MW-0000-1111')" style="margin-left:0">Prova un errore: <b>MW-0000-1111</b></button>
    <div style="margin:24px 16px 0"><button class="btn-green full" id="actbtn" onclick="submitCode()" disabled>${S.phase==='pre'?'Collega il biglietto':'Attiva il Wave Pass'}</button></div>
-   ${serial?'':`<div style="text-align:center;margin-top:14px"><button class="more" style="color:#fff;text-decoration:underline" onclick="openPartnerLogin()">Oppure collega l’account Eventbrite</button></div>`}
   </div>`;
 },
 verify(c){
-  return `<div class="screen"><div class="verify"><div class="ring"></div><b>${S.phase==='pre'?'Stiamo salvando il tuo Wave Pass…':'Stiamo attivando il tuo Wave Pass…'}</b><span>${c.src==='partner'?'Sincronizzazione con Eventbrite in corso':S.phase==='pre'?'Conferma dell\'acquisto in corso':'Verifica del biglietto in corso'}</span></div></div>`;
+  return `<div class="screen"><div class="verify"><div class="ring"></div><b>${S.phase==='pre'?'Stiamo salvando il tuo Wave Pass…':'Stiamo attivando il tuo Wave Pass…'}</b><span>${S.phase==='pre'?'Conferma in corso':'Verifica del biglietto in corso'}</span></div></div>`;
 },
 activated(){
   TOPC='#121212';
@@ -99,11 +88,11 @@ activated(){
   /* PREVENDITA: pass acquistato e salvato nell'account, niente attivazione né mappa */
   if(S.phase==='pre') return `<div class="screen">${topbar('Wave Pass',true)}
    <div class="passflip" style="margin-top:10px"><div class="passcard grain">
-     <div style="position:relative;display:flex;justify-content:space-between"><span class="badge">ACQUISTATO</span><span class="k">LINEA 1</span></div>
+     <div style="position:relative;display:flex;justify-content:space-between"><span class="badge">${S.pass.src==='paper'?'COLLEGATO':'ACQUISTATO'}</span><span class="k">LINEA 1</span></div>
      <h2>WAVE PASS</h2><div class="k">${kind} · ${S.pass.code}</div>
      <div class="k pc-valid">Valido per il ${EVENT_LABEL}</div>
      ${lineSvg('#000','#000')}</div></div>
-   <div class="okmsg"><div class="ck">${ic('check',{sw:3})}</div><b>Acquisto completato</b>
+   <div class="okmsg"><div class="ck">${ic('check',{sw:3})}</div><b>${S.pass.src==='paper'?'Biglietto collegato':'Acquisto completato'}</b>
      <span>Il tuo Wave Pass è stato salvato nel tuo account. Potrai attivarne l'accesso e sbloccare la mappa interattiva della Linea 1 direttamente la notte del festival.</span></div>
    <div class="tk-actions"><button class="btn-green full" onclick="jump('home','ticket')">${ic('ticket',{size:18})} Visualizza i tuoi Ticket</button></div>
   </div>`;
@@ -114,7 +103,7 @@ activated(){
      <h2>WAVE PASS</h2><div class="k">${kind} · ${S.pass.code}</div>
      ${lineSvg('#000','#000')}</div></div>
    <div class="okmsg"><div class="ck">${ic('check',{sw:3})}</div><b>Biglietto attivato</b><span>La mappa della Linea 1 è sbloccata.</span></div>
-   <div class="tk-actions"><button class="btn-green full" onclick="S.homeFilter='mw';jump('home')">${mwLogo(16)} Torna all'Hub Metrowave</button>
+   <div class="tk-actions"><button class="btn-green full" onclick="S.homeFilter='mw';jump('home')">${mwLogo(16)} Torna all'Hub MetroWave</button>
      <button class="btn-ghost full" onclick="go('map')">${ic('map',{size:18})} Esplora la mappa</button></div>
   </div>`;
 },
@@ -185,7 +174,7 @@ quiz(c){
 },
 quizcalc(){
   return `<div class="calc grain"><div style="font:700 12px var(--mono);letter-spacing:.14em">METROWAVE</div>
-    <div class="qline">${lineSvg('#FFCD00','#fff')}<i class="dot"></i></div>
+    <div class="qline">${lineSvg('#fff','#fff')}<i class="dot"></i></div>
     <b>Stiamo incrociando i tuoi gusti<br>con le 20 stazioni…</b><span>Affinità, energia, ascolti</span></div>`;
 },
 result(){
@@ -222,7 +211,7 @@ map(){
     const on=fam==='all'||st.fam===fam, vis=S.visited.has(st.n), ref=q&&q.ref===st.n, ch=q&&q.challenge===st.n, here=S.here===st.n;
     const nc=['node']; if(vis)nc.push('visited'); if(st.dark)nc.push('dkn'); if(live&&!vis)nc.push('live'); if(ref)nc.push('ref'); if(ch)nc.push('ch'); if(st.x)nc.push('x'); if(S.lit===st.n)nc.push('lit');
     const tc=['trk']; if(vis&&S.visited.has(st.n-1))tc.push('lt'); if(vis&&S.visited.has(st.n+1))tc.push('lb');
-    const sub=live?`<span class="lv">● ${st.artists[CUR]}</span>`:S.phase==='post'?`<span class="tm">CONCLUSO</span>`:`<span class="tm">22:00–03:00</span>`;
+    const sub=live?`<span class="lv">● ${st.artists[CUR]}</span>`:S.phase==='post'?`<span class="tm">CONCLUSO</span>`:`<span class="tm">21:30–04:00</span>`;
     const tags=`${ref?'<span class="mtag ref">LA TUA STAZIONE</span>':''}${ch?'<span class="mtag ch">SFIDA ×2</span>':''}${here?'<span class="mtag here">SEI QUI</span>':''}`;
     return `<button class="mrow ${i===0?'first':''} ${i===19?'last':''} ${on?'':'dim'}" id="st-${st.n}" style="${svar(st)}--i:${i}" onclick="openStation(${st.n})">
       <div class="${tc.join(' ')}"><i class="${nc.join(' ')}">${vis?ic('check',{sw:4,size:12}):''}</i></div>
@@ -246,7 +235,7 @@ map(){
    ${locked?(S.ticket
      ?`<div class="lockcard"><div class="li">${ic('clock',{size:26})}</div><b>Si sblocca la notte del festival</b><p>Il tuo Wave Pass è salvato. La notte del ${EVENT_LABEL} attivi l'accesso e la mappa interattiva della Linea 1 si apre.</p><button class="btn-green full" onclick="go('ticket')">Visualizza i tuoi Ticket</button></div>`
      :(live
-     ?`<div class="lockcard"><div class="li">${ic('lock',{size:26})}</div><b>Collega il tuo Wave Pass</b><p>Hai acquistato su Eventbrite o al botteghino? Collegalo a Spotify per sbloccare la mappa e le funzioni live.</p><button class="btn-green full" onclick="go('activate')">Collega il tuo Wave Pass</button></div>`
+     ?`<div class="lockcard"><div class="li">${ic('lock',{size:26})}</div><b>Collega il tuo Wave Pass</b><p>Hai il biglietto cartaceo? Collegalo a Spotify per sbloccare la mappa e le funzioni live.</p><button class="btn-green full" onclick="go('activate')">Collega il tuo Wave Pass</button></div>`
      :`<div class="lockcard"><div class="li">${ic('lock',{size:26})}</div><b>Mappa bloccata</b><p>Acquista o collega il tuo Wave Pass: la mappa interattiva della Linea 1 si sblocca la notte del festival.</p><button class="btn-green full" onclick="go('activate')">Ottieni il Wave Pass</button></div>`)):''}
    <div class="legend"><span><i class="node"></i>Stazione</span><span><i class="node x"></i>Interscambio</span><span><i class="node ref" style="--c:#fff;width:16px;height:16px"></i>La tua</span><span><i class="node ch" style="--c:#1ED760;width:16px;height:16px"></i>Sfida</span><span><i class="node visited" style="--c:#1ED760"></i>Visitata</span></div>
   </div>`;
@@ -282,7 +271,7 @@ station(c){
    <div class="info">
      <div>${ic('train')}<p style="margin:0">Linea 1 · fermata ${st.name}<span>Treni ogni 6 min durante il festival, ultima corsa 04:00</span></p></div>
      ${st.x?`<div>${ic('swap')}<p style="margin:0">Interscambio<span>${st.x}</span></p></div>`:''}
-     <div>${ic('shield')}<p style="margin:0">Accessibilità e sicurezza<span>Staff Metrowave e punto info in banchina</span></p></div>
+     <div>${ic('shield')}<p style="margin:0">Accessibilità e sicurezza<span>Staff MetroWave e punto info in banchina</span></p></div>
    </div>
    ${same.length?`<div class="sec"><h2>Altre stazioni ${FAM[st.fam]}</h2></div><div class="row">${same.map(scard).join('')}</div>`:''}
   </div>`;
@@ -293,8 +282,8 @@ scan(c){
   const mode=c.mode||'station', live=S.phase==='live';
   let hint,sub,chips,geo='';
   if(mode==='ticket'){
-    hint='Inquadra il QR stampato sul biglietto';sub='Lo trovi in basso a destra sul biglietto del botteghino';
-    chips=`<button class="schip" onclick="simTicket()"><span class="d" style="background:#fff;color:#000">${ic('ticket',{size:16})}</span>Biglietto botteghino</button>`;
+    hint='Inquadra il QR sul retro del biglietto';sub='Lo trovi in basso a destra sul tagliando cartaceo';
+    chips=`<button class="schip" onclick="simTicket()"><span class="d" style="background:#fff;color:#000">${ic('ticket',{size:16})}</span>Biglietto cartaceo</button>`;
   }else if(mode==='train'){
     hint='Inquadra il QR dentro il vagone-palco';sub='È sopra le porte centrali';
     chips=TRAINS.map(t=>{const s=ST(t.st);return `<button class="schip ${S.rides.has(t.id)?'done':''}" onclick="simTrain(${t.id})"><span class="d" style="background:${s.fill};color:${s.text}">${ic('train',{size:15})}</span>${t.name} · ${s.genre.split(' /')[0]}</button>`}).join('');
@@ -302,12 +291,12 @@ scan(c){
     const pri=c.n?[c.n]:[15,1,13,14,9,19,16,11];
     if(S.quiz){if(!pri.includes(S.quiz.challenge))pri.splice(1,0,S.quiz.challenge)}
     const order=pri.map(ST).concat(STATIONS.filter(s=>!pri.includes(s.n)));
-    hint=c.n?`Cerca il totem Metrowave a ${ST(c.n).name}`:'Inquadra il QR sul totem Metrowave';
+    hint=c.n?`Cerca il totem MetroWave a ${ST(c.n).name}`:'Inquadra il QR sul totem MetroWave';
     sub='Lo trovi in banchina, accanto alla consolle';
     chips=order.map(s=>`<button class="schip ${S.visited.has(s.n)?'done':''}" onclick="simScan(${s.n})"><span class="d paper" style="padding:4px">${S.visited.has(s.n)?'✓':sym(s.n,'100%')}</span>${s.name}</button>`).join('');
     geo=`<button class="geo" onclick="simScan(${c.n||15},true)">QR non leggibile? Check-in con la posizione</button>`;
   }
-  const camc=mode==='station'&&c.n?ST(c.n).fill:mode==='ticket'?'#444':'#2474B5';
+  const camc=mode==='station'&&c.n?ST(c.n).fill:mode==='ticket'?'#444':'#2374B4';
   return `<div class="scan" style="--camc:${camc}"><div class="cam"></div><div class="cam-dim"></div>
    <div class="scan-top"><button class="rb" onclick="back()" aria-label="Chiudi">${ic('x',{sw:2.5})}</button><span class="tt">${mode==='ticket'?'Scansiona biglietto':mode==='train'?'Sali a bordo':'Check-in stazione'}</span><button class="rb" onclick="toast('Torcia accesa')" aria-label="Torcia">${ic('bolt',{size:20})}</button></div>
    <div class="vf" id="vf"><i></i><i></i><i></i><i></i><div class="scanline"></div><div class="totem-wrap" id="totem"></div></div>
@@ -323,7 +312,7 @@ checked(c){
    <div class="bigstamp" style="--c:${symColor(st)}"><span class="k">CHECK-IN ✓</span><span class="bs">${sym(st.n,'100%')}</span><b>${st.name}</b><span class="d">STAZIONE ${pad(st.n)} · 00:14</span></div>
    <div class="ok-t">TIMBRATO!</div>
    <div class="ok-s">${S.visited.size}/20 stazioni · livello <b>${lv.n}</b></div>
-   ${lineSvg('#FFCD00','#3A3A3A',[...S.visited],true)}
+   ${lineSvg('#fff','#3A3A3A',[...S.visited],true)}
    <div class="ptsbox">${g.map(x=>`<div class="r"><span>${x[0]}</span><em>+${x[1]}</em></div>`).join('')}<div class="r tot"><span>Totale · ${S.points} pt</span><em>+${tot}</em></div></div>
    <div class="unlock"><span class="ri">${ic('note',{size:22})}</span><div class="x"><div class="k">SBLOCCATO · ESCLUSIVA</div><b>Live @ ${st.name}</b><span>${st.artists[CUR]} · registrata stanotte</span></div><button class="play" style="width:44px;height:44px" onclick="playExclusive(${st.n})">${ic('play',{fill:true,size:20})}</button></div>
    ${nx?`<div class="ok-s" style="margin-top:12px;color:#ccc">Ancora ${nx.p-S.points} pt per il livello <b style="color:#fff">${nx.n}</b></div>`:''}
@@ -370,17 +359,21 @@ wave(){
      <div class="pnext">${nx?`Ancora <b>${nx.p-S.points} pt</b> per <b>${nx.n}</b>${ng?` · prossimo gadget: ${ng.t}`:''}`:'Hai raggiunto il Capolinea. Leggenda.'}</div>
      <div class="stats"><div><b>${v}/20</b><span>STAZIONI</span></div><div><b>${q&&S.visited.has(q.challenge)?'✓':'—'}</b><span>SFIDA</span></div><div><b>${S.rides.size}</b><span>VAGONI</span></div></div>
    </div>
-   <div style="margin:14px 16px 0"><button class="btn-green full" onclick="go('scan')">${ic('qr',{size:20})} Scansiona il QR della stazione</button></div>
+   ${live&&!q?`<button class="banner deep req" onclick="startQuiz()">${ic('alert',{size:26})}<div><b>Completa il quiz per giocare</b><span>Senza quiz niente check-in, punti e gadget · 6 domande, 1 minuto</span></div>${ic('chev',{size:18})}</button>`
+     :`<div style="margin:14px 16px 0"><button class="btn-green full" onclick="go('scan')">${ic('qr',{size:20})} Scansiona il QR della stazione</button></div>`}
    <div class="sec"><h2>I tuoi timbri</h2><span class="more">${v}/20</span></div>
    <div class="stamps">${STATIONS.map(s=>{const on=S.visited.has(s.n),ch=q&&q.challenge===s.n,ref=q&&q.ref===s.n;
      return `<button class="stamp ${on?'on':''} ${ch?'ch':''}" style="${svar(s)}${on?`background:${PAPER};box-shadow:inset 0 0 0 3px ${symColor(s)};`:''}" onclick="go('station',{n:${s.n}})" title="${esc(s.name)}">${on?`<span class="ss">${sym(s.n,'100%')}</span>`:pad(s.n)}${ch?'<span class="tg">×2</span>':ref?'<span class="tg">TUA</span>':''}</button>`}).join('')}</div>
    <div class="sec"><h2>Come guadagni punti</h2></div>
-   ${[['qr','Check-in in una stazione','Scansiona il totem in banchina',100],['star','Stazione sfida','Fuori dalla comfort zone: punti ×2',200],['compass','Genere inaspettato','Affinità del quiz sotto il 30%: badge Esploratore',150],['train','Live set a bordo','Scansiona il QR nel vagone-palco',50],['route','Combo','Tre stazioni consecutive',100]]
-     .map(([i,t,d,p])=>`<div class="rw"><span class="ri">${ic(i,{size:20})}</span><div class="x"><b>${t}</b><span>${d}</span></div><span class="st">+${p}</span></div>`).join('')}
+   <div class="pnext" style="margin:0 16px 10px">Si gioca dopo il quiz di affinità. Ogni stazione si timbra una volta sola.</div>
+   ${[['qr','Check-in in una stazione','Scansiona il totem in banchina · 20 stazioni','+100'],['star','Stazione sfida','Check-in nella tua sfida: punti ×2','+200'],['compass','Genere inaspettato','Affinità del quiz sotto il 30%: bonus Esploratore sul check-in','+150'],['route','Combo','Tre stazioni consecutive · ogni stazione vale per una sola combo, max 6','+100'],['train','Live set a bordo','QR nel vagone-palco · una volta per vagone, 4 vagoni','+50']]
+     .map(([i,t,d,p])=>`<div class="rw"><span class="ri">${ic(i,{size:20})}</span><div class="x"><b>${t}</b><span>${d}</span></div><span class="st">${p}</span></div>`).join('')}
+   <div class="sec"><h2>Livelli</h2><span class="more">max 5.000 pt</span></div>
+   ${LEVELS.slice(1).map(l=>{const on=S.points>=l.p;return `<div class="rw"><span class="ri" style="${on?'background:var(--green);color:#000':''}">${ic(on?'check':'medal',{size:20,sw:on?3:2})}</span><div class="x"><b>${l.n}</b><span>${on?'Raggiunto':`Ancora ${l.p-S.points} pt`}</span></div><span class="st">${l.p.toLocaleString('it-IT')}</span></div>`}).join('')}
    <div class="sec"><h2>Gadget esclusivi</h2><button class="more" onclick="go('gadgets')">Catalogo →</button></div>
    ${GADGETS.slice(0,2).map((g,i)=>gadRow(g,i)).join('')}
    <div class="sec"><h2>Badge sul profilo</h2></div>${badgesRow()}
-   ${S.festival?`<div style="text-align:center;margin-top:24px"><button class="btn-ghost" onclick="exitFest()">Esci dalla Metrowave Mode</button></div>`:''}
+   ${S.festival?`<div style="text-align:center;margin-top:24px"><button class="btn-ghost" onclick="exitFest()">Esci dalla MetroWave Mode</button></div>`:''}
   </div>`;
 },
 gadgets(){
@@ -391,7 +384,7 @@ gadgets(){
    <div style="height:16px"></div>
    ${GADGETS.map((g,i)=>gadRow(g,i)).join('')}
    <div class="sec"><h2>Wave Point</h2></div>
-   <div class="wp">${WAVE_POINTS.map(([n,name,where])=>`<div><i style="width:12px;height:12px;border-radius:50%;background:${ST(n).fill}"></i><b>${name}</b><span style="color:var(--text-2);font-size:13px">${where}</span><em>22:30–03:30</em></div>`).join('')}</div>
+   <div class="wp">${WAVE_POINTS.map(([n,name,where])=>`<div><i style="width:12px;height:12px;border-radius:50%;background:${ST(n).fill}"></i><b>${name}</b><span style="color:var(--text-2);font-size:13px">${where}</span><em>21:30–04:00</em></div>`).join('')}</div>
   </div>`;
 },
 voucher(c){
@@ -401,7 +394,7 @@ voucher(c){
    <div class="voucher"><div class="vt grain"><span class="badge"><i class="dot"></i>VOUCHER · ${g.p} PT</span><b>${g.t}</b></div>
      ${qr(code)}<div class="code">${code}</div>
      <div style="font-size:13.5px;color:#555;margin-top:8px;padding:0 18px">Mostra questo codice a un Wave Point. Valido fino al 4 luglio 2027.</div></div>
-   <div class="wp">${WAVE_POINTS.map(([n,name,where])=>`<div><i style="width:12px;height:12px;border-radius:50%;background:${ST(n).fill}"></i><b>${name}</b><span style="color:var(--text-2);font-size:13px">${where}</span><em>22:30–03:30</em></div>`).join('')}</div>
+   <div class="wp">${WAVE_POINTS.map(([n,name,where])=>`<div><i style="width:12px;height:12px;border-radius:50%;background:${ST(n).fill}"></i><b>${name}</b><span style="color:var(--text-2);font-size:13px">${where}</span><em>21:30–04:00</em></div>`).join('')}</div>
    <div class="tk-actions"><button class="btn-white full" onclick="redeem(${c.g})">Segna come ritirato (demo)</button></div>
   </div>`;
 },
@@ -464,10 +457,10 @@ paper(){
    <div class="pk-hint">Tocca il biglietto per girarlo</div>
    <div class="pk-spec">
      <div><span>FORMATO</span><b>54 × 85,6 mm</b><em>Come il biglietto magnetico ANM della Linea 1</em></div>
-     <div><span>DOVE SI RITIRA</span><b>Botteghino Metrowave</b><em>Garibaldi, Toledo, Dante, Vanvitelli · dalle 20:30</em></div>
+     <div><span>DOVE SI COMPRA</span><b>Biglietterie automatiche</b><em>A ogni entrata della metro, da 7 giorni prima. La sera del festival solo digitale</em></div>
      <div><span>COME SI USA</span><b>Convalida + QR</b><em>Timbralo ai tornelli, poi scansiona il QR sul retro per collegarlo all'app</em></div>
    </div>
-   <div class="tk-actions">${S.ticket&&S.phase!=='pre'
+   <div class="tk-actions">${S.ticket
      ?`<button class="btn-white full" onclick="go('ticket')">${ic('qr',{size:20})} Vedi il QR digitale</button>`
      :`<button class="btn-green full" onclick="go('scan',{mode:'ticket'})">${ic('qr',{size:20})} Collega il biglietto all'app</button>`}</div>
   </div>`;
@@ -497,12 +490,12 @@ recap(){
 },
 library(){
   const rows=[];
-  if(S.ticket) rows.push(`<button class="lr" onclick="go('wave')">${mwCover(64)}<div><b>Wave Pass · Metrowave</b><span><span class="pinic">${ic('pin',{size:13,sw:2.6})}</span>Biglietto · ${S.points} pt</span></div></button>`);
+  if(S.ticket) rows.push(`<button class="lr" onclick="go('wave')">${mwCover(64)}<div><b>Wave Pass · MetroWave</b><span><span class="pinic">${ic('pin',{size:13,sw:2.6})}</span>Biglietto · ${S.points} pt</span></div></button>`);
   if(S.quiz){const s=ST(S.quiz.ref);rows.push(`<button class="lr" onclick="go('station',{n:${s.n}})">${stCover(s,64)}<div><b>La tua stazione · ${s.name}</b><span>Playlist ${s.genre}</span></div></button>`)}
-  [...S.saved].forEach(n=>{const s=ST(n);rows.push(`<button class="lr" onclick="go('station',{n:${n}})">${stCover(s,64)}<div><b>${s.name} · ${s.genre}</b><span>Stazione · Metrowave</span></div></button>`)});
+  [...S.saved].forEach(n=>{const s=ST(n);rows.push(`<button class="lr" onclick="go('station',{n:${n}})">${stCover(s,64)}<div><b>${s.name} · ${s.genre}</b><span>Stazione · MetroWave</span></div></button>`)});
   rows.push(`<button class="lr">${gcover('#450AF5','#C4EFD9','',64,'heart')}<div><b>Brani che ti piacciono</b><span>Playlist · 214 brani</span></div></button>`);
   rows.push(`<button class="lr">${avatar('Geolier','#1B3A4F',64)}<div><b>Geolier</b><span>Artista</span></div></button>`);
-  rows.push(`<button class="lr">${gcover('#FFD600','#C62828','Classici',64)}<div><b>Classici Italiani</b><span>Playlist</span></div></button>`);
+  rows.push(`<button class="lr">${gcover('#FED801','#C62828','Classici',64)}<div><b>Classici Italiani</b><span>Playlist</span></div></button>`);
   return `<div class="screen pt">
     <div class="search-head"><div class="avatar">M</div><h1>La tua libreria</h1><button class="icb" style="color:#fff">${ic('search',{size:26})}</button><button class="icb" style="color:#fff">${ic('plus',{size:26})}</button></div>
     <div class="pills" style="padding-top:0"><button class="pill">Playlist</button><button class="pill">Artisti</button><button class="pill">Album</button><button class="pill mw">Eventi</button></div>

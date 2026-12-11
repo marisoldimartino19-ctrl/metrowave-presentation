@@ -10,7 +10,7 @@
    ===================================================================== */
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* composizione della card poster della Home in Metrowave Mode (408×530) */
+/* composizione della card poster della Home in MetroWave Mode (408×530) */
 const CORE_HOME={w:408,h:530,circles:[
   [318, 98,82,  -8, 10, 11],
   [ 70,214,46,  10, -6,  9],

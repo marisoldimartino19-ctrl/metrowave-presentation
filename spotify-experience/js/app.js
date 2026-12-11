@@ -4,14 +4,29 @@
 const phone=document.getElementById('phone'), vp=document.getElementById('vp');
 const IMMERSIVE=['scan','checked','quiz','quizcalc','result','challenge'];
 function cur(){const st=S.stacks[S.tab];return st[st.length-1]}
-function go(s,p={}){closeSheet();S.stacks[S.tab].push({s,...p});render(true)}
+function go(s,p={}){if(gameLocked(s,p))return;closeSheet();S.stacks[S.tab].push({s,...p});render(true)}
+/* GIOCO (check-in in stazione, salire sui vagoni-palco, quindi punti e gadget): la notte serve
+   il Wave Pass collegato E il quiz completato. Senza quiz compare l'avviso con "Vai al quiz". */
+function gameLocked(s,p={}){
+  if(S.phase!=='live'||s!=='scan'||p.mode==='ticket')return false;
+  if(!S.ticket){closeSheet();toast('Collega il tuo Wave Pass per giocare');go('activate');return true}
+  if(!S.quiz){needQuiz();return true}
+  return false;
+}
+function needQuiz(){
+  openSheet(`<div class="qgate" role="alertdialog" aria-labelledby="qg-t"><div class="qi">${ic('alert',{size:28,sw:2.2})}</div>
+    <b id="qg-t">Completa il quiz per giocare</b>
+    <p>Check-in, punti, vagoni-palco e gadget si sbloccano dopo il quiz di affinità: ci servono la tua stazione e la tua sfida. Sono 6 domande, 1 minuto.</p>
+    <button class="btn-green full" onclick="closeSheet();startQuiz()">${ic('compass',{size:18})} Vai al quiz</button>
+    <button class="btn-ghost full" onclick="closeSheet()">Più tardi</button></div>`);
+}
 function back(){const st=S.stacks[S.tab];if(st.length>1){st.pop();render(true)}}
 function replaceTop(s,p={}){const st=S.stacks[S.tab];if(st.length>1)st.pop();else st.length=0;st.push({s,...p});if(st[0].s!=='home'&&S.tab==='home')st.unshift({s:'home'});render(true)}
 function tab(t){if(t==='crea'){openCrea();return}if(t==='scan'){go('scan');return}if(S.tab===t)S.stacks[t]=[S.stacks[t][0]];S.tab=t;closeSheet();render(true)}
 function jump(t,s,p={}){S.tab=t;S.stacks[t]=[S.stacks[t][0]];if(s)S.stacks[t].push({s,...p});closeSheet();render(true)}
 function setFilter(f){S.homeFilter=f;if(S.tab==='home'&&cur().s==='home')render(true)}
 function setFam(k,f){S[k]=f;render()}
-/* PREVENDITA: l'esperienza Metrowave è chiusa fino al 27 giugno. Restano aperti solo
+/* PREVENDITA: l'esperienza MetroWave è chiusa fino al 27 giugno. Restano aperti solo
    acquisto / collegamento del pass e "I tuoi Ticket"; tutto il resto atterra sull'anteprima bloccata. */
 const PRE_LOCKED=['hub','map','station','quiz','quizcalc','result','challenge','onboard','checked','wave','gadgets','voucher','recap'];
 function gate(c){
@@ -85,9 +100,9 @@ function miniTap(){if(S.onboard)go('onboard',{t:S.onboard});else if(S.track.n)go
 function liveTrack(n){const s=ST(n);return {title:`In onda a ${s.name}`,artist:`${s.artists[CUR]} · ${s.genre}`,color:s.fill,n,live:true}}
 function playStation(n){const s=ST(n);setTrack(S.phase==='live'?liveTrack(n):{title:tracks(s)[0].t,artist:tracks(s)[0].a,color:s.fill,n})}
 function playTrack(n,i){const s=ST(n),t=tracks(s)[i];setTrack({title:t.t,artist:t.a,color:s.fill,n})}
-function playMix(){setTrack(S.phase==='live'?liveTrack(S.quiz?S.quiz.ref:15):{title:'Metrowave: All Night Mix',artist:'Metrowave · 20 generi',color:'#8A2BE2'})}
+function playMix(){setTrack(S.phase==='live'?liveTrack(S.quiz?S.quiz.ref:15):{title:'MetroWave: All Night Mix',artist:'MetroWave · 20 generi',color:'#8A2BE2'})}
 function playGeneric(t,a){setTrack({title:t,artist:a,color:'#1B3A4F',cover:['#0B2A3F','#4A90B8']})}
-function playExclusive(n){const s=ST(n);setTrack({title:`Live @ ${s.name}`,artist:`${s.artists[CUR]} · Esclusiva Metrowave`,color:s.fill,n});toast(`In riproduzione: Live @ ${s.name}`)}
+function playExclusive(n){const s=ST(n);setTrack({title:`Live @ ${s.name}`,artist:`${s.artists[CUR]} · Esclusiva MetroWave`,color:s.fill,n});toast(`In riproduzione: Live @ ${s.name}`)}
 
 /* =====================================================================
    ACTIONS / DEMO
@@ -110,10 +125,12 @@ function toggleTicket(){setTicket(!S.ticket);if(!S.ticket){S.quiz=null;S.mapUnlo
 function toggleQuiz(){if(S.quiz)S.quiz=null;else{if(!S.ticket)setTicket(true);demoQuiz()}render()}
 function resetDemo(){
   if(S.phase!=='pre')setPhase('pre');
-  Object.assign(S,{ticket:false,pass:null,quiz:null,qa:null,mapUnlocked:false,mapSeen:false,homeFilter:'tutti',visited:new Set(),here:null,lit:null,points:0,combos:new Set(),explorer:new Set(),rides:new Set(),redeemed:new Set(),onboard:null,track:{...DEFAULT_TRACK},playing:false});
+  Object.assign(S,{ticket:false,pass:null,quiz:null,qa:null,mapUnlocked:false,mapSeen:false,homeFilter:'tutti',visited:new Set(),here:null,lit:null,points:0,combos:new Set(),comboUsed:new Set(),explorer:new Set(),rides:new Set(),redeemed:new Set(),onboard:null,track:{...DEFAULT_TRACK},playing:false});
   hidePopup();
 }
 function demoLive(){if(S.phase!=='live')setPhase('live');enterFestQuick();render()}
+/* scorciatoie del menu sul gioco: notte + quiz già fatto (altrimenti compare l'avviso del quiz) */
+function demoPlay(){demoLive();if(!S.quiz){demoQuiz();render()}}
 /* Selettore di stato (angolo della pagina): Prevendita ↔ Live, ognuno col suo pop-up */
 function demoPresale(){resetDemo();jump('home');showPopup('launch')}
 function demoLiveNight(){if(S.phase==='live'){S.festival=false;phone.classList.remove('fest');S.homeFilter='tutti';jump('home');showPopup('event')}else setPhase('live')}
@@ -131,7 +148,7 @@ function openStation(n){
       <div><div class="k">STAZIONE ${pad(n)} · LINEA 1</div><h4>${s.name}</h4><span class="gtag" style="background:#000;color:#fff">${s.genre}</span> ${tag}</div></div>
     <div class="sh-body">
       <div class="sh-now">${live?`<span class="badge live sm"><i class="dot"></i>IN ONDA</span><b>${s.artists[CUR]}</b> fino alle ${SETS[CUR+1]}`
-        :S.phase==='post'?`Concluso · closing di <b>${s.artists[2]}</b>`:`Primo set <b>22:00</b> · ${s.artists[0]}${q?` · affinità <b>${q.aff[n]}%</b>`:''}`}</div>
+        :S.phase==='post'?`Concluso · closing di <b>${s.artists[2]}</b>`:`Primo set <b>${SETS[0]}</b> · ${s.artists[0]}${q?` · affinità <b>${q.aff[n]}%</b>`:''}`}</div>
       <div class="preview" onclick="this.classList.toggle('on')"><span class="pb">${ic('play',{fill:true,size:18})}</span>
         <div class="pt2">Anteprima 0:30 · ${tracks(s)[0].t}<div class="bar"><i></i></div></div></div>
       ${s.x?`<div class="sh-now" style="margin-bottom:16px">${ic('swap',{size:16})} Interscambio: ${s.x}</div>`:''}
@@ -142,7 +159,7 @@ function openStation(n){
 function openCrea(){
   openSheet(`<div style="padding:10px 0 0">
     <button class="opt" onclick="closeSheet();toast('Funzione di esempio')"><span class="oi">${ic('note')}</span><div><b>Playlist</b><span>Crea una playlist con brani o episodi</span></div></button>
-    <button class="opt" onclick="go('map')"><span class="oi acid">${ic('route')}</span><div><b>Rotta Metrowave</b><span>Scegli le stazioni e crea il percorso della tua notte</span></div></button>
+    <button class="opt" onclick="go('map')"><span class="oi acid">${ic('route')}</span><div><b>Rotta MetroWave</b><span>Scegli le stazioni e crea il percorso della tua notte</span></div></button>
     <button class="opt" onclick="closeSheet();toast('Funzione di esempio')"><span class="oi">${ic('heart')}</span><div><b>Blend</b><span>Unisci i gusti di amici in una playlist</span></div></button></div>`);
 }
 let tt;
