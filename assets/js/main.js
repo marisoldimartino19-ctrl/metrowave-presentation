@@ -433,7 +433,7 @@
     });
   })();
 
-  /* ---------- 05 · COMUNICAZIONI (01/03) · AFFISSIONI IN METRO:
+  /* ---------- 05 · COMUNICAZIONI (01/04) · AFFISSIONI IN METRO:
      due formati reali della campagna affissioni — la locandina verticale
      70×100 (banchine/corridoi) e il maxi poster orizzontale 6×3 (ingressi/
      spazi esterni, non entra fisicamente in banchina). Due gallerie
@@ -477,7 +477,7 @@
     initAffissioniFormatGallery("#affissioni-gallery-6x3", AFFISSIONI_6X3_CATEGORY);
   }
 
-  /* ---------- 05 · COMUNICAZIONI (03/03) · POP-UP SPOTIFY: singolo
+  /* ---------- 05 · COMUNICAZIONI (04/04) · POP-UP SPOTIFY: singolo
      screenshot verticale, mostrato intero (object-fit: contain). ---------- */
   const SPOTIFY_PROMO_CATEGORY = {
     id: "spotify", num: "05", title: "Pop-up Spotify",
@@ -493,6 +493,34 @@
         <span class="comms-photo__open" aria-hidden="true">⤢</span>
       </button>`;
     $("#promo-spotify-gallery").addEventListener("click", () => dvOpen(SPOTIFY_PROMO_CATEGORY));
+  }
+
+  /* ---------- 05 · COMUNICAZIONI (02/04) · MOCKUP: la campagna negli spazi reali della metro.
+     Tre scatti — il primo protagonista a sinistra, gli altri due
+     impilati a destra; ognuno si apre a tutto schermo nella vista di
+     approfondimento, con frecce per scorrere fra i tre. ---------- */
+  const MOCKUP_CATEGORY = {
+    id: "mockup", num: "05", title: "Mockup — la campagna in metro",
+    description: "Le affissioni Metro Wave negli spazi reali della linea.",
+    type: "gallery",
+    items: [
+      { src: "assets/images/mockup/01-vagone-70x100.jpg", title: "Dentro il vagone", caption: "Locandina 70×100 incorniciata sulla parete del vagone, accanto alle porte." },
+      { src: "assets/images/mockup/02-banchina-totem.jpg", title: "In banchina", caption: "Totem retroilluminato al centro della banchina, fra i due binari." },
+      { src: "assets/images/mockup/03-corridoio-6x3.jpg", title: "Nel corridoio d'accesso", caption: "Maxi poster orizzontale nel corridoio, fra le scale mobili d'ingresso." },
+    ],
+  };
+
+  function initMockupGallery() {
+    $("#mockup-gallery").innerHTML = MOCKUP_CATEGORY.items.map((item, i) => `
+      <button type="button" class="comms-photo mockup-photo mockup-photo--${i + 1}" data-item="${i}" aria-label="Apri a tutto schermo: ${item.title}">
+        ${lbItemImg(item, "w-full h-full block object-cover", true)}
+        <span class="mockup-photo__tag t-label">${item.title}</span>
+        <span class="comms-photo__open" aria-hidden="true">⤢</span>
+      </button>`).join("");
+    $("#mockup-gallery").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-item]");
+      if (btn) dvOpen(MOCKUP_CATEGORY, Number(btn.dataset.item));
+    });
   }
 
   /* ---------- BIGLIETTO CARTACEO vs DIGITALE: due gallerie affiancate, per confronto ---------- */
@@ -527,7 +555,7 @@
     });
   }
 
-  /* ---------- 05 · COMUNICAZIONI (02/03) · AMBIENT: una sola fotografia
+  /* ---------- 05 · COMUNICAZIONI (03/04) · AMBIENT: una sola fotografia
      protagonista, colonna fotografica separata dal testo — struttura ad
      array per poter aggiungere altri materiali Ambient in futuro senza
      ricostruire la vista. ---------- */
@@ -659,7 +687,7 @@
       prevBtn.disabled = current === 0;
       nextBtn.disabled = current === total - 1;
       const activeId = slides[current].id;
-      const group = activeId.startsWith("flow-") ? "flow-1" : activeId === "concept-2" ? "concept" : activeId === "stazioni-2" ? "stazioni" : activeId;
+      const group = activeId.startsWith("flow-") ? "flow-1" : activeId === "concept-2" ? "concept" : activeId === "stazioni-2" ? "stazioni" : ["mockup", "ambient", "promo-spotify"].includes(activeId) ? "affissioni" : activeId;
       navLinks.forEach((l) => l.classList.toggle("text-wred", l.dataset.gotoSlide === group));
     }
 
@@ -726,6 +754,7 @@
   initAffissioniGallery();
   initActivation();
   initSpotifyPromoGallery();
+  initMockupGallery();
   initSetupGallery();
   initGadgetLine();
   initDeck();
