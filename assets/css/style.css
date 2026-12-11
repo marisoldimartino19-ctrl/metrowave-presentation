@@ -146,12 +146,17 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
    il blocco intero è centrato (in larghezza e nello spazio sotto il titolo),
    così i due lati pesano allo stesso modo. */
 .ticket-compare {
-  flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: auto auto auto;
-  justify-content: center; align-content: center; align-items: stretch;
+  flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  align-content: center; align-items: stretch;
   column-gap: clamp(2rem, 5vw, 5rem);
 }
-.ticket-info { display: flex; flex-direction: column; gap: .3rem; max-width: 34ch; margin-top: .4rem; }
-.ticket-compare__col { display: flex; flex-direction: column; gap: .85rem; min-width: 0; }
+.ticket-info { display: flex; flex-direction: column; gap: .3rem; max-width: 34ch; padding-top: .4rem; }
+/* Le due colonne condividono le righe (etichetta · biglietti · vendita):
+   i testi sulla vendita partono alla stessa altezza in entrambe. */
+.ticket-compare { grid-template-rows: auto auto auto; }
+.ticket-compare__col { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: .85rem; align-items: start; justify-self: center; }
+.ticket-compare__divider { grid-row: span 3; }
+.ticket-compare__col { min-width: 0; }
 .ticket-compare__label { color: rgba(255, 255, 255, .7); }
 .ticket-compare__divider { width: 1px; align-self: stretch; background: rgba(255, 255, 255, .15); }
 .ticket-showcase { flex: 1 1 auto; display: flex; align-items: flex-end; gap: clamp(1.25rem, 3vw, 2.5rem); min-width: 0; }
@@ -600,58 +605,53 @@ body {
 .setup-photo:hover .setup-photo__open { background: var(--red); color: var(--night); }
 
 /* ---------- 08 · GADGET ----------
-   I 6 premi reali del prototipo (GADGETS), lungo una linea — stesso
-   linguaggio a fermate dell'header (l1-progress) e della Palette: qui il
-   percorso è quello dei punti, l'ultima fermata (Capolinea) è il
-   traguardo, in evidenza. Niente tabella, niente griglia piatta. */
+   Una linea dritta con 6 fermate uguali, una colonna per premio:
+   sopra la linea i punti (H3), sotto nome (H4) e descrizione (body),
+   tutto allineato a sinistra sulla stessa griglia. Niente icone né
+   sfalsamenti: l'unica differenza è il traguardo (punto verde).
+   Le fermate con una foto si aprono a tutto schermo (⤢ accanto al nome). */
+.gadget-board { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: clamp(1.5rem, 5svh, 3rem); }
 .gadget-line {
-  position: relative; flex: 1; min-height: 0;
-  display: flex; align-items: flex-start; justify-content: space-between;
-  gap: clamp(.5rem, 1.5vw, 1.5rem);
-  padding-top: clamp(2.2rem, 7svh, 3.8rem);
+  position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2.2vw, 2rem);
 }
+/* la linea passa esattamente per i punti */
 .gadget-line::before {
-  content: ""; position: absolute; left: 4%; right: 4%;
-  top: clamp(3.8rem, 10.4svh, 5.6rem); height: 2px; background: rgba(0, 0, 0, .18);
+  content: ""; position: absolute; left: 0; right: 0;
+  top: calc(var(--pt-h) + var(--dot-gap) + var(--dot) / 2 - 1px); height: 2px; background: currentColor; opacity: .25;
 }
+.gadget-line { --pt-h: calc(var(--fs-h3) * 1.1); --dot: .9rem; --dot-gap: .9rem; }
 .gadget-stop {
-  position: relative; flex: 1 1 0; min-width: 0;
-  display: flex; flex-direction: column; align-items: center; text-align: center;
-  gap: clamp(.4rem, 1.2svh, .7rem);
+  position: relative; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; text-align: left;
+  background: none; border: 0; padding: 0; color: inherit; font: inherit;
 }
-/* Sfalsamento editoriale: non una griglia piatta di card identiche. */
-.gadget-stop:nth-child(even):not(.gadget-stop--last) { margin-top: clamp(1.4rem, 3.5svh, 2.2rem); }
-/* Tappa con foto reale (portachiavi): cliccabile, apre la vista a tutto schermo */
-.gadget-stop--photo { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: zoom-in; }
-.gadget-stop--photo .gadget-stop__dot { transition: transform .3s cubic-bezier(.2,.8,.2,1); }
-.gadget-stop--photo:hover .gadget-stop__dot, .gadget-stop--photo:focus-visible .gadget-stop__dot { transform: scale(1.08); }
-.gadget-stop--photo:focus-visible { outline: 2px solid var(--night); outline-offset: 6px; }
-/* Anteprima del gadget dentro la fermata, al posto dell'icona */
-.gadget-stop__dot--photo { overflow: hidden; background: var(--paper); }
-.gadget-stop__dot--photo img { width: 100%; height: 100%; object-fit: cover; object-position: 46% 58%; transform: scale(1.35) rotate(-8deg); }
+.gadget-stop__pt { font-family: "Inter Tight", sans-serif; font-weight: 900; font-size: var(--fs-h3); line-height: 1.1; height: var(--pt-h); white-space: nowrap; }
+.gadget-stop__pt small { font-size: var(--fs-label); font-weight: 700; letter-spacing: .09em; margin-left: .3em; }
 .gadget-stop__dot {
-  width: clamp(3rem, 7.6svh, 4.2rem); height: clamp(3rem, 7.6svh, 4.2rem);
-  border-radius: 50%; display: grid; place-items: center; flex-shrink: 0;
-  background: var(--paper); color: var(--night); box-shadow: 0 0 0 4px var(--night);
+  width: var(--dot); height: var(--dot); border-radius: 50%; margin: var(--dot-gap) 0 1.1rem;
+  background: var(--night); position: relative; z-index: 1;
 }
-.gadget-stop__dot svg { width: 46%; height: 46%; }
-.gadget-stop__pt { opacity: .6; }
-.gadget-stop__name { font-size: var(--fs-h4); line-height: 1.15; max-width: 13ch; }
-.gadget-stop__desc { font-size: var(--fs-body); opacity: .65; line-height: 1.3; max-width: 16ch; }
+.gadget-stop__name { font-size: var(--fs-h4); line-height: 1.15; }
+.gadget-stop__desc { font-size: var(--fs-body); opacity: .7; line-height: 1.35; margin-top: .4rem; max-width: 22ch; }
 .gadget-stop__tag {
-  display: inline-block; padding: .2em .55em; background: var(--night); color: var(--paper); font-size: var(--fs-label);
+  display: inline-block; margin-top: .6rem; padding: .2em .55em; background: var(--night); color: var(--paper); font-size: var(--fs-label);
 }
-/* Capolinea: il traguardo finale, in evidenza — doppio anello invece di una card uguale alle altre. */
-.gadget-stop--last .gadget-stop__dot {
-  width: clamp(3.6rem, 9svh, 5rem); height: clamp(3.6rem, 9svh, 5rem);
-  background: var(--night); color: var(--spotify);
-  box-shadow: 0 0 0 4px var(--night), 0 0 0 6px var(--paper);
+/* Traguardo: stesso punto, ma verde su nero con anello */
+.gadget-stop--last .gadget-stop__dot { background: var(--paper); box-shadow: 0 0 0 3px var(--night); }
+/* Fermata con foto: cliccabile */
+.gadget-stop--photo { cursor: zoom-in; }
+.gadget-stop__open {
+  display: inline-grid; place-items: center; width: 1.4em; height: 1.4em; margin-left: .35em; vertical-align: .1em;
+  background: var(--night); color: var(--paper); font-size: .75em; transition: background .2s, color .2s;
 }
-@media (max-width: 760px) {
-  .gadget-line { flex-wrap: wrap; row-gap: 2rem; }
+.gadget-stop--photo:hover .gadget-stop__open, .gadget-stop--photo:focus-visible .gadget-stop__open { background: var(--paper); color: var(--night); }
+.gadget-stop--photo:hover .gadget-stop__dot { transform: scale(1.3); }
+.gadget-stop__dot { transition: transform .2s; }
+.gadget-stop--photo:focus-visible { outline: 2px solid var(--night); outline-offset: 6px; }
+.gadget-notes { opacity: .65; margin-top: clamp(1rem, 4svh, 2.5rem); } /* più staccata dalla linea dei premi */
+@media (max-width: 860px) {
+  .gadget-line { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2rem; }
   .gadget-line::before { display: none; }
-  .gadget-stop:nth-child(even):not(.gadget-stop--last) { margin-top: 0; }
-  .gadget-stop { flex: 1 1 40%; }
 }
 
 /* Lightbox a tutto schermo */
@@ -797,6 +797,7 @@ strong, b { font-weight: 800; }
 .theme-paper .theme-green .comms-photo, .theme-paper .comms-photo { border-color: rgba(0, 0, 0, .2); }
 .theme-green .spotify-embed__phone:focus-visible { outline-color: var(--night); }
 .theme-paper .spotify-embed__cta, .theme-green .spotify-embed__cta { background: var(--night); color: var(--spotify); }
+.spotify-embed__cta:focus-visible { outline: 2px solid var(--night); outline-offset: 3px; }
 .theme-green ::selection, .theme-paper ::selection { background: var(--night); color: var(--spotify); }
 
 .font-mono { font-variant-numeric: tabular-nums; }

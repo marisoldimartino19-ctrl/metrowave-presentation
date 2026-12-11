@@ -290,6 +290,7 @@
     });
 
     phone.addEventListener("click", seOpenFullscreen);
+    $("#spotify-embed-open")?.addEventListener("click", seOpenFullscreen);
     phone.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); seOpenFullscreen(); }
     });
@@ -507,7 +508,7 @@
      impilati a destra; ognuno si apre a tutto schermo nella vista di
      approfondimento, con frecce per scorrere fra i tre. ---------- */
   const MOCKUP_CATEGORY = {
-    id: "mockup", num: "05", title: "Mockup — la campagna in metro",
+    id: "mockup", num: "05", title: "Mockup",
     description: "Le affissioni Metro Wave negli spazi reali della linea.",
     type: "gallery",
     items: [
@@ -554,7 +555,6 @@
     $("#ticket-showcase-digital").innerHTML = TICKET_DIGITAL.map((item, i) => `
       <button type="button" class="ticket-big ticket-big--digitale" data-item="${i}" aria-label="Apri a tutto schermo: ${item.title}">
         <span class="ticket-big__media">${lbItemImg(item, "w-full h-full block object-cover", true)}</span>
-        <span class="ticket-big__tag t-label">${item.place}</span>
       </button>`).join("");
     $("#ticket-showcase-digital").addEventListener("click", (e) => {
       const tile = e.target.closest("[data-item]");
@@ -605,18 +605,8 @@
 
   /* ---------- 08 · GADGET: i 6 premi reali del prototipo Spotify (GADGETS
      in spotify-experience/js/data.js), mostrati come fermate lungo la
-     linea — non una tabella. Icone identiche a quelle dell'app
-     (spotify-experience/js/icons.js), stesso linguaggio visivo. ---------- */
-  const GADGET_ICONS = {
-    medal: '<circle cx="12" cy="14.5" r="5.8"/><path d="M8.6 9.8 6 3h4l2 4.5L14 3h4l-2.6 6.8"/>',
-    bag: '<path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/>',
-    map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',
-    phones: '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>',
-    disc: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/>',
-  };
-  const gadgetIcon = (name) =>
-    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${GADGET_ICONS[name]}</svg>`;
-
+     linea: punti sopra, nome e descrizione sotto, nessuna icona. Le tappe
+     con una foto (photo) si aprono nella vista a tutto schermo. ---------- */
   const GADGETS = [
     { p: 300, t: "Spilla smaltata", d: "Nel colore della tua stazione", i: "medal" },
     { p: 500, t: "Portachiavi apribottiglie", d: "Uno per stazione, nel colore del suo genere",
@@ -633,11 +623,12 @@
     field.innerHTML = GADGETS.map((g, i) => {
       const isLast = i === GADGETS.length - 1;
       const tag = g.photo ? "button" : "div";
+      const attrs = g.photo ? ` type="button" data-gadget="${i}" aria-label="Apri la foto: ${g.t}"` : "";
       return `
-      <${tag}${g.photo ? ` type="button" data-gadget="${i}" aria-label="Apri la foto: ${g.t}"` : ""} class="gadget-stop${isLast ? " gadget-stop--last" : ""}${g.photo ? " gadget-stop--photo" : ""}" role="listitem">
-        <span class="gadget-stop__dot${g.photo ? " gadget-stop__dot--photo" : ""}">${g.photo ? `<img src="${g.photo.src}" alt="" loading="lazy" />` : gadgetIcon(g.i)}</span>
-        <span class="gadget-stop__pt t-label">${g.p} pt</span>
-        <span class="gadget-stop__name font-display uppercase">${g.t}</span>
+      <${tag}${attrs} class="gadget-stop${isLast ? " gadget-stop--last" : ""}${g.photo ? " gadget-stop--photo" : ""}" role="listitem">
+        <span class="gadget-stop__pt">${g.p}<small>pt</small></span>
+        <span class="gadget-stop__dot" aria-hidden="true"></span>
+        <span class="gadget-stop__name font-display uppercase">${g.t}${g.photo ? '<span class="gadget-stop__open" aria-hidden="true">⤢</span>' : ""}</span>
         <span class="gadget-stop__desc">${g.d}</span>
         ${g.soldout ? '<span class="gadget-stop__tag t-label">Esaurite</span>' : ""}
       </${tag}>`;
