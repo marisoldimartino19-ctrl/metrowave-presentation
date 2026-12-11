@@ -4,7 +4,6 @@
 
 :root {
   --night: #000000;
-  --abyss: #000000;
   --paper: #ffffff;
   --red: #1ed760; /* accento unico del sistema: verde Spotify */
   --spotify: #1ed760;
@@ -236,33 +235,30 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
 /* Concept: simboli originali delle stazioni (non una forma nuova) come
    geometria di sfondo dietro la headline — alcuni tagliati dal bordo
    della slide (lo stesso .overflow-hidden del deck fa il ritaglio). */
-.concept-stops { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.concept-stops .symbol { position: absolute; color: var(--paper); }
-.concept-stops .symbol:nth-of-type(1) { width: clamp(10rem, 24vw, 20rem); height: clamp(10rem, 24vw, 20rem); right: -5%; top: -6%; opacity: .08; }
-.concept-stops .symbol:nth-of-type(2) { width: clamp(6rem, 15vw, 12rem); height: clamp(6rem, 15vw, 12rem); right: 22%; bottom: -8%; opacity: .07; }
-.concept-stops .symbol:nth-of-type(3) { width: clamp(5rem, 12vw, 9rem); height: clamp(5rem, 12vw, 9rem); left: -3%; bottom: 8%; opacity: .07; }
-.concept-stops .symbol:nth-of-type(4) { width: clamp(4rem, 9vw, 7rem); height: clamp(4rem, 9vw, 7rem); left: 32%; top: 4%; opacity: .06; }
 
-/* Concept — Come funziona: confronto a barre, non una tabella aziendale.
-   Ogni riga è una fascia spezzata 30/70 — lo stesso principio a bande
-   usato in Palette e nella marquee della Cover, non una forma nuova. */
-.confronto-legend { display: flex; opacity: .55; }
-.confronto-legend span:first-child { flex: 0 0 30%; }
-.confronto-legend span:last-child { flex: 1; opacity: 1; }
-.confronto { display: flex; flex-direction: column; gap: clamp(.8rem, 2svh, 1.3rem); }
-.confronto-row__label { margin-bottom: .4rem; opacity: .5; }
-.confronto-row__track { display: flex; align-items: stretch; min-height: clamp(2.6rem, 6svh, 3.6rem); background: rgba(255, 255, 255, .05); }
-.confronto-row__old {
-  flex: 0 0 30%; display: flex; align-items: center; min-width: 0;
-  padding-inline: clamp(.75rem, 1.5vw, 1.25rem); border-right: 1px solid var(--line);
-  color: var(--paper); opacity: .45; font-size: clamp(.95rem, 1.3vw, 1.15rem);
+/* Concept — Come funziona: confronto editoriale a tre colonne
+   (voce · festival tradizionale · Metro Wave), una riga per voce.
+   Niente riempimenti: filetti sottili, il tradizionale in grigio,
+   Metro Wave in nero pieno — la gerarchia la fa il peso del testo. */
+.confronto, .confronto-legend {
+  --cols: minmax(7rem, 14%) minmax(0, 30%) minmax(0, 1fr);
 }
-.confronto-row__new {
-  flex: 1; display: flex; align-items: center; min-width: 0;
-  padding-inline: clamp(1rem, 1.8vw, 1.5rem); border-left: 3px solid var(--spotify);
-  background: color-mix(in srgb, var(--spotify) 12%, transparent);
-  font-weight: 700; font-size: clamp(1.05rem, 1.6vw, 1.4rem);
+.confronto-legend {
+  display: grid; grid-template-columns: var(--cols); column-gap: clamp(1rem, 2.5vw, 2.5rem);
+  align-items: end; padding-bottom: .9rem; border-bottom: 2px solid currentColor;
 }
+.confronto-legend__old { opacity: .5; }
+.confronto-legend__new { justify-self: start; padding: .35em .6em; line-height: 1; }
+.confronto { display: flex; flex-direction: column; }
+.confronto-row {
+  display: grid; grid-template-columns: var(--cols); column-gap: clamp(1rem, 2.5vw, 2.5rem);
+  align-items: baseline; padding-block: clamp(.9rem, 2.4svh, 1.5rem);
+  border-bottom: 1px solid var(--line, rgba(255, 255, 255, .16));
+}
+.confronto-row__label { opacity: .5; }
+.confronto-row__track { display: contents; }
+.confronto-row__old { opacity: .5; font-size: clamp(1rem, 1.35vw, 1.2rem); }
+.confronto-row__new { font-weight: 700; font-size: clamp(1.15rem, 1.9vw, 1.7rem); line-height: 1.15; }
 
 .t-md   { font-size: clamp(1.6rem, 2.4vw, 2.5rem); line-height: .95; }
 .t-lead { font-size: clamp(1rem, 1.25vw, 1.3rem); line-height: 1.4; max-width: 38ch; font-weight: 600; }
@@ -566,7 +562,7 @@ body {
 .setup-photo:hover .setup-photo__open { background: var(--red); color: var(--night); }
 
 /* ---------- 08 · GADGET ----------
-   I 5 premi reali del prototipo (GADGETS), lungo una linea — stesso
+   I 6 premi reali del prototipo (GADGETS), lungo una linea — stesso
    linguaggio a fermate dell'header (l1-progress) e della Palette: qui il
    percorso è quello dei punti, l'ultima fermata (Capolinea) è il
    traguardo, in evidenza. Niente tabella, niente griglia piatta. */
@@ -586,7 +582,15 @@ body {
   gap: clamp(.4rem, 1.2svh, .7rem);
 }
 /* Sfalsamento editoriale: non una griglia piatta di card identiche. */
-.gadget-stop:nth-child(2), .gadget-stop:nth-child(4) { margin-top: clamp(1.4rem, 3.5svh, 2.2rem); }
+.gadget-stop:nth-child(even):not(.gadget-stop--last) { margin-top: clamp(1.4rem, 3.5svh, 2.2rem); }
+/* Tappa con foto reale (portachiavi): cliccabile, apre la vista a tutto schermo */
+.gadget-stop--photo { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: zoom-in; }
+.gadget-stop--photo .gadget-stop__dot { transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.gadget-stop--photo:hover .gadget-stop__dot, .gadget-stop--photo:focus-visible .gadget-stop__dot { transform: scale(1.08); }
+.gadget-stop--photo:focus-visible { outline: 2px solid var(--night); outline-offset: 6px; }
+/* Anteprima del gadget dentro la fermata, al posto dell'icona */
+.gadget-stop__dot--photo { overflow: hidden; background: var(--paper); }
+.gadget-stop__dot--photo img { width: 100%; height: 100%; object-fit: cover; object-position: 46% 58%; transform: scale(1.35) rotate(-8deg); }
 .gadget-stop__dot {
   width: clamp(3rem, 7.6svh, 4.2rem); height: clamp(3rem, 7.6svh, 4.2rem);
   border-radius: 50%; display: grid; place-items: center; flex-shrink: 0;
@@ -609,7 +613,7 @@ body {
 @media (max-width: 760px) {
   .gadget-line { flex-wrap: wrap; row-gap: 2rem; }
   .gadget-line::before { display: none; }
-  .gadget-stop:nth-child(2), .gadget-stop:nth-child(4) { margin-top: 0; }
+  .gadget-stop:nth-child(even):not(.gadget-stop--last) { margin-top: 0; }
   .gadget-stop { flex: 1 1 40%; }
 }
 
@@ -753,15 +757,10 @@ strong, b { font-weight: 800; }
 .theme-green .text-wred, .theme-green .text-spotify { color: var(--night); }
 .theme-green .bg-wred { background: var(--night); color: var(--spotify); }
 .theme-green .insight-line--a, .theme-green .insight-line--c { color: var(--night); }
-.theme-paper .concept-stops .symbol { color: var(--night); }
-.theme-green .comms-photo, .theme-paper .comms-photo { border-color: rgba(0, 0, 0, .2); }
+.theme-paper .theme-green .comms-photo, .theme-paper .comms-photo { border-color: rgba(0, 0, 0, .2); }
 .theme-paper .spotify-embed__phone, .theme-green .spotify-embed__phone { box-shadow: 0 1.5rem 3.5rem rgba(0, 0, 0, .28); }
 .theme-green .spotify-embed__phone:focus-visible { outline-color: var(--night); }
 .theme-paper .spotify-embed__cta, .theme-green .spotify-embed__cta { background: var(--night); color: var(--spotify); }
-/* Concept 2/2 su carta: fasce del confronto in grigio chiaro, testo nero */
-.theme-paper .confronto-row__track { background: rgba(0, 0, 0, .04); }
-.theme-paper .confronto-row__old { color: var(--night); opacity: .55; }
-.theme-paper .confronto-row__new { background: color-mix(in srgb, var(--spotify) 22%, transparent); }
 .theme-green ::selection, .theme-paper ::selection { background: var(--night); color: var(--spotify); }
 
 .font-mono { font-variant-numeric: tabular-nums; }

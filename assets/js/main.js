@@ -65,16 +65,6 @@
     field.innerHTML = ["piscinola", "rione-alto", "centro-direzionale"].map(bgSymbol).join("");
   }
 
-  /* ---------- CONCEPT: simboli originali al posto dell'onda astratta ----------
-     "Venti fermate diventano venti palchi": al posto di una linea decorativa
-     senza significato, alcuni dei 20 simboli reali, a scala diversa e in
-     parte tagliati dal bordo della slide. */
-  function initConceptStops() {
-    const field = $("#concept-stops");
-    if (!field) return;
-    field.innerHTML = ["toledo", "vanvitelli", "quattro-giornate", "duomo"].map(bgSymbol).join("");
-  }
-
   /* ---------- COVER: titolo a onda ---------- */
   function initHero() {
     const title = $("#hero-title");
@@ -596,7 +586,7 @@
     $("#setup-gallery").addEventListener("click", () => dvOpen(SETUP_CATEGORY));
   }
 
-  /* ---------- 08 · GADGET: i 5 premi reali del prototipo Spotify (GADGETS
+  /* ---------- 08 · GADGET: i 6 premi reali del prototipo Spotify (GADGETS
      in spotify-experience/js/data.js), mostrati come fermate lungo la
      linea — non una tabella. Icone identiche a quelle dell'app
      (spotify-experience/js/icons.js), stesso linguaggio visivo. ---------- */
@@ -612,6 +602,8 @@
 
   const GADGETS = [
     { p: 300, t: "Spilla smaltata", d: "Nel colore della tua stazione", i: "medal" },
+    { p: 500, t: "Portachiavi apribottiglie", d: "Uno per stazione, nel colore del suo genere",
+      photo: { src: "assets/images/gadget/portachiavi.jpg", title: "Portachiavi apribottiglie", caption: "Portachiavi Metro Wave in alluminio anodizzato con logo inciso: uno per ogni stazione, nel colore del suo genere." } },
     { p: 700, t: "Tote bag Metrowave", d: "Serigrafia della Linea 1", i: "bag" },
     { p: 1200, t: "Poster Linea 1", d: "Tiratura numerata 50×70", i: "map" },
     { p: 1500, t: "Cuffie Metrowave", d: "Edizione limitata", i: "phones", soldout: true },
@@ -623,15 +615,23 @@
     if (!field) return;
     field.innerHTML = GADGETS.map((g, i) => {
       const isLast = i === GADGETS.length - 1;
+      const tag = g.photo ? "button" : "div";
       return `
-      <div class="gadget-stop${isLast ? " gadget-stop--last" : ""}" role="listitem">
-        <span class="gadget-stop__dot">${gadgetIcon(g.i)}</span>
+      <${tag}${g.photo ? ` type="button" data-gadget="${i}" aria-label="Apri la foto: ${g.t}"` : ""} class="gadget-stop${isLast ? " gadget-stop--last" : ""}${g.photo ? " gadget-stop--photo" : ""}" role="listitem">
+        <span class="gadget-stop__dot${g.photo ? " gadget-stop__dot--photo" : ""}">${g.photo ? `<img src="${g.photo.src}" alt="" loading="lazy" />` : gadgetIcon(g.i)}</span>
         <span class="gadget-stop__pt t-label">${g.p} pt</span>
         <span class="gadget-stop__name font-display uppercase">${g.t}</span>
         <span class="gadget-stop__desc">${g.d}</span>
         ${g.soldout ? '<span class="gadget-stop__tag t-label">Esaurite</span>' : ""}
-      </div>`;
+      </${tag}>`;
     }).join("");
+    // Le tappe con una foto reale si aprono nella vista a tutto schermo
+    field.addEventListener("click", (e) => {
+      const stop = e.target.closest("[data-gadget]");
+      if (!stop) return;
+      const g = GADGETS[Number(stop.dataset.gadget)];
+      dvOpen({ id: "gadget", num: "08", title: `Gadget — ${g.t}`, type: "gallery", items: [g.photo] });
+    });
   }
 
   /* ---------- DECK: motore di navigazione a slide ---------- */
@@ -749,7 +749,6 @@
   initMarquee();
   initStationsGrid();
   initPalette();
-  initConceptStops();
   initTicketGallery();
   initAffissioniGallery();
   initActivation();

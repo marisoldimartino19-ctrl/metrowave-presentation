@@ -3,7 +3,6 @@ tailwind.config = {
     extend: {
       colors: {
         night: "#000000",
-        abyss: "#000000",
         paper: "#FFFFFF",
         wred: "#1ED760" /* accento unico: verde Spotify (nome storico della classe) */,
         spotify: "#1ED760"

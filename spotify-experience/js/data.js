@@ -59,6 +59,7 @@ const CZ=['','Restiamo sul sicuro','Un pizzico di novità','Mi lascio sorprender
 const LEVELS=[{p:0,n:'In partenza'},{p:300,n:'Primo Binario'},{p:700,n:'Night Rider'},{p:1200,n:'Line Master'},{p:2000,n:'Capolinea'}];
 const GADGETS=[
  {p:300,t:'Spilla smaltata della tua stazione',d:'Nel colore della tua fermata',dig:'Badge stazione',i:'medal'},
+ {p:500,t:'Portachiavi apribottiglie',d:'Uno per stazione, nel colore del suo genere',dig:'',i:'key'},
  {p:700,t:'Tote bag Metrowave',d:'Serigrafia della Linea 1',dig:'Live esclusivo',i:'bag'},
  {p:1200,t:'Poster serigrafato Linea 1',d:'Tiratura numerata 50×70',dig:'Set completi in HQ',i:'map'},
  {p:1500,t:'Cuffie Metrowave',d:'Edizione limitata · 50 pezzi',dig:'',i:'phones',soldout:true},
