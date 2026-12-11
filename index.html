@@ -37,10 +37,9 @@
         <li><a href="#gadget" data-nav data-goto-slide="gadget" class="py-2 block hover:text-wred transition-colors">08 Gadget</a></li>
         <li><a href="#flow-1" data-nav data-goto-slide="flow-1" class="py-2 block hover:text-wred transition-colors">09 User flow</a></li>
       </ul>
-      <span class="shrink-0 font-mono tabular-nums" id="slide-counter" aria-live="polite">01 / 17</span>
     </nav>
     <!-- Linea 1 come barra di avanzamento: una fermata per slide, la corrente in verde (motivo del biglietto) -->
-    <div class="l1-progress" id="progress" aria-hidden="true"><span class="l1-progress__fill"></span></div>
+    <div class="l1-progress" id="progress" role="img" aria-label="Slide 1 di 16"><span class="l1-progress__fill"></span></div>
   </header>
 
   <!-- DECK: ogni .slide è una schermata a sé -->
@@ -144,6 +143,9 @@
         <div class="flex-1 min-h-0 flex flex-col justify-start gap-6 md:gap-8">
           <h2 class="t-h2 font-display uppercase">Come funziona</h2>
 
+          <!-- il titolo resta in alto come nelle altre slide; la tabella
+               si centra nello spazio che rimane sotto -->
+          <div class="flex-1 min-h-0 flex flex-col justify-center pb-[clamp(2rem,6svh,4rem)]">
           <div class="confronto-legend t-label" aria-hidden="true">
             <span></span>
             <span class="confronto-legend__old">Festival tradizionale</span>
@@ -154,7 +156,7 @@
               <p class="confronto-row__label t-label">Palco</p>
               <div class="confronto-row__track">
                 <span class="confronto-row__old">Unico, centrale</span>
-                <span class="confronto-row__new">20 stazioni fisse + 4 vagoni in movimento</span>
+                <span class="confronto-row__new">20 stazioni fisse + 4 vagoni</span>
               </div>
             </li>
             <li class="confronto-row">
@@ -182,10 +184,11 @@
               <p class="confronto-row__label t-label">Orario</p>
               <div class="confronto-row__track">
                 <span class="confronto-row__old">Serale</span>
-                <span class="confronto-row__new">3 round sincronizzati — 22:00 · 23:40 · 01:20 · 03:00</span>
+                <span class="confronto-row__new">Notturno, dopo la chiusura della linea</span>
               </div>
             </li>
           </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -201,16 +204,21 @@
         </div>
 
         <div class="flex-1 min-h-0 flex flex-col justify-start gap-4 md:gap-5">
-          <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+          <!-- titolo in alto come nelle altre slide; il testo a destra poggia
+               sulla stessa linea di base del titolo -->
+          <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 heading-baseline">
             <h2 class="reveal t-h2 font-display uppercase lg:col-span-7">Color palette</h2>
             <p class="reveal t-lead lg:col-span-5">Verde Spotify, bianco e nero sono la firma fissa. Ogni stazione aggiunge il colore del proprio genere.</p>
           </div>
 
+          <!-- la palette si centra nello spazio che resta sotto il titolo -->
+          <div class="flex-1 min-h-0 flex flex-col justify-center gap-4 md:gap-5">
           <div class="palette-primary reveal flex gap-px bg-paper/15 border border-paper/15" id="palette-primary" role="group" aria-label="Palette primaria Spotify"></div>
 
           <div class="palette-spectrum reveal flex gap-px bg-paper/15 border border-paper/15" id="palette-spectrum" role="group" aria-label="Palette delle 20 stazioni, in ordine di linea"></div>
 
-          <p class="t-label opacity-50 text-right pr-24 md:pr-28">Da Piscinola a Centro Direzionale · clicca un colore per copiarlo</p>
+          <p class="t-label opacity-50">Da Piscinola a Centro Direzionale · clicca un colore per copiarlo</p>
+          </div>
         </div>
       </div>
     </section>
@@ -218,7 +226,7 @@
     <!-- =====================================================
          04 · LE 20 STAZIONI (01/02 — stazioni 01–10)
          ===================================================== -->
-    <section id="stazioni" data-section class="slide bg-night" aria-label="04 — Le 20 stazioni, 01 di 10">
+    <section id="stazioni" data-section class="slide bg-night" aria-label="04 — Le 20 stazioni, 01 di 02">
       <div class="slide-inner">
         <div class="section-head grid grid-cols-12 gap-4 t-label">
           <span class="col-span-2">04</span>
@@ -226,9 +234,9 @@
           <span class="col-span-3 text-right">01 / 02</span>
         </div>
 
-        <div class="flex items-start justify-between gap-6 mb-4 md:mb-6">
+        <div class="flex justify-between gap-6 heading-baseline">
           <h2 class="t-h2 font-display uppercase">20 stazioni. 20 generi.</h2>
-          <p class="t-label text-paper/80 text-right shrink-0">Da Piscinola<br/>a Centro Direzionale</p>
+          <p class="t-label text-paper/80 text-right shrink-0">Da Piscinola<br/>a Quattro Giornate</p>
         </div>
 
         <div class="flex-1 min-h-0 grid grid-cols-5 grid-rows-2 gap-px bg-paper/15 border border-paper/15" id="stations-grid"></div>
@@ -238,7 +246,7 @@
     <!-- =====================================================
          04 · LE 20 STAZIONI (02/02 — stazioni 11–20)
          ===================================================== -->
-    <section id="stazioni-2" data-section class="slide bg-night" aria-label="04 — Le 20 stazioni, 02 di 10">
+    <section id="stazioni-2" data-section class="slide bg-night" aria-label="04 — Le 20 stazioni, 02 di 02">
       <div class="slide-inner">
         <div class="section-head grid grid-cols-12 gap-4 t-label">
           <span class="col-span-2">04</span>
@@ -246,63 +254,75 @@
           <span class="col-span-3 text-right">02 / 02</span>
         </div>
 
-        <div class="flex-1 min-h-0 grid grid-cols-5 grid-rows-2 gap-px bg-paper/15 border border-paper/15 mt-2" id="stations-grid-2"></div>
+        <div class="flex justify-between gap-6 heading-baseline">
+          <h2 class="t-h2 font-display uppercase">20 stazioni. 20 generi.</h2>
+          <p class="t-label text-paper/80 text-right shrink-0">Da Salvator Rosa<br/>a Centro Direzionale</p>
+        </div>
+
+        <div class="flex-1 min-h-0 grid grid-cols-5 grid-rows-2 gap-px bg-paper/15 border border-paper/15" id="stations-grid-2"></div>
       </div>
     </section>
 
     <!-- =====================================================
-         05 · COMUNICAZIONI (01/04 — Affissioni in metro)
+         05 · COMUNICAZIONI (01/05 — Affissioni in metro, 70×100)
          ===================================================== -->
-    <section id="affissioni" data-section class="slide theme-paper" aria-label="05 — Comunicazioni, Affissioni in metro, 01 di 04">
+    <section id="affissioni" data-section class="slide theme-paper" aria-label="05 — Comunicazioni, Affissioni in metro 70×100, 01 di 05">
       <div class="slide-inner">
         <div class="section-head grid grid-cols-12 gap-4 t-label">
           <span class="col-span-2">05</span>
           <span class="col-span-7">Comunicazioni</span>
-          <span class="col-span-3 text-right">01 / 04</span>
+          <span class="col-span-3 text-right">01 / 05</span>
         </div>
 
         <div class="flex-1 min-h-0 flex flex-col justify-start gap-4 md:gap-6">
-          <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+          <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 heading-baseline">
             <h2 class="reveal t-h2 font-display uppercase lg:col-span-7">Affissioni in metro</h2>
-            <p class="reveal t-lead lg:col-span-5">Nelle banchine, ogni stazione annuncia il proprio genere.</p>
+            <p class="reveal t-lead lg:col-span-5">Locandine 70×100 in banchina: ogni stazione annuncia il suo genere, tre settimane prima.</p>
           </div>
 
-          <div class="affissioni-formats reveal">
-            <div class="affissioni-format affissioni-format--portrait">
-              <p class="t-label text-paper/65">Formato 70×100 — banchine e corridoi</p>
-              <div class="affissioni-format__row" id="affissioni-gallery-70x100" role="group" aria-label="Locandine 70×100, una per stazione"></div>
-            </div>
-            <div class="affissioni-format affissioni-format--landscape">
-              <p class="t-label text-paper/65">Formato 6×3 — ingressi e spazi esterni</p>
-              <div class="affissioni-format__row" id="affissioni-gallery-6x3" role="group" aria-label="Maxi poster 6×3, uno per stazione"></div>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between gap-6">
-            <div class="comms-meta flex items-center gap-5">
-              <p class="t-label text-wred">Quando</p>
-              <p class="t-h3 font-display uppercase leading-none">-3 settimane</p>
-            </div>
-            <p class="t-label text-paper/65">Clicca una foto per vederla a schermo intero</p>
-          </div>
+          <!-- i poster si centrano nello spazio sotto il titolo -->
+          <div class="affissioni-row affissioni-row--portrait reveal" id="affissioni-gallery-70x100" role="group" aria-label="Locandine 70×100, una per stazione"></div>
         </div>
       </div>
     </section>
 
     <!-- =====================================================
-         05 · COMUNICAZIONI (02/04 — Mockup) — la campagna applicata negli spazi reali della
+         05 · COMUNICAZIONI (02/05 — Affissioni in metro, 6×3)
+         ===================================================== -->
+    <section id="affissioni-6x3" data-section class="slide theme-paper" aria-label="05 — Comunicazioni, Affissioni in metro 6×3, 02 di 05">
+      <div class="slide-inner">
+        <div class="section-head grid grid-cols-12 gap-4 t-label">
+          <span class="col-span-2">05</span>
+          <span class="col-span-7">Comunicazioni</span>
+          <span class="col-span-3 text-right">02 / 05</span>
+        </div>
+
+        <div class="flex-1 min-h-0 flex flex-col justify-start gap-4 md:gap-6">
+          <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 heading-baseline">
+            <h2 class="reveal t-h2 font-display uppercase lg:col-span-7">Affissioni in metro</h2>
+            <p class="reveal t-lead lg:col-span-5">Maxi poster 6×3 agli ingressi: il festival si vede già dalla strada, tre settimane prima dell’evento.</p>
+          </div>
+
+          <!-- i poster si centrano nello spazio sotto il titolo -->
+          <div class="affissioni-row affissioni-row--landscape reveal" id="affissioni-gallery-6x3" role="group" aria-label="Maxi poster 6×3, uno per stazione"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         05 · COMUNICAZIONI (03/05 — Mockup) — la campagna applicata negli spazi reali della
          metro: vagone, banchina, corridoio d'accesso
          ===================================================== -->
-    <section id="mockup" data-section class="slide theme-paper" aria-label="05 — Comunicazioni, Mockup, 02 di 04">
+    <section id="mockup" data-section class="slide theme-paper" aria-label="05 — Comunicazioni, Mockup, 03 di 05">
       <div class="slide-inner">
         <div class="section-head grid grid-cols-12 gap-4 t-label">
           <span class="col-span-2">05</span>
           <span class="col-span-7">Comunicazioni</span>
-          <span class="col-span-3 text-right">02 / 04</span>
+          <span class="col-span-3 text-right">03 / 05</span>
         </div>
 
         <div class="flex-1 min-h-0 flex flex-col justify-start gap-4 md:gap-6">
-          <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+          <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 heading-baseline">
             <h2 class="reveal t-h2 font-display uppercase lg:col-span-7">La campagna<br/>in metro</h2>
             <p class="reveal t-lead lg:col-span-5">Le affissioni Metro Wave negli spazi reali della linea: dentro il vagone, in banchina, nei corridoi d'accesso.</p>
           </div>
@@ -313,17 +333,17 @@
     </section>
 
     <!-- =====================================================
-         05 · COMUNICAZIONI (03/04 — Ambient, la bolla di silenzio)
+         05 · COMUNICAZIONI (04/05 — Ambient, la bolla di silenzio)
          ===================================================== -->
-    <section id="ambient" data-section class="slide bg-night" aria-label="05 — Comunicazioni, Ambient, 03 di 04">
+    <section id="ambient" data-section class="slide bg-night" aria-label="05 — Comunicazioni, Ambient, 04 di 05">
       <div class="slide-inner">
         <div class="section-head grid grid-cols-12 gap-4 t-label">
           <span class="col-span-2">05</span>
           <span class="col-span-7">Comunicazioni</span>
-          <span class="col-span-3 text-right">03 / 04</span>
+          <span class="col-span-3 text-right">04 / 05</span>
         </div>
 
-        <div class="flex-1 min-h-0 grid md:grid-cols-2 gap-6 md:gap-10 items-stretch">
+        <div class="flex-1 min-h-0 grid md:grid-cols-2 gap-6 md:gap-10 items-stretch clear-nav">
           <div class="ambient-text reveal flex flex-col gap-4 min-w-0">
             <h2 class="t-h2 font-display uppercase">Fuori, silenzio.<br/>Dentro, la musica.</h2>
             <p class="t-lead text-paper/80 max-w-[32ch]">Un'installazione urbana porta il festival nelle strade: l'ingresso in stazione diventa un'esperienza musicale dal vivo.</p>
@@ -338,7 +358,6 @@
                 <p class="t-h3 font-display uppercase leading-none mt-1">Toledo</p>
               </div>
             </div>
-            <p class="t-label text-paper/65">Clicca la foto per vederla a schermo intero</p>
           </div>
           <div class="ambient-media reveal h-full min-h-0" id="activation-gallery"></div>
         </div>
@@ -346,17 +365,17 @@
     </section>
 
     <!-- =====================================================
-         05 · COMUNICAZIONI (04/04 — Pop-up Spotify)
+         05 · COMUNICAZIONI (05/05 — Pop-up Spotify)
          ===================================================== -->
-    <section id="promo-spotify" data-section class="slide theme-green" aria-label="05 — Comunicazioni, Pop-up Spotify, 04 di 04">
+    <section id="promo-spotify" data-section class="slide theme-green" aria-label="05 — Comunicazioni, Pop-up Spotify, 05 di 05">
       <div class="slide-inner">
         <div class="section-head grid grid-cols-12 gap-4 t-label">
           <span class="col-span-2">05</span>
           <span class="col-span-7">Comunicazioni</span>
-          <span class="col-span-3 text-right">04 / 04</span>
+          <span class="col-span-3 text-right">05 / 05</span>
         </div>
 
-        <div class="flex-1 min-h-0 grid md:grid-cols-2 gap-6 md:gap-10 items-stretch">
+        <div class="flex-1 min-h-0 grid md:grid-cols-2 gap-6 md:gap-10 items-stretch clear-nav">
           <div class="reveal flex flex-col gap-4 min-w-0">
             <h2 class="t-h2 font-display uppercase">Pop-up Spotify</h2>
             <p class="t-lead text-paper/80 max-w-[32ch]">Annunci e inviti ipotizzati direttamente nell'app (partnership non confermata).</p>
@@ -371,7 +390,6 @@
                 <p class="t-h3 font-display uppercase leading-none mt-1">App Spotify</p>
               </div>
             </div>
-            <p class="t-label text-paper/65">Clicca la foto per vederla a schermo intero</p>
           </div>
           <div class="ambient-media reveal h-full min-h-0" id="promo-spotify-gallery"></div>
         </div>
@@ -391,7 +409,7 @@
         </div>
 
         <div class="flex-1 min-h-0 flex flex-col justify-start gap-6 md:gap-8">
-          <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+          <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 heading-baseline">
             <h2 class="reveal t-h2 font-display uppercase lg:col-span-7">Biglietto cartaceo e biglietto digitale</h2>
             <p class="reveal t-lead lg:col-span-5">Lo stesso accesso di una notte, su due canali: il tagliando fisico per chi preferisce non scaricare nulla, il pass nell'app per chi vive tutto dallo smartphone.</p>
           </div>
@@ -437,10 +455,9 @@
         <div class="section-head grid grid-cols-12 gap-4 t-label">
           <span class="col-span-2">07</span>
           <span class="col-span-8">Allestimento in stazione</span>
-          <span class="col-span-2 text-right">Clicca la foto</span>
         </div>
 
-        <div class="flex-1 min-h-0 grid md:grid-cols-2 gap-6 md:gap-10 items-stretch">
+        <div class="flex-1 min-h-0 grid md:grid-cols-2 gap-6 md:gap-10 items-stretch clear-nav">
           <div class="setup-text reveal flex flex-col gap-4 min-w-0">
             <h2 class="t-h2 font-display uppercase">L'interno della metro<br/>diventa palco.</h2>
             <p class="t-lead text-paper/80 max-w-[32ch]">Luci, palco e segnaletica Metro Wave trasformano gli spazi della metropolitana per la notte del festival.</p>
@@ -469,7 +486,7 @@
         </div>
 
         <div class="flex-1 min-h-0 flex flex-col justify-start gap-5 md:gap-7">
-          <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+          <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 heading-baseline">
             <h2 class="reveal t-h2 font-display uppercase lg:col-span-7">Più stazioni esplori,<br/>più porti a casa.</h2>
             <p class="reveal t-lead lg:col-span-5">Ogni soglia di punti sblocca un gadget fisico, da ritirare lungo la linea.</p>
           </div>

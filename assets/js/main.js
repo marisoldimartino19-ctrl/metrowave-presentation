@@ -423,7 +423,7 @@
     });
   })();
 
-  /* ---------- 05 · COMUNICAZIONI (01/04) · AFFISSIONI IN METRO:
+  /* ---------- 05 · COMUNICAZIONI (01–02/05) · AFFISSIONI IN METRO:
      due formati reali della campagna affissioni — la locandina verticale
      70×100 (banchine/corridoi) e il maxi poster orizzontale 6×3 (ingressi/
      spazi esterni, non entra fisicamente in banchina). Due gallerie
@@ -467,7 +467,7 @@
     initAffissioniFormatGallery("#affissioni-gallery-6x3", AFFISSIONI_6X3_CATEGORY);
   }
 
-  /* ---------- 05 · COMUNICAZIONI (04/04) · POP-UP SPOTIFY: singolo
+  /* ---------- 05 · COMUNICAZIONI (05/05) · POP-UP SPOTIFY: singolo
      screenshot verticale, mostrato intero (object-fit: contain). ---------- */
   const SPOTIFY_PROMO_CATEGORY = {
     id: "spotify", num: "05", title: "Pop-up Spotify",
@@ -485,7 +485,7 @@
     $("#promo-spotify-gallery").addEventListener("click", () => dvOpen(SPOTIFY_PROMO_CATEGORY));
   }
 
-  /* ---------- 05 · COMUNICAZIONI (02/04) · MOCKUP: la campagna negli spazi reali della metro.
+  /* ---------- 05 · COMUNICAZIONI (03/05) · MOCKUP: la campagna negli spazi reali della metro.
      Tre scatti — il primo protagonista a sinistra, gli altri due
      impilati a destra; ognuno si apre a tutto schermo nella vista di
      approfondimento, con frecce per scorrere fra i tre. ---------- */
@@ -545,7 +545,7 @@
     });
   }
 
-  /* ---------- 05 · COMUNICAZIONI (03/04) · AMBIENT: una sola fotografia
+  /* ---------- 05 · COMUNICAZIONI (04/05) · AMBIENT: una sola fotografia
      protagonista, colonna fotografica separata dal testo — struttura ad
      array per poter aggiungere altri materiali Ambient in futuro senza
      ricostruire la vista. ---------- */
@@ -638,7 +638,6 @@
   function initDeck() {
     const slides = $$("[data-section]");
     const total = slides.length;
-    const counter = $("#slide-counter");
     const progress = $("#progress");
     const navLinks = $$("[data-nav]");
     const prevBtn = $("#nav-prev");
@@ -681,13 +680,15 @@
     }
 
     function updateChrome() {
-      counter.textContent = `${pad(current + 1)} / ${pad(total)}`;
+      // niente contatore numerico: i pallini della linea mostrano già a che punto si è;
+      // il numero resta solo per chi usa uno screen reader
+      progress.setAttribute("aria-label", `Slide ${current + 1} di ${total}`);
       progress.style.setProperty("--p", total > 1 ? current / (total - 1) : 0);
       stops.forEach((st, i) => { st.classList.toggle("is-past", i < current); st.classList.toggle("is-current", i === current); });
       prevBtn.disabled = current === 0;
       nextBtn.disabled = current === total - 1;
       const activeId = slides[current].id;
-      const group = activeId.startsWith("flow-") ? "flow-1" : activeId === "concept-2" ? "concept" : activeId === "stazioni-2" ? "stazioni" : ["mockup", "ambient", "promo-spotify"].includes(activeId) ? "affissioni" : activeId;
+      const group = activeId.startsWith("flow-") ? "flow-1" : activeId === "concept-2" ? "concept" : activeId === "stazioni-2" ? "stazioni" : ["affissioni-6x3", "mockup", "ambient", "promo-spotify"].includes(activeId) ? "affissioni" : activeId;
       navLinks.forEach((l) => l.classList.toggle("text-wred", l.dataset.gotoSlide === group));
     }
 

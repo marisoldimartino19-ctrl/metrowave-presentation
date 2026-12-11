@@ -222,6 +222,8 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
 /* Evidenziatore tonale: blocco colore dietro parte del testo,
    lo stesso principio compositivo del poster Medaglie d'Oro
    (non un semplice colore di testo: un vero blocco di peso). */
+/* Riga titolo + testo: il testo poggia sulla linea di base dell'ultima riga del titolo */
+.heading-baseline { align-items: flex-end; align-items: last baseline; }
 .hl-block { display: inline-block; padding: 0 .14em; line-height: .92; }
 
 /* Insight: composizione puramente tipografica, tre righe a scala e
@@ -385,11 +387,13 @@ body {
 /* Margine inferiore per non finire sotto le frecce di navigazione (fixed,
    stesso angolo in basso a destra su ogni slide): la griglia è tutta in fr,
    quindi restringerla di un margine proporzionale resta sempre zero-scroll. */
-#stations-grid, #stations-grid-2 { margin-bottom: clamp(3rem, 10svh, 5rem); }
+/* Griglia centrata fra titolo e fondo slide: stesso margine sopra e sotto
+   (quello sotto lascia anche spazio alle frecce di navigazione). */
+#stations-grid, #stations-grid-2 { margin-block: clamp(1.5rem, 5svh, 3rem) clamp(3rem, 10svh, 5rem); }
 .station-card--num { font-size: var(--fs-h3); }
-.station-card--symbol { width: clamp(3rem, 58cqmin, 15rem); height: clamp(3rem, 58cqmin, 15rem); }
+.station-card--symbol { width: clamp(3rem, 54cqmin, 15rem); height: clamp(3rem, 54cqmin, 15rem); }
 /* Una stazione per riga ha il simbolo più grande: scala, non una card diversa. */
-.station-card--feature .station-card--symbol { width: clamp(3rem, 74cqmin, 19rem); height: clamp(3rem, 74cqmin, 19rem); }
+.station-card--feature .station-card--symbol { width: clamp(3rem, 62cqmin, 19rem); height: clamp(3rem, 62cqmin, 19rem); }
 .station-card--name { font-size: var(--fs-h4); }
 .station-card:hover, .station-card:focus-visible {
   background: var(--c);
@@ -503,6 +507,14 @@ body {
    sopra il 6×3 orizzontale (riga più bassa, ingressi/esterno). Grid con
    righe in fr: divide lo spazio disponibile senza mai andare in overflow,
    a differenza di flex-grow con figli ad aspect-ratio. ---------- */
+/* Affissioni su due slide (70×100 e 6×3): una sola fila di poster, centrata
+   nello spazio sotto il titolo e grande quanto la slide permette. */
+.affissioni-row {
+  flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
+  gap: clamp(.75rem, 1.6vw, 1.5rem); padding-bottom: clamp(2rem, 6svh, 4rem);
+}
+.affissioni-row--portrait .comms-photo { width: auto; height: 100%; max-height: 100%; min-height: 0; aspect-ratio: 1400 / 2000; flex: 0 1 auto; }
+.affissioni-row--landscape .comms-photo { flex: 1 1 0; width: auto; height: auto; min-height: 0; max-height: 100%; aspect-ratio: 1701 / 850; }
 .affissioni-formats { flex: 1; min-height: 0; display: grid; grid-template-rows: 3fr 2fr; gap: clamp(.4rem, 1svh, .8rem); }
 .affissioni-format { min-height: 0; display: grid; grid-template-rows: auto 1fr; gap: .3rem; }
 .affissioni-format__row { min-height: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: clamp(.5rem, 1.1vw, 1rem); }
@@ -535,8 +547,12 @@ body {
 
 /* ---------- MOCKUP: uno scatto protagonista a sinistra, due impilati a
    destra. Righe in fr per non andare mai in overflow nella slide. ---------- */
+/* Spazio in fondo per le frecce di navigazione (fisse in basso a destra,
+   alte 3rem): foto e contenuti non ci finiscono mai sotto. */
+.clear-nav { padding-bottom: 3.75rem; }
+.mockup-gallery { margin-bottom: 3.75rem; }
 .mockup-gallery {
-  flex: 1; min-height: 0; max-height: calc(100svh - 15rem);
+  flex: 1; min-height: 0;
   display: grid; grid-template-columns: 7fr 5fr; grid-template-rows: 1fr 1fr;
   gap: clamp(.5rem, 1.1vw, 1rem);
 }
