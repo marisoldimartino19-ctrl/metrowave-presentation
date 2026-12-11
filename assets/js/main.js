@@ -211,13 +211,29 @@
   const SE_NATIVE_W = 824, SE_NATIVE_H = 1004;
   const SE_SRC = "spotify-experience/";
 
-  function seSizeFrame(frameEl, iframeEl) {
+  // Anteprima nella slide: solo il telefono. Nel layout nativo 824×1004 il
+  // prototipo mette il telefono (440×956 + anello di 12px) al centro con 24px
+  // di margine: ritagliamo quel riquadro e rendiamo trasparente il resto.
+  const SE_CROP = { x: 180, y: 12, w: 464, h: 980 };
+
+  function seSizeFrame(frameEl, iframeEl, crop) {
     if (!frameEl || !iframeEl) return;
     const w = frameEl.getBoundingClientRect().width;
     if (!w) return;
     iframeEl.style.width = `${SE_NATIVE_W}px`;
     iframeEl.style.height = `${SE_NATIVE_H}px`;
-    iframeEl.style.transform = `scale(${w / SE_NATIVE_W})`;
+    iframeEl.style.transform = crop
+      ? `scale(${w / crop.w}) translate(${-crop.x}px, ${-crop.y}px)`
+      : `scale(${w / SE_NATIVE_W})`;
+  }
+  // Nell'anteprima nasconde fondo e selettore della demo: resta il telefono
+  function seEmbedOnlyPhone(iframeEl) {
+    try {
+      const d = iframeEl.contentDocument;
+      const st = d.createElement("style");
+      st.textContent = "html,body{background:transparent!important}.phasesw{display:none!important}";
+      d.head.appendChild(st);
+    } catch (_) {}
   }
 
   let SE_FS_LAST_FOCUS = null;
@@ -262,13 +278,14 @@
   (function initSpotifyEmbed() {
     const phone = $("#spotify-embed-phone");
     const iframe = $("#spotify-embed-iframe");
-    const cta = $("#spotify-embed-open");
     const box = seFsBox();
     if (!phone || !iframe || !box) return;
 
-    seSizeFrame(phone, iframe);
+    seSizeFrame(phone, iframe, SE_CROP);
+    iframe.addEventListener("load", () => seEmbedOnlyPhone(iframe));
+    if (iframe.contentDocument?.readyState === "complete") seEmbedOnlyPhone(iframe);
     window.addEventListener("resize", () => {
-      seSizeFrame(phone, iframe);
+      seSizeFrame(phone, iframe, SE_CROP);
       if (!box.hidden) seSizeFrame($("#spotify-fs-phone"), SE_FS_IFRAME);
     });
 
@@ -276,7 +293,6 @@
     phone.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); seOpenFullscreen(); }
     });
-    cta.addEventListener("click", seOpenFullscreen);
 
     box.addEventListener("click", (e) => {
       if (e.target.closest("[data-spotify-close]")) seCloseFullscreen();
@@ -450,12 +466,13 @@
     ],
   };
 
-  function initAffissioniFormatGallery(containerId, category) {
-    $(containerId).innerHTML = category.items.map((item, i) => `
+  function initAffissioniFormatGallery(containerId, category, wrapClass) {
+    const html = category.items.map((item, i) => `
       <button type="button" class="comms-photo" data-item="${i}" aria-label="Apri a tutto schermo: ${item.title}">
         ${lbItemImg(item, "w-full h-full block object-cover", true)}
         <span class="comms-photo__open" aria-hidden="true">⤢</span>
       </button>`).join("");
+    $(containerId).innerHTML = wrapClass ? `<div class="${wrapClass}">${html}</div>` : html;
     $(containerId).addEventListener("click", (e) => {
       const btn = e.target.closest("[data-item]");
       if (btn) dvOpen(category, Number(btn.dataset.item));
@@ -464,7 +481,7 @@
 
   function initAffissioniGallery() {
     initAffissioniFormatGallery("#affissioni-gallery-70x100", AFFISSIONI_70X100_CATEGORY);
-    initAffissioniFormatGallery("#affissioni-gallery-6x3", AFFISSIONI_6X3_CATEGORY);
+    initAffissioniFormatGallery("#affissioni-gallery-6x3", AFFISSIONI_6X3_CATEGORY, "affissioni-feature");
   }
 
   /* ---------- 05 · COMUNICAZIONI (05/05) · POP-UP SPOTIFY: singolo

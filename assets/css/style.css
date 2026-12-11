@@ -93,17 +93,22 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
    telefono, non nel fallback mobile a schermo intero dell'app); lo
    scaliamo via JS (sizeSpotifyEmbed) per adattarlo allo spazio disponibile,
    sempre per intero, mai ritagliato. ---------- */
-.spotify-embed { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; min-height: 0; flex: 1; justify-content: center; }
+.spotify-embed { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; min-height: 0; flex: 1; justify-content: center; width: 100%; }
+/* Solo il telefono: riquadro con le proporzioni del telefono (anello compreso)
+   e angoli arrotondati come il bezel; niente fondo né ombra rettangolare. */
 .spotify-embed__phone {
-  position: relative; flex: 0 0 auto; overflow: hidden; border-radius: clamp(1rem, 2vw, 1.5rem);
-  box-shadow: 0 1.5rem 4rem rgba(0,0,0,.5); cursor: pointer;
-  height: clamp(16rem, 48svh, 27rem); aspect-ratio: 824 / 1004; width: auto;
+  position: relative; flex: 0 1 auto; overflow: hidden; cursor: zoom-in;
+  border-radius: 16% / 7.6%;
+  height: 100%; max-height: 40rem; min-height: 14rem; aspect-ratio: 464 / 980; width: auto;
+  filter: drop-shadow(0 1.5rem 2.5rem rgba(0, 0, 0, .3));
+  transition: transform .3s cubic-bezier(.2,.8,.2,1);
 }
+.spotify-embed__phone:hover { transform: scale(1.02); }
 .spotify-embed__phone:focus-visible { outline: 2px solid var(--spotify); outline-offset: 3px; }
 /* pointer-events:none → l'anteprima inline è "viva" (resa reale dell'app) ma si
    tocca per aprire lo schermo intero, dove l'interattività è totale: evita che un
    tocco sulla piccola anteprima navighi per sbaglio dentro l'app durante la presentazione. */
-.spotify-embed__iframe { display: block; border: 0; background: #000; transform-origin: top left; pointer-events: none; }
+.spotify-embed__iframe { display: block; border: 0; background: transparent; color-scheme: normal; transform-origin: top left; pointer-events: none; }
 .spotify-embed__cta {
   display: inline-flex; align-items: center; gap: .5rem; flex: 0 0 auto;
   height: 2.9rem; padding: 0 1.4rem; border-radius: 999px;
@@ -137,10 +142,15 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
 .spotify-fs__phone iframe { display: block; border: 0; background: #000; transform-origin: top left; }
 
 /* ---------- BIGLIETTO CARTACEO vs DIGITALE: confronto in due colonne ---------- */
+/* Due canali a confronto, ciascuno con la propria finestra di vendita sotto:
+   il blocco intero è centrato (in larghezza e nello spazio sotto il titolo),
+   così i due lati pesano allo stesso modo. */
 .ticket-compare {
-  flex: 0 0 auto; display: grid; grid-template-columns: 1fr auto 1fr;
-  align-items: stretch; gap: clamp(1.25rem, 3vw, 2.5rem);
+  flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: auto auto auto;
+  justify-content: center; align-content: center; align-items: stretch;
+  column-gap: clamp(2rem, 5vw, 5rem);
 }
+.ticket-info { display: flex; flex-direction: column; gap: .3rem; max-width: 34ch; margin-top: .4rem; }
 .ticket-compare__col { display: flex; flex-direction: column; gap: .85rem; min-width: 0; }
 .ticket-compare__label { color: rgba(255, 255, 255, .7); }
 .ticket-compare__divider { width: 1px; align-self: stretch; background: rgba(255, 255, 255, .15); }
@@ -152,7 +162,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
 .ticket-big {
   position: relative; display: flex; flex-direction: column; gap: .6rem;
   cursor: zoom-in; background: none; border: 0; padding: 0; text-align: left;
-  --h: clamp(14rem, 46svh, 24rem);
+  --h: clamp(10rem, min(38svh, 52svh - 8rem), 22rem);
 }
 .ticket-big__media {
   display: block; height: var(--h); overflow: hidden;
@@ -514,7 +524,16 @@ body {
   gap: clamp(.75rem, 1.6vw, 1.5rem); padding-bottom: clamp(2rem, 6svh, 4rem);
 }
 .affissioni-row--portrait .comms-photo { width: auto; height: 100%; max-height: 100%; min-height: 0; aspect-ratio: 1400 / 2000; flex: 0 1 auto; }
-.affissioni-row--landscape .comms-photo { flex: 1 1 0; width: auto; height: auto; min-height: 0; max-height: 100%; aspect-ratio: 1701 / 850; }
+/* 6×3: un poster protagonista a sinistra e due impilati a destra (come i
+   Mockup). La griglia ha proporzione fissa 3:1 e si adatta allo spazio
+   disponibile in larghezza o in altezza, senza mai uscire. */
+.affissioni-row--landscape { container-type: size; }
+.affissioni-row--landscape .affissioni-feature {
+  width: min(100cqw, 290cqh); aspect-ratio: 2.9 / 1;
+  display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: clamp(.5rem, 1.1vw, 1rem);
+}
+.affissioni-feature .comms-photo { min-height: 0; }
+.affissioni-feature .comms-photo:first-child { grid-row: 1 / span 2; }
 .affissioni-formats { flex: 1; min-height: 0; display: grid; grid-template-rows: 3fr 2fr; gap: clamp(.4rem, 1svh, .8rem); }
 .affissioni-format { min-height: 0; display: grid; grid-template-rows: auto 1fr; gap: .3rem; }
 .affissioni-format__row { min-height: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: clamp(.5rem, 1.1vw, 1rem); }
@@ -776,7 +795,6 @@ strong, b { font-weight: 800; }
 .theme-green .bg-wred { background: var(--night); color: var(--spotify); }
 .theme-green .insight-line--a, .theme-green .insight-line--c { color: var(--night); }
 .theme-paper .theme-green .comms-photo, .theme-paper .comms-photo { border-color: rgba(0, 0, 0, .2); }
-.theme-paper .spotify-embed__phone, .theme-green .spotify-embed__phone { box-shadow: 0 1.5rem 3.5rem rgba(0, 0, 0, .28); }
 .theme-green .spotify-embed__phone:focus-visible { outline-color: var(--night); }
 .theme-paper .spotify-embed__cta, .theme-green .spotify-embed__cta { background: var(--night); color: var(--spotify); }
 .theme-green ::selection, .theme-paper ::selection { background: var(--night); color: var(--spotify); }

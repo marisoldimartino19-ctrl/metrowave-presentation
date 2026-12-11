@@ -344,7 +344,7 @@
         </div>
 
         <div class="flex-1 min-h-0 grid md:grid-cols-2 gap-6 md:gap-10 items-stretch clear-nav">
-          <div class="ambient-text reveal flex flex-col gap-4 min-w-0">
+          <div class="ambient-text reveal flex flex-col justify-center gap-4 min-w-0">
             <h2 class="t-h2 font-display uppercase">Fuori, silenzio.<br/>Dentro, la musica.</h2>
             <p class="t-lead text-paper/80 max-w-[32ch]">Un'installazione urbana porta il festival nelle strade: l'ingresso in stazione diventa un'esperienza musicale dal vivo.</p>
             <div class="comms-meta flex items-center gap-5 mt-2">
@@ -376,7 +376,7 @@
         </div>
 
         <div class="flex-1 min-h-0 grid md:grid-cols-2 gap-6 md:gap-10 items-stretch clear-nav">
-          <div class="reveal flex flex-col gap-4 min-w-0">
+          <div class="reveal flex flex-col justify-center gap-4 min-w-0">
             <h2 class="t-h2 font-display uppercase">Pop-up Spotify</h2>
             <p class="t-lead text-paper/80 max-w-[32ch]">Annunci e inviti ipotizzati direttamente nell'app (partnership non confermata).</p>
             <div class="comms-meta flex items-center gap-5 mt-2">
@@ -414,30 +414,28 @@
             <p class="reveal t-lead lg:col-span-5">Lo stesso accesso di una notte, su due canali: il tagliando fisico per chi preferisce non scaricare nulla, il pass nell'app per chi vive tutto dallo smartphone.</p>
           </div>
 
-          <div class="ticket-compare reveal">
+          <div class="ticket-compare reveal clear-nav">
             <div class="ticket-compare__col">
               <p class="t-label ticket-compare__label">Cartaceo</p>
               <div class="ticket-showcase" id="ticket-showcase" role="group" aria-label="Biglietto cartaceo Metro Wave, fronte e retro"></div>
+              <div class="ticket-info">
+                <p class="t-label text-paper/65">Da 7 giorni prima</p>
+                <p class="t-h4 font-display uppercase">In vendita</p>
+                <p class="t-body text-paper/75">Alle biglietterie digitali, a ogni entrata della metro.</p>
+              </div>
             </div>
             <div class="ticket-compare__divider" aria-hidden="true"></div>
             <div class="ticket-compare__col">
               <p class="t-label ticket-compare__label">Digitale</p>
               <div class="ticket-showcase-digital" id="ticket-showcase-digital" role="group" aria-label="Biglietto digitale Metro Wave, Wave Pass nell'app Spotify"></div>
+              <div class="ticket-info">
+                <p class="t-label text-paper/65">Il giorno dell'evento</p>
+                <p class="t-h4 font-display uppercase">Solo digitale</p>
+                <p class="t-body text-paper/75">La notte del festival il tagliando non è più in vendita: resta il pass nell'app.</p>
+              </div>
             </div>
           </div>
 
-          <div class="ticket-window grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-3 max-w-2xl">
-            <div>
-              <p class="t-label text-paper/65">Da 7 giorni prima</p>
-              <p class="promo-steps__what t-h4 font-display uppercase">In vendita</p>
-              <p class="t-body text-paper/75">Disponibile alle biglietterie digitali, a ogni entrata della metro.</p>
-            </div>
-            <div class="promo-steps--accent">
-              <p class="t-label text-paper/65">Il giorno dell'evento</p>
-              <p class="promo-steps__what t-h4 font-display uppercase">Non più acquistabile</p>
-              <p class="t-body text-paper/75">La notte del festival il tagliando cartaceo non è più in vendita: resta solo il pass digitale.</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -458,7 +456,7 @@
         </div>
 
         <div class="flex-1 min-h-0 grid md:grid-cols-2 gap-6 md:gap-10 items-stretch clear-nav">
-          <div class="setup-text reveal flex flex-col gap-4 min-w-0">
+          <div class="setup-text reveal flex flex-col justify-center gap-4 min-w-0">
             <h2 class="t-h2 font-display uppercase">L'interno della metro<br/>diventa palco.</h2>
             <p class="t-lead text-paper/80 max-w-[32ch]">Luci, palco e segnaletica Metro Wave trasformano gli spazi della metropolitana per la notte del festival.</p>
             <div class="setup-meta mt-2">
@@ -512,16 +510,15 @@
           <span class="col-span-7">User flow</span>
           <span class="col-span-3 text-right opacity-50">Prototipo interattivo</span>
         </div>
-        <div class="flex-1 min-h-0 flex flex-col justify-start gap-5">
+        <div class="flex-1 min-h-0 flex flex-col items-center justify-start gap-5 text-center clear-nav">
           <div class="reveal max-w-xl">
             <h2 class="t-h2 font-display uppercase">L'esperienza Metro Wave</h2>
-            <p class="t-lead mt-2">Il prototipo reale dell'app, dentro Spotify.</p>
+            <p class="t-lead mt-2 mx-auto">Il prototipo reale dell'app, dentro Spotify.</p>
           </div>
           <div class="spotify-embed reveal" id="spotify-embed">
             <div class="spotify-embed__phone" id="spotify-embed-phone" role="button" tabindex="0" aria-label="Apri l'esperienza Metro Wave a schermo intero">
               <iframe class="spotify-embed__iframe" id="spotify-embed-iframe" src="spotify-experience/" title="Prototipo interattivo Metro Wave nell'app Spotify" loading="lazy"></iframe>
             </div>
-            <button type="button" class="spotify-embed__cta" id="spotify-embed-open">Apri esperienza</button>
           </div>
         </div>
       </div>
