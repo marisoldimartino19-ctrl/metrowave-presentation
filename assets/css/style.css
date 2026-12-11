@@ -164,6 +164,17 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
 /* retro orizzontale (54 × 85,6 mm ruotato): più basso del fronte, allineato in basso */
 .ticket-big--retro .ticket-big__media { aspect-ratio: 1599 / 1007; border-radius: 3.9% / 6.2%; height: calc(var(--h) * .55); }
 .ticket-big--digitale .ticket-big__media { aspect-ratio: 1578 / 2000; border-radius: .9rem; }
+/* Il cartaceo è nero come la slide: un alone bianco morbido alle sue
+   spalle e un filo chiaro sul bordo lo staccano dal fondo, senza cornici. */
+.ticket-showcase { position: relative; isolation: isolate; }
+.ticket-showcase::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: -12% -10% 0 -10%;
+  background: radial-gradient(ellipse 55% 60% at 45% 55%, rgba(255, 255, 255, .16), rgba(255, 255, 255, .05) 55%, transparent 75%);
+}
+.ticket-big--fronte .ticket-big__media, .ticket-big--retro .ticket-big__media {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 0 2.5rem rgba(255, 255, 255, .08), 0 .75rem 2rem rgba(0, 0, 0, .45);
+}
 .ticket-big img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ticket-big:hover .ticket-big__media, .ticket-big:focus-visible .ticket-big__media { transform: translateY(-4px); }
 .ticket-big:focus-visible { outline: none; }
@@ -721,11 +732,15 @@ body { font-weight: 500; }
 strong, b { font-weight: 800; }
 
 /* ---------- RITMO DEI FONDI ----------
-   Palette primaria del sistema: nero, verde Spotify, carta.
-   Il nero resta la base; le slide "manifesto" passano al verde
-   (come la card poster dell'app), quelle di contenuto alla carta
-   (come i simboli stampati). Dentro una slide colorata l'inchiostro
-   diventa nero e le utility pensate per il fondo scuro si invertono. */
+   Ogni fondo ha un significato, non solo un'alternanza:
+   - nero  = la notte e gli spazi del festival (base): Cover, Palette,
+             Stazioni, Ambient, Biglietto, Allestimento;
+   - carta = l'idea e i materiali stampati: Concept (entrambe),
+             Affissioni, Mockup, Chiusura;
+   - verde = Spotify e l'esperienza nell'app: Insight, Pop-up Spotify,
+             Gadget, User flow.
+   Dentro una slide colorata l'inchiostro diventa nero e le utility
+   pensate per il fondo scuro si invertono. */
 .theme-green { background: var(--spotify); --line: rgba(0, 0, 0, .2); }
 .theme-paper { background: var(--paper);   --line: rgba(0, 0, 0, .16); }
 .theme-green, .theme-paper { color: var(--night); }
@@ -740,8 +755,13 @@ strong, b { font-weight: 800; }
 .theme-green .insight-line--a, .theme-green .insight-line--c { color: var(--night); }
 .theme-paper .concept-stops .symbol { color: var(--night); }
 .theme-green .comms-photo, .theme-paper .comms-photo { border-color: rgba(0, 0, 0, .2); }
-.theme-paper .spotify-embed__phone { box-shadow: 0 1.5rem 3.5rem rgba(0, 0, 0, .28); }
-.theme-paper .spotify-embed__cta { background: var(--night); color: var(--spotify); }
+.theme-paper .spotify-embed__phone, .theme-green .spotify-embed__phone { box-shadow: 0 1.5rem 3.5rem rgba(0, 0, 0, .28); }
+.theme-green .spotify-embed__phone:focus-visible { outline-color: var(--night); }
+.theme-paper .spotify-embed__cta, .theme-green .spotify-embed__cta { background: var(--night); color: var(--spotify); }
+/* Concept 2/2 su carta: fasce del confronto in grigio chiaro, testo nero */
+.theme-paper .confronto-row__track { background: rgba(0, 0, 0, .04); }
+.theme-paper .confronto-row__old { color: var(--night); opacity: .55; }
+.theme-paper .confronto-row__new { background: color-mix(in srgb, var(--spotify) 22%, transparent); }
 .theme-green ::selection, .theme-paper ::selection { background: var(--night); color: var(--spotify); }
 
 .font-mono { font-variant-numeric: tabular-nums; }
