@@ -533,7 +533,7 @@
 
   /* ---------- BIGLIETTO CARTACEO vs DIGITALE: due gallerie affiancate, per confronto ---------- */
   const TICKET_GALLERY = [
-    { src: "assets/images/tickets/biglietto-cartaceo-fronte.png", place: "Fronte", title: "Biglietto cartaceo", caption: "Tagliando ANM, in vendita alle biglietterie digitali di ogni stazione." },
+    { src: "assets/images/tickets/biglietto-cartaceo-fronte.png", place: "Fronte", title: "Biglietto cartaceo", caption: "Tagliando ANM, in vendita alle biglietterie automatiche di ogni stazione." },
     { src: "assets/images/tickets/biglietto-cartaceo-retro.png", place: "Retro", title: "Biglietto cartaceo", caption: "Convalida al tornello della prima stazione, poi QR da scansionare con Spotify per collegare il pass all'app." },
   ];
   const TICKET_DIGITAL = [
