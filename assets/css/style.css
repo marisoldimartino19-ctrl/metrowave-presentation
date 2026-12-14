@@ -819,6 +819,11 @@ strong, b { font-weight: 800; }
 /* Chiusura: firma col logo nero su bianco */
 /* Crediti: chi ha firmato il progetto, sopra la fascia finale */
 .closing-credits { display: flex; flex-direction: column; align-items: center; gap: .5rem; }
-.closing-credits__names { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 1.5em; row-gap: .2em; }
+/* un nome per riga, ognuno centrato: l'asse resta quello della slide
+   anche se i due nomi hanno lunghezze diverse */
+.closing-credits__names { display: flex; flex-direction: column; align-items: center; row-gap: .15em; }
+/* fascia finale: le quattro voci si distribuiscono sulla loro lunghezza,
+   così nessuna va a capo */
+@media (min-width: 768px) { .closing-footer > span { white-space: nowrap; } }
 .closing-logo { width: clamp(6rem, 12vw, 10rem); height: auto; margin-bottom: clamp(1rem, 3svh, 2rem); }
 .theme-green .comms-photo:hover .comms-photo__open { background: var(--paper); color: var(--night); }
