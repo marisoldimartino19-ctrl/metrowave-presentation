@@ -570,7 +570,7 @@
     id: "ambient-toledo", num: "05", title: "Toledo — Installazione Ambient",
     description: "All'uscita della stazione Toledo, una teca insonorizzata ospita un live: la musica si sente solo collegando le cuffie.",
     type: "gallery",
-    items: [{ src: "assets/images/activation/toledo-ambient.jpg", title: "Toledo", caption: "L'installazione Ambient all'uscita della stazione Toledo: la musica dal vivo si sente solo in cuffia." }],
+    items: [{ src: "assets/images/activation/toledo-ambient.webp", title: "Toledo", caption: "L'installazione Ambient all'uscita della stazione Toledo: la musica dal vivo si sente solo in cuffia, grazie al totem Spotify NFC." }],
   };
 
   function initActivation() {
@@ -608,7 +608,8 @@
      linea: punti sopra, nome e descrizione sotto, nessuna icona. Le tappe
      con una foto (photo) si aprono nella vista a tutto schermo. ---------- */
   const GADGETS = [
-    { p: 300, t: "Spilla smaltata", d: "Nel colore della tua stazione", i: "medal" },
+    { p: 300, t: "Spilla smaltata", d: "Nel colore della tua stazione",
+      photo: { src: "assets/images/gadget/spille.webp", title: "Spilla smaltata", caption: "Le 20 spille MetroWave, una per stazione: lo stesso simbolo del genere, smaltato nel suo colore." } },
     { p: 500, t: "Portachiavi apribottiglie", d: "Uno per stazione, nel colore del suo genere",
       photo: { src: "assets/images/gadget/portachiavi.jpg", title: "Portachiavi apribottiglie", caption: "Portachiavi MetroWave in alluminio anodizzato con logo inciso: uno per ogni stazione, nel colore del suo genere." } },
     { p: 700, t: "Tote bag MetroWave", d: "Serigrafia della Linea 1", i: "bag" },
