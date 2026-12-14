@@ -817,5 +817,8 @@ strong, b { font-weight: 800; }
 .font-mono { font-variant-numeric: tabular-nums; }
 
 /* Chiusura: firma col logo nero su bianco */
+/* Crediti: chi ha firmato il progetto, sopra la fascia finale */
+.closing-credits { display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+.closing-credits__names { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 1.5em; row-gap: .2em; }
 .closing-logo { width: clamp(6rem, 12vw, 10rem); height: auto; margin-bottom: clamp(1rem, 3svh, 2rem); }
 .theme-green .comms-photo:hover .comms-photo__open { background: var(--paper); color: var(--night); }
