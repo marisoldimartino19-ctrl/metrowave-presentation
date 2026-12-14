@@ -52,8 +52,8 @@ activate(){
   if(S.ticket) return SCREENS.activated();
   const row=(on,bg,fg,icn,t,d)=>`<button class="chn" onclick="${on}"><span class="ci" style="background:${bg};color:${fg}">${icn}</span><div class="x"><b>${t}</b><span>${d}</span></div>${ic('chev',{size:18})}</button>`;
   /* Due canali, come nella presentazione: Wave Pass digitale in app (si collega da solo)
-     oppure tagliando cartaceo dalle biglietterie automatiche della metro (da 7 giorni prima,
-     non in vendita la sera dell'evento): si collega col QR sul retro o col codice. */
+     oppure tagliando cartaceo dalle biglietterie automatiche della metro (solo il giorno
+     dell'evento; il Wave Pass in app si compra da 7 giorni prima): si collega col QR sul retro o col codice. */
   const live=S.phase==='live';
   return `<div class="screen">${topbar(live?'Collega il pass':'Attiva biglietto',true)}
    <div class="acthead" style="padding-top:16px">${live?'<span class="badge live"><i class="dot"></i>LIVE ORA</span>':'<span class="badge"><i class="dot"></i>WAVE PASS</span>'}<h1>HAI IL BIGLIETTO<br>CARTACEO?</h1>
@@ -63,8 +63,8 @@ activate(){
    <div style="height:18px"></div>
    ${row("go('scan',{mode:'ticket'})",'#FFFFFF','#000',ic('qr'),'Scansiona il QR sul retro','Lo trovi in basso a destra sul tagliando')}
    ${row("go('code')",'#2A2A2A','#fff',ic('type'),'Inserisci il codice','Stampato sul retro, inizia con MW-')}
-   ${row("go('buy')",'#1ED760','#000',ic('plus'),'Non ce l’hai ancora?',live?'Stasera il Wave Pass si compra solo in app':'Acquista il Wave Pass in app')}
-   <div class="note">Il tagliando si compra alle biglietterie automatiche a ogni entrata della metro, da 7 giorni prima. La sera del festival si vende solo il pass digitale. Il biglietto è nominale e si collega a un solo account.</div>
+   ${row("go('buy')",'#1ED760','#000',ic('plus'),'Non ce l’hai ancora?',live?'Acquista il Wave Pass in app o il tagliando in stazione':'Acquista il Wave Pass in app')}
+   <div class="note">Il Wave Pass in app si compra da 7 giorni prima. Il tagliando si compra solo il giorno dell'evento, alle biglietterie automatiche a ogni entrata della metro. Il biglietto è nominale e si collega a un solo account.</div>
   </div>`;
 },
 code(){
@@ -457,7 +457,7 @@ paper(){
    <div class="pk-hint">Tocca il biglietto per girarlo</div>
    <div class="pk-spec">
      <div><span>FORMATO</span><b>54 × 85,6 mm</b><em>Come il biglietto magnetico ANM della Linea 1</em></div>
-     <div><span>DOVE SI COMPRA</span><b>Biglietterie automatiche</b><em>A ogni entrata della metro, da 7 giorni prima. La sera del festival solo digitale</em></div>
+     <div><span>DOVE SI COMPRA</span><b>Biglietterie automatiche</b><em>A ogni entrata della metro, solo il giorno dell'evento. Da 7 giorni prima c'è il Wave Pass in app</em></div>
      <div><span>COME SI USA</span><b>Convalida + QR</b><em>Timbralo ai tornelli, poi scansiona il QR sul retro per collegarlo all'app</em></div>
    </div>
    <div class="tk-actions">${S.ticket

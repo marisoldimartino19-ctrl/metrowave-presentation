@@ -174,10 +174,13 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
   box-shadow: 0 .75rem 2rem rgba(0,0,0,.45);
   transition: transform .4s cubic-bezier(.2,.8,.2,1);
 }
-.ticket-big--fronte .ticket-big__media { aspect-ratio: 1008 / 1596; border-radius: 6.2% / 3.9%; }
+.ticket-big { flex: none; }
+/* Larghezza esplicita dal rapporto dell'immagine: senza, il riquadro si
+   allarga alla colonna e l'immagine viene ritagliata (cover). */
+.ticket-big--fronte .ticket-big__media { aspect-ratio: 1008 / 1596; width: calc(var(--h) * 1008 / 1596); border-radius: 6.2% / 3.9%; }
 /* retro orizzontale (54 × 85,6 mm ruotato): più basso del fronte, allineato in basso */
-.ticket-big--retro .ticket-big__media { aspect-ratio: 1599 / 1007; border-radius: 3.9% / 6.2%; height: calc(var(--h) * .55); }
-.ticket-big--digitale .ticket-big__media { aspect-ratio: 1578 / 2000; border-radius: .9rem; }
+.ticket-big--retro .ticket-big__media { aspect-ratio: 1599 / 1007; border-radius: 3.9% / 6.2%; height: calc(var(--h) * .55); width: calc(var(--h) * .55 * 1599 / 1007); }
+.ticket-big--digitale .ticket-big__media { aspect-ratio: 1578 / 2000; width: calc(var(--h) * 1578 / 2000); border-radius: .9rem; }
 /* Il cartaceo è nero come la slide: un alone bianco morbido alle sue
    spalle e un filo chiaro sul bordo lo staccano dal fondo, senza cornici. */
 .ticket-showcase { position: relative; isolation: isolate; }
@@ -197,6 +200,17 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
 .ticket-big:hover .ticket-big__tag { color: var(--red); }
 @media (prefers-reduced-motion: reduce) { .ticket-big__media { transition: none; } }
 
+/* Da lg in su il confronto usa la stessa griglia a 12 colonne del titolo
+   (gap 2.5rem = lg:gap-10): il cartaceo parte sotto il titolo (col. 1–7),
+   il digitale sotto il testo introduttivo (col. 8–12), entrambi allineati
+   a sinistra. La linea divisoria cade a metà del gap tra col. 7 e 8. */
+@media (min-width: 1024px) {
+  .ticket-compare { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2.5rem; }
+  .ticket-compare__col { justify-self: start; }
+  .ticket-compare__col:first-child { grid-column: 1 / span 7; grid-row: 1 / span 3; }
+  .ticket-compare__col:last-child { grid-column: 8 / span 5; grid-row: 1 / span 3; }
+  .ticket-compare__divider { grid-column: 7; grid-row: 1 / span 3; justify-self: end; margin-right: -1.25rem; }
+}
 @media (max-width: 860px) {
   .ticket-compare { grid-template-columns: 1fr; }
   .ticket-compare__divider { display: none; }
