@@ -234,6 +234,7 @@
 .chn .x{flex:1;min-width:0}
 .chn b{display:block;font-size:16px}
 .chn span{display:block;font-size:13px;color:var(--text-2);margin-top:2px;line-height:1.35}
+.chn-lab{margin:18px 16px 10px;font-size:13px;font-weight:700;color:var(--text-2)}
 .field{margin:0 16px}
 .field label{display:block;font:700 11px var(--mono);letter-spacing:.1em;color:var(--text-2);margin-bottom:8px}
 .field input{width:100%;height:58px;border-radius:8px;border:2px solid #3a3a3a;background:var(--surface);color:#fff;font:700 22px var(--mono);letter-spacing:.12em;padding:0 16px;outline:0;text-transform:uppercase}

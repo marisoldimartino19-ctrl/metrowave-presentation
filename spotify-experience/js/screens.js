@@ -55,16 +55,32 @@ activate(){
      oppure tagliando cartaceo dalle biglietterie automatiche della metro (solo il giorno
      dell'evento; il Wave Pass in app si compra da 7 giorni prima): si collega col QR sul retro o col codice. */
   const live=S.phase==='live';
-  return `<div class="screen">${topbar(live?'Collega il pass':'Attiva biglietto',true)}
-   <div class="acthead" style="padding-top:16px">${live?'<span class="badge live"><i class="dot"></i>LIVE ORA</span>':'<span class="badge"><i class="dot"></i>WAVE PASS</span>'}<h1>HAI IL BIGLIETTO<br>CARTACEO?</h1>
-     <p>${live
-       ?'Collegalo a Spotify: si attiva subito e sblocca la mappa e le funzioni live.'
-       :'Collegalo al tuo account: diventa il tuo Wave Pass. Accesso e mappa della Linea 1 si attivano la notte del festival.'}</p></div>
+  const scanRow=row("go('scan',{mode:'ticket'})",'#FFFFFF','#000',ic('qr'),'Scansiona il QR sul retro','Lo trovi in basso a destra sul tagliando');
+  const codeRow=row("go('code')",'#2A2A2A','#fff',ic('type'),'Inserisci il codice','Stampato sul retro, inizia con MW-');
+  const note=`<div class="note">Il Wave Pass in app si compra da 7 giorni prima. Il tagliando si compra solo il giorno dell'evento, alle biglietterie automatiche a ogni entrata della metro. Il biglietto è nominale e si collega a un solo account.</div>`;
+  /* PREVENDITA: il tagliando non esiste ancora (solo il giorno dell'evento), quindi
+     prima scelta = acquisto del Wave Pass in app; il collegamento del cartaceo resta
+     come seconda scelta, per chi lo compra in stazione il giorno del festival. */
+  if(!live) return `<div class="screen">${topbar('Attiva biglietto',true)}
+   <div class="acthead" style="padding-top:16px"><span class="badge"><i class="dot"></i>WAVE PASS</span><h1>IL TUO PASS<br>PER LA NOTTE</h1>
+     <p>Acquistalo in app: accesso e mappa della Linea 1 si attivano la notte del festival.</p></div>
    <div style="height:18px"></div>
-   ${row("go('scan',{mode:'ticket'})",'#FFFFFF','#000',ic('qr'),'Scansiona il QR sul retro','Lo trovi in basso a destra sul tagliando')}
-   ${row("go('code')",'#2A2A2A','#fff',ic('type'),'Inserisci il codice','Stampato sul retro, inizia con MW-')}
-   ${row("go('buy')",'#1ED760','#000',ic('plus'),'Non ce l’hai ancora?',live?'Acquista il Wave Pass in app o il tagliando in stazione':'Acquista il Wave Pass in app')}
-   <div class="note">Il Wave Pass in app si compra da 7 giorni prima. Il tagliando si compra solo il giorno dell'evento, alle biglietterie automatiche a ogni entrata della metro. Il biglietto è nominale e si collega a un solo account.</div>
+   ${row("go('buy')",'#1ED760','#000',ic('plus'),'Acquista il Wave Pass','In app, da 7 giorni prima · €15')}
+   <div class="chn-lab">Hai già il tagliando cartaceo?</div>
+   ${scanRow}
+   ${codeRow}
+   ${note}
+  </div>`;
+  /* LIVE: la sera del festival il tagliando si compra in stazione, quindi resta
+     prima scelta collegarlo; l'acquisto in app è la terza voce. */
+  return `<div class="screen">${topbar('Collega il pass',true)}
+   <div class="acthead" style="padding-top:16px"><span class="badge live"><i class="dot"></i>LIVE ORA</span><h1>HAI IL BIGLIETTO<br>CARTACEO?</h1>
+     <p>Collegalo a Spotify: si attiva subito e sblocca la mappa e le funzioni live.</p></div>
+   <div style="height:18px"></div>
+   ${scanRow}
+   ${codeRow}
+   ${row("go('buy')",'#1ED760','#000',ic('plus'),'Non ce l’hai ancora?','Acquista il Wave Pass in app o il tagliando in stazione')}
+   ${note}
   </div>`;
 },
 code(){
