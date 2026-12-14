@@ -489,9 +489,9 @@
      screenshot verticale, mostrato intero (object-fit: contain). ---------- */
   const SPOTIFY_PROMO_CATEGORY = {
     id: "spotify", num: "05", title: "Pop-up Spotify",
-    description: "Annunci e inviti ipotizzati direttamente nell'app (partnership non confermata).",
+    description: "Annunci e inviti direttamente nell'app, per aprire la prevendita del Wave Pass.",
     type: "portrait",
-    items: [{ src: "assets/images/promo/pop-up-spotify.png", title: "Pop-up Spotify", caption: "Annuncio ipotizzato nell'app Spotify, aperto agli utenti nella zona del festival." }],
+    items: [{ src: "assets/images/promo/pop-up-spotify.png", title: "Pop-up Spotify", caption: "Pop-up nell'app Spotify: da 7 giorni prima del festival invita ad acquistare il Wave Pass." }],
   };
 
   function initSpotifyPromoGallery() {
