@@ -611,11 +611,18 @@
     { p: 300, t: "Spilla smaltata", d: "Nel colore della tua stazione", i: "medal" },
     { p: 600, t: "Portachiavi apribottiglie", d: "Uno per stazione, nel colore del suo genere",
       photo: { src: "assets/images/gadget/portachiavi.jpg", title: "Portachiavi apribottiglie", caption: "Portachiavi MetroWave in alluminio anodizzato con logo inciso: uno per ogni stazione, nel colore del suo genere." } },
-    { p: 1000, t: "Tote bag MetroWave", d: "Serigrafia della Linea 1", i: "bag" },
+    { p: 1000, t: "Tote bag MetroWave", d: "Serigrafia della Linea 1", i: "bag",
+      photo: { src: "assets/images/gadget/totebag.jpg", title: "Tote bag MetroWave", caption: "Tote bag MetroWave in cotone nero, serigrafate con i simboli delle stazioni nel colore del loro genere." } },
     { p: 1800, t: "Poster Linea 1", d: "Tiratura numerata 50×70", i: "map" },
     { p: 2500, t: "Cuffie MetroWave", d: "Edizione limitata", i: "phones" },
     { p: 3500, t: 'Flexi-disc "Live from Linea 1"', d: "I set migliori della notte", i: "disc" },
   ];
+
+  /* il simbolo ⤢ resta attaccato all'ultima parola: non va mai a capo da solo */
+  const openName = (t) => {
+    const k = t.lastIndexOf(" ");
+    return `${t.slice(0, k + 1)}<span class="whitespace-nowrap">${t.slice(k + 1)}<span class="gadget-stop__open" aria-hidden="true">⤢</span></span>`;
+  };
 
   function initGadgetLine() {
     const field = $("#gadget-line");
@@ -628,7 +635,7 @@
       <${tag}${attrs} class="gadget-stop${isLast ? " gadget-stop--last" : ""}${g.photo ? " gadget-stop--photo" : ""}" role="listitem">
         <span class="gadget-stop__pt">${g.p}<small>pt</small></span>
         <span class="gadget-stop__dot" aria-hidden="true"></span>
-        <span class="gadget-stop__name font-display uppercase">${g.t}${g.photo ? '<span class="gadget-stop__open" aria-hidden="true">⤢</span>' : ""}</span>
+        <span class="gadget-stop__name font-display uppercase">${g.photo ? openName(g.t) : g.t}</span>
         <span class="gadget-stop__desc">${g.d}</span>
         ${g.soldout ? '<span class="gadget-stop__tag t-label">Esaurite</span>' : ""}
       </${tag}>`;
