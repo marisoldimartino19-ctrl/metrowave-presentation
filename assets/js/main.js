@@ -616,7 +616,8 @@
       photo: { src: "assets/images/gadget/totebag.jpg", title: "Tote bag MetroWave", caption: "Tote bag MetroWave in cotone nero, serigrafate con i simboli delle stazioni nel colore del loro genere." } },
     { p: 1800, t: "Poster Linea 1", d: "Tiratura numerata 50×70", i: "map" },
     { p: 2500, t: "Cuffie MetroWave", d: "Edizione limitata", i: "phones" },
-    { p: 3500, t: 'Flexi-disc "Live from Linea 1"', d: "I set migliori della notte", i: "disc" },
+    { p: 3500, t: 'Flexi-disc "Live from Linea 1"', d: "I set migliori della notte", i: "disc",
+      photo: { src: "assets/images/gadget/vinili.webp", title: 'Flexi-disc "Live from Linea 1"', caption: "I flexi-disc da collezione: un vinile per stazione, con la copertina nel colore e nel simbolo del suo genere." } },
   ];
 
   /* il simbolo ⤢ resta attaccato all'ultima parola: non va mai a capo da solo */
