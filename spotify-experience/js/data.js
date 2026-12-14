@@ -63,7 +63,7 @@ const GADGETS=[
  {p:600,t:'Portachiavi apribottiglie',d:'Uno per stazione, nel colore del suo genere',dig:'',i:'key'},
  {p:1000,t:'Tote bag MetroWave',d:'Serigrafia della Linea 1',dig:'Live esclusivo',i:'bag'},
  {p:1800,t:'Poster serigrafato Linea 1',d:'Tiratura numerata 50×70',dig:'Set completi in HQ',i:'map'},
- {p:2500,t:'Cuffie MetroWave',d:'Edizione limitata · 50 pezzi',dig:'',i:'phones',soldout:true},
+ {p:2500,t:'Cuffie MetroWave',d:'Edizione limitata · 50 pezzi',dig:'',i:'phones'},
  {p:3500,t:'Flexi-disc “Live from Linea 1”',d:'I set migliori della notte',dig:'Badge oro Capolinea',i:'disc'},
 ];
 const TRAINS=[
