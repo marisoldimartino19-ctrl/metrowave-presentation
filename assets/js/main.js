@@ -609,12 +609,12 @@
      con una foto (photo) si aprono nella vista a tutto schermo. ---------- */
   const GADGETS = [
     { p: 300, t: "Spilla smaltata", d: "Nel colore della tua stazione", i: "medal" },
-    { p: 500, t: "Portachiavi apribottiglie", d: "Uno per stazione, nel colore del suo genere",
+    { p: 600, t: "Portachiavi apribottiglie", d: "Uno per stazione, nel colore del suo genere",
       photo: { src: "assets/images/gadget/portachiavi.jpg", title: "Portachiavi apribottiglie", caption: "Portachiavi MetroWave in alluminio anodizzato con logo inciso: uno per ogni stazione, nel colore del suo genere." } },
-    { p: 700, t: "Tote bag MetroWave", d: "Serigrafia della Linea 1", i: "bag" },
-    { p: 1200, t: "Poster Linea 1", d: "Tiratura numerata 50×70", i: "map" },
-    { p: 1500, t: "Cuffie MetroWave", d: "Edizione limitata", i: "phones", soldout: true },
-    { p: 2000, t: 'Flexi-disc "Live from Linea 1"', d: "I set migliori della notte", i: "disc" },
+    { p: 1000, t: "Tote bag MetroWave", d: "Serigrafia della Linea 1", i: "bag" },
+    { p: 1800, t: "Poster Linea 1", d: "Tiratura numerata 50×70", i: "map" },
+    { p: 2500, t: "Cuffie MetroWave", d: "Edizione limitata", i: "phones" },
+    { p: 3500, t: 'Flexi-disc "Live from Linea 1"', d: "I set migliori della notte", i: "disc" },
   ];
 
   function initGadgetLine() {
