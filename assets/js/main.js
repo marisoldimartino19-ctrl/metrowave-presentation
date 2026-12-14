@@ -201,7 +201,7 @@
     toastTimer = setTimeout(() => t.classList.remove("is-on"), 1600);
   }
 
-  /* ---------- 08 · USER FLOW — prototipo reale Spotify × Metro Wave, in un
+  /* ---------- 08 · USER FLOW — prototipo reale Spotify × MetroWave, in un
      iframe su assets invariati (spotify-experience/). L'iframe ha una
      dimensione nativa fissa, sempre oltre la soglia di 820px alla quale il
      prototipo passerebbe al proprio layout mobile a schermo pieno: così resta
@@ -250,7 +250,7 @@
       // (stessa schermata/modalità), comodo durante una demo dal vivo.
       SE_FS_IFRAME = document.createElement("iframe");
       SE_FS_IFRAME.src = SE_SRC;
-      SE_FS_IFRAME.title = "Prototipo interattivo Metro Wave nell'app Spotify, a schermo intero";
+      SE_FS_IFRAME.title = "Prototipo interattivo MetroWave nell'app Spotify, a schermo intero";
       // Stesso dominio dell'iframe: appena il focus è dentro il prototipo,
       // Esc non arriverebbe più al documento principale, quindi lo
       // intercettiamo anche nel documento dell'iframe stesso.
@@ -509,7 +509,7 @@
      approfondimento, con frecce per scorrere fra i tre. ---------- */
   const MOCKUP_CATEGORY = {
     id: "mockup", num: "05", title: "Mockup",
-    description: "Le affissioni Metro Wave negli spazi reali della linea.",
+    description: "Le affissioni MetroWave negli spazi reali della linea.",
     type: "gallery",
     items: [
       { src: "assets/images/mockup/01-vagone-70x100.jpg", title: "Dentro il vagone", caption: "Locandina 70×100 incorniciata sulla parete del vagone, accanto alle porte." },
@@ -589,7 +589,7 @@
      saranno materia di una slide futura. ---------- */
   const SETUP_CATEGORY = {
     id: "setup-toledo", num: "07", title: "Toledo — Allestimento di palco",
-    description: "Luci, palco e segnaletica Metro Wave trasformano gli spazi della metropolitana per la notte del festival.",
+    description: "Luci, palco e segnaletica MetroWave trasformano gli spazi della metropolitana per la notte del festival.",
     type: "gallery",
     items: [{ src: "assets/images/setup/toledo-allestimento.jpg", title: "Toledo", caption: "Esempio di allestimento, stazione Toledo." }],
   };
@@ -610,7 +610,7 @@
   const GADGETS = [
     { p: 300, t: "Spilla smaltata", d: "Nel colore della tua stazione", i: "medal" },
     { p: 500, t: "Portachiavi apribottiglie", d: "Uno per stazione, nel colore del suo genere",
-      photo: { src: "assets/images/gadget/portachiavi.jpg", title: "Portachiavi apribottiglie", caption: "Portachiavi Metro Wave in alluminio anodizzato con logo inciso: uno per ogni stazione, nel colore del suo genere." } },
+      photo: { src: "assets/images/gadget/portachiavi.jpg", title: "Portachiavi apribottiglie", caption: "Portachiavi MetroWave in alluminio anodizzato con logo inciso: uno per ogni stazione, nel colore del suo genere." } },
     { p: 700, t: "Tote bag Metrowave", d: "Serigrafia della Linea 1", i: "bag" },
     { p: 1200, t: "Poster Linea 1", d: "Tiratura numerata 50×70", i: "map" },
     { p: 1500, t: "Cuffie Metrowave", d: "Edizione limitata", i: "phones", soldout: true },

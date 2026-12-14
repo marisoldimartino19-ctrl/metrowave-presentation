@@ -87,7 +87,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
   outline: 2px solid var(--spotify); outline-offset: 2px;
 }
 
-/* ---------- 08 · USER FLOW: prototipo Spotify × Metro Wave, iframe reale
+/* ---------- 08 · USER FLOW: prototipo Spotify × MetroWave, iframe reale
    dell'app (assets in spotify-experience/, invariati). Dimensione nativa
    dell'iframe fissa (> 820px: resta nel layout "desktop" con bezel del
    telefono, non nel fallback mobile a schermo intero dell'app); lo
@@ -150,7 +150,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
   align-content: center; align-items: stretch;
   column-gap: clamp(2rem, 5vw, 5rem);
 }
-.ticket-info { display: flex; flex-direction: column; gap: .3rem; max-width: 34ch; padding-top: .4rem; }
+.ticket-info { display: flex; flex-direction: column; gap: .3rem; max-width: 40ch; padding-top: .4rem; }
 /* Le due colonne condividono le righe (etichetta · biglietti · vendita):
    i testi sulla vendita partono alla stessa altezza in entrambe. */
 .ticket-compare { grid-template-rows: auto auto auto; }
@@ -187,7 +187,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
 .ticket-showcase::before {
   content: ""; position: absolute; z-index: -1; pointer-events: none;
   inset: -12% -10% 0 -10%;
-  background: radial-gradient(ellipse 55% 60% at 45% 55%, rgba(255, 255, 255, .16), rgba(255, 255, 255, .05) 55%, transparent 75%);
+  background: radial-gradient(ellipse 60% 65% at 45% 55%, rgba(255, 255, 255, .26), rgba(255, 255, 255, .09) 55%, transparent 78%);
 }
 .ticket-big--fronte .ticket-big__media, .ticket-big--retro .ticket-big__media {
   box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 0 2.5rem rgba(255, 255, 255, .08), 0 .75rem 2rem rgba(0, 0, 0, .45);
@@ -269,9 +269,9 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
    della slide (lo stesso .overflow-hidden del deck fa il ritaglio). */
 
 /* Concept — Come funziona: confronto editoriale a tre colonne
-   (voce · festival tradizionale · Metro Wave), una riga per voce.
+   (voce · festival tradizionale · MetroWave), una riga per voce.
    Niente riempimenti: filetti sottili, il tradizionale in grigio,
-   Metro Wave in nero pieno — la gerarchia la fa il peso del testo. */
+   MetroWave in nero pieno — la gerarchia la fa il peso del testo. */
 .confronto, .confronto-legend {
   --cols: minmax(7rem, 14%) minmax(0, 30%) minmax(0, 1fr);
 }

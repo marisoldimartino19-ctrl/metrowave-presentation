@@ -1,5 +1,5 @@
 /* =====================================================================
-   SIMBOLI DELLE 20 STAZIONI (SVG 100×100, dalla reference "METRO WAVE simboli")
+   SIMBOLI DELLE 20 STAZIONI (SVG 100×100, dalla reference "METROWAVE simboli")
    Sempre su carta #F4F1E8, nel colore della stazione.
    ===================================================================== */
 const PAPER='#F4F1E8';
